@@ -22,6 +22,11 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 minecraft {
     mappings channel: 'stable', version: '39-1.12'
 }
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.aliyun.com/repository/public/' }
+}
+
 dependencies {
     minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
     // JavaCV is an OPTIONAL client-side runtime dependency: the decoder is
@@ -86,3 +91,64 @@ tasks.register('verifyModMetadata') {
 }
 compileJava.dependsOn tasks.named('verifyModMetadata')
 processResources.dependsOn tasks.named('verifyModMetadata')
+
+// ===========================================================================
+// 多媒体依赖分包（JavaCV + FFmpeg，按平台）
+//
+// 生成 media-deps-all/<platform>/ 下的 jar，并打包成 build/media-deps/*.zip。
+// 这些文件只用于官网发布，不参与 mod jar 构建，也不会打进 jar。
+//
+//   ./gradlew mediaDeps          生成四个平台的分包 zip
+//   ./gradlew copyMediaDepsAll   只把 jar 复制到 media-deps-all/
+// ===========================================================================
+def mediaPlatforms = [
+        'windows-x86_64': 'Windows',
+        'macosx-arm64'  : 'Mac-ARM',
+        'macosx-x86_64' : 'Mac-Intel',
+        'linux-x86_64'  : 'Linux',
+]
+
+def mediaTasks = []
+mediaPlatforms.each { classifier, label ->
+    def suffix = label.replace('-', '')
+    def cfgName = 'mediaDeps' + suffix
+    // 关掉传递依赖：只要 javacv 核心 + javacpp/ffmpeg 的 API 与平台 native，
+    // 否则 javacv 的 pom 会把 opencv / tesseract / openblas 一整套 API jar 也拖进来。
+    configurations.create(cfgName) { transitive = false }
+    dependencies.add(cfgName, 'org.bytedeco:javacv:1.5.8')
+    dependencies.add(cfgName, 'org.bytedeco:javacpp:1.5.8')
+    dependencies.add(cfgName, "org.bytedeco:javacpp:1.5.8:${classifier}")
+    dependencies.add(cfgName, 'org.bytedeco:ffmpeg:5.1.2-1.5.8')
+    dependencies.add(cfgName, "org.bytedeco:ffmpeg:5.1.2-1.5.8:${classifier}")
+
+    def copyTask = tasks.register("copyMediaDeps${suffix}", Copy) {
+        group = 'media-deps'
+        description = "Copy JavaCV/FFmpeg jars for ${classifier} into media-deps-all/"
+        from configurations.getByName(cfgName)
+        into layout.projectDirectory.dir("media-deps-all/${classifier}")
+    }
+
+    def zipTask = tasks.register("zipMediaDeps${suffix}", Zip) {
+        group = 'media-deps'
+        description = "Package RBMK-Media-Deps-${label}.zip"
+        dependsOn copyTask
+        archiveFileName = "RBMK-Media-Deps-${label}.zip"
+        destinationDirectory = layout.buildDirectory.dir('media-deps')
+        from layout.projectDirectory.dir("media-deps-all/${classifier}")
+    }
+    mediaTasks << zipTask
+}
+
+tasks.register('copyMediaDepsAll') {
+    group = 'media-deps'
+    description = 'Copy every platform into media-deps-all/'
+    dependsOn mediaPlatforms.collect { classifier, label ->
+        "copyMediaDeps${label.replace('-', '')}"
+    }
+}
+
+tasks.register('mediaDeps') {
+    group = 'media-deps'
+    description = 'Build the four per-platform media dependency zips'
+    dependsOn mediaTasks
+}

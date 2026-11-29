@@ -35,3 +35,7 @@ Desktop.ini
 *.class
 *.jar
 !gradle/wrapper/gradle-wrapper.jar
+
+# 多媒体依赖分包产物（用 ./gradlew mediaDeps 生成）
+media-deps-all/
+
