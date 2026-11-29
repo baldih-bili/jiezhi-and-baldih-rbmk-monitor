@@ -24,7 +24,7 @@ public class ItemRefreshTunerBasic
 extends ItemRefreshTuner {
 
     public ItemRefreshTunerBasic() {
-        this.setRegistryName("jiezhirbmkmod", "rbmk_refresh_tuner_basic");
+        this.setRegistryName("jiezhirbmkmod", "rbmk_refresh_tuner_basic_v1");
         this.setTranslationKey("rbmk_refresh_tuner_basic");
     }
 

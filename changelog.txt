@@ -1,6 +1,13 @@
 RBMK Monitor - Changelog
 ========================
 
+18.4.1
+- Fixed the item registry name clash that crashed the game on world load:
+  ItemRefreshTunerBasic now registers as `rbmk_refresh_tuner_basic_v1`
+  (the plain `rbmk_refresh_tuner_basic` id is no longer registered twice).
+  Recipes updated to the new id; translation key and item model unchanged.
+- Bumped Tags.VERSION / project.version to 18.4.1.
+
 18.4
 - New terminal command: `void`. Prints the core's positive void coefficient
   (RBMK's defining flaw): void fraction = steam / (steam + boiler water),

@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shaped",
   "result": {
-    "item": "jiezhirbmkmod:rbmk_refresh_tuner_basic",
+    "item": "jiezhirbmkmod:rbmk_refresh_tuner_basic_v1",
     "count": 1
   },
   "pattern": [
