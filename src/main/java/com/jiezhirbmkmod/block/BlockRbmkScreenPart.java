@@ -60,6 +60,8 @@ public class BlockRbmkScreenPart extends Block {
 
     @Override
     public void breakBlock(World world, BlockPos pos, IBlockState state) {
+        // v18.5 敲碎任意零件也解散整面拼接墙
+        com.jiezhirbmkmod.dfc.ScreenMerger.onBlockBroken(world, pos);
         super.breakBlock(world, pos, state);
         if (world.isRemote || ScreenMultiblock.removing) {
             return;

@@ -1,6 +1,19 @@
 RBMK Monitor - Changelog
 ========================
 
+18.5.0
+- 多屏无缝拼接（基础单屏 4x3，终端控制开启）。
+  * 终端屏 GUI 新增「合并屏幕 / 断开屏幕」两个按钮（右上方）。
+  * 合并规则：同 facing、同 tilt，只收最普通的监视屏；结构必须完整 12 块；
+    行列按「模块数」计算，最多 4x4（物理 16x12 方块），不允许中间缺屏。
+  * 主控 = 包围盒左上角模块，确定性，重启不变。
+  * 渲染：从属屏不渲染，主控一次画完整面墙（单个 quad，UV 0..1，天然无接缝）。
+  * 画布随矩阵尺寸动态重建（2x2 = 1536x1152，4x4 = 3072x2304），
+    重建时先释放旧纹理，避免显存泄漏。
+  * 数据：只有主控每 tick 通过反射读一次 HBM 数据，从属完全不碰。
+  * 断开：终端按钮或敲碎任意一块，整面墙立即恢复为独立 4x3。
+- 版本号 18.4.1 -> 18.5.0。
+
 18.4.1
 - Fixed the item registry name clash that crashed the game on world load:
   ItemRefreshTunerBasic now registers as `rbmk_refresh_tuner_basic_v1`

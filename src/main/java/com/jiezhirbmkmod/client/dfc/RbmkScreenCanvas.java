@@ -72,9 +72,16 @@ public final class RbmkScreenCanvas {
     private static final int GRID_PX = 135;
     private static final int GRID_SIDE_X = 153;
     private static final int GRID_SIDE_W = 99;
-    private final BufferedImage image;
-    private final int[] pixels;
-    private final Graphics2D g;
+    /** v18.5 拼接时会被 resize() 重建，因此不再是 final。 */
+    private BufferedImage image;
+    private int[] pixels;
+    private Graphics2D g;
+    /** v18.5 多屏拼接：当前画布覆盖的模块列数/行数（1 = 单块 4×3）。 */
+    private int layoutCols = 1;
+    private int layoutRows = 1;
+    /** 当前纹理尺寸（= 768×cols, 576×rows）。 */
+    private int texW = 768;
+    private int texH = 576;
     private DynamicTexture texture;
     private int texId;
     private ByteBuffer uploadBuf;
@@ -107,14 +114,67 @@ public final class RbmkScreenCanvas {
     private static final java.util.HashMap<Font, Font> GLYPH_FALLBACK = new java.util.HashMap<Font, Font>();
 
     public RbmkScreenCanvas() {
+        this.g = null;
         this.image = new BufferedImage(768, 576, 2);
         this.pixels = new int[442368];
-        this.g = this.image.createGraphics();
-        this.g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
-        this.g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-        this.g.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
-        this.g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_OFF);
-        this.g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        this.applyHints();
+    }
+
+    /**
+     * v18.5 把画布重建成 cols×rows 个模块的大小：
+     * 逻辑尺寸仍是每模块 256×192，纹理按 3 倍超采样，
+     * 所以 2×2 = 1536×1152，4×4 = 3072×2304。
+     *
+     * <p>尺寸没变时是空操作；变了会先释放旧纹理再重建 BufferedImage /
+     * 像素数组 / Graphics2D，避免显存泄漏。</p>
+     */
+    public void resize(int cols, int rows) {
+        int c = Math.max(1, Math.min(com.jiezhirbmkmod.dfc.ScreenMatrix.MAX_MODULES, cols));
+        int r = Math.max(1, Math.min(com.jiezhirbmkmod.dfc.ScreenMatrix.MAX_MODULES, rows));
+        if (c == this.layoutCols && r == this.layoutRows) {
+            return;
+        }
+        this.layoutCols = c;
+        this.layoutRows = r;
+        this.texW = 768 * c;
+        this.texH = 576 * r;
+        // 先放掉旧纹理（GL 资源），再换 CPU 侧缓冲
+        if (this.texId > 0) {
+            try {
+                Minecraft.getMinecraft().getTextureManager().deleteTexture(this.location);
+            } catch (Throwable ignored) {
+            }
+            this.texId = 0;
+            this.texture = null;
+        }
+        this.uploadBuf = null;
+        this.image = new BufferedImage(this.texW, this.texH, 2);
+        this.pixels = new int[this.texW * this.texH];
+        this.applyHints();
+        this.pixelDirty = true;
+        this.lastUploadMs = 0L;
+    }
+
+    public int layoutCols() {
+        return this.layoutCols;
+    }
+
+    public int layoutRows() {
+        return this.layoutRows;
+    }
+
+    /** 建 Graphics2D 并乘上模块缩放：绘制代码仍然按 256×192 排版。 */
+    private void applyHints() {
+        Graphics2D g2 = this.image.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+        g2.setRenderingHint(RenderingHints.KEY_STROKE_CONTROL, RenderingHints.VALUE_STROKE_PURE);
+        g2.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_OFF);
+        g2.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY);
+        if (this.layoutCols > 1 || this.layoutRows > 1) {
+            g2.scale(this.layoutCols, this.layoutRows);
+        }
+        this.g = g2;
     }
 
     private static Font fCjk(int logical) {
@@ -177,7 +237,7 @@ public final class RbmkScreenCanvas {
             this.glowFrame(256, 192, -46261);
         }
         this.drawScanlines();
-        this.image.getRGB(0, 0, 768, 576, this.pixels, 0, 768);
+        this.image.getRGB(0, 0, this.texW, this.texH, this.pixels, 0, this.texW);
         // v18.2 显示滤镜：亮度衰减 + 屏显主题（琥珀/绿磷/纯白磷光），像素级一次过
         this.applyDisplayFilters();
         this.pixelDirty = true;
@@ -293,7 +353,7 @@ public final class RbmkScreenCanvas {
             this.uploadBuf.position(0).limit(this.pixels.length * 4);
             GL13.glActiveTexture((int)33984);
             GlStateManager.bindTexture((int)this.texId);
-            GL11.glTexSubImage2D((int)3553, (int)0, (int)0, (int)0, (int)768, (int)576, (int)32993, (int)5121, (ByteBuffer)this.uploadBuf);
+            GL11.glTexSubImage2D((int)3553, (int)0, (int)0, (int)0, (int)this.texW, (int)this.texH, (int)32993, (int)5121, (ByteBuffer)this.uploadBuf);
             this.applyTextureParams();
         }
         this.pixelDirty = false;
@@ -304,13 +364,13 @@ public final class RbmkScreenCanvas {
         if (this.texId > 0) {
             return;
         }
-        this.texture = new DynamicTexture(768, 576);
+        this.texture = new DynamicTexture(this.texW, this.texH);
         this.texId = this.texture.getGlTextureId();
         GL13.glActiveTexture((int)33984);
         GlStateManager.bindTexture((int)this.texId);
-        GL11.glTexImage2D((int)3553, (int)0, (int)32856, (int)768, (int)576, (int)0, (int)32993, (int)5121, (ByteBuffer)null);
+        GL11.glTexImage2D((int)3553, (int)0, (int)32856, (int)this.texW, (int)this.texH, (int)0, (int)32993, (int)5121, (ByteBuffer)null);
         this.applyTextureParams();
-        this.uploadBuf = ByteBuffer.allocateDirect(0x1B0000).order(ByteOrder.nativeOrder());
+        this.uploadBuf = ByteBuffer.allocateDirect(this.texW * this.texH * 4).order(ByteOrder.nativeOrder());
         Minecraft.getMinecraft().getTextureManager().loadTexture(this.location, (ITextureObject)this.texture);
         this.pixelDirty = true;
         this.lastUploadMs = 0L;

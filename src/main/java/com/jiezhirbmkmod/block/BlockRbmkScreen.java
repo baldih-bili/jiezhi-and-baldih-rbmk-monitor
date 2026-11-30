@@ -159,6 +159,8 @@ public class BlockRbmkScreen extends BlockContainer {
 
     @Override
     public void breakBlock(World world, BlockPos pos, IBlockState state) {
+        // v18.5 任何一块被敲碎：整面拼接墙立即解散，恢复各自独立的 4×3
+        com.jiezhirbmkmod.dfc.ScreenMerger.onBlockBroken(world, pos);
         super.breakBlock(world, pos, state);
         if (world.isRemote || ScreenMultiblock.removing) {
             return;

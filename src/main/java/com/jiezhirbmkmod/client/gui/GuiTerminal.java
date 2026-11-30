@@ -17,6 +17,7 @@ import com.jiezhirbmkmod.dfc.RbmkSnapshot;
 import com.jiezhirbmkmod.network.ModNetwork;
 import com.jiezhirbmkmod.network.msg.MessageRbmkTerminalComm;
 import com.jiezhirbmkmod.network.msg.MessageRbmkPptControl;
+import com.jiezhirbmkmod.network.msg.MessageScreenMerge;
 import com.jiezhirbmkmod.network.msg.MessageTerminalCommand;
 import com.jiezhirbmkmod.network.msg.MessageTerminalCommand.CmdLine;
 import java.io.IOException;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.block.Block;
+import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
@@ -37,6 +39,9 @@ public class GuiTerminal extends GuiScreen {
     private static final int KEY_PGUP = 201;
     private static final int KEY_PGDN = 209;
     private static final int VISIBLE_LINES = 18;
+    /** v18.5 多屏拼接按钮 */
+    private static final int BTN_MERGE = 9101;
+    private static final int BTN_DISSOLVE = 9102;
 
     /** sentinel host position: the host is the held laptop, not a block */
     public static final BlockPos LAPTOP_HOST = new BlockPos(0, Integer.MIN_VALUE, 0);
@@ -232,6 +237,35 @@ public class GuiTerminal extends GuiScreen {
     }
 
     @Override
+    public void initGui() {
+        super.initGui();
+        this.buttonList.clear();
+        // 笔记本形态没有方块目标，不给按钮
+        if (this.isLaptop()) {
+            return;
+        }
+        int bx = this.width - 108;
+        this.buttonList.add(new GuiButton(BTN_MERGE, bx, 6, 100, 18, "合并屏幕"));
+        this.buttonList.add(new GuiButton(BTN_DISSOLVE, bx, 27, 100, 18, "断开屏幕"));
+    }
+
+    @Override
+    protected void actionPerformed(GuiButton button) throws IOException {
+        if (button == null) {
+            return;
+        }
+        if (button.id == BTN_MERGE || button.id == BTN_DISSOLVE) {
+            byte action = button.id == BTN_MERGE
+                    ? MessageScreenMerge.ACTION_MERGE : MessageScreenMerge.ACTION_DISSOLVE;
+            ModNetwork.CHANNEL.sendToServer(new MessageScreenMerge(this.hostPos, action));
+            // 关掉 GUI，让服务端的回执直接落在聊天栏
+            this.mc.displayGuiScreen(null);
+            return;
+        }
+        super.actionPerformed(button);
+    }
+
+    @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
         int cells = this.screenCellCount();
         boolean matrix = cells > 1;
@@ -269,6 +303,11 @@ public class GuiTerminal extends GuiScreen {
         // 'graph' overlay: real polyline drawn with drawRect
         this.drawGraphOverlay();
         this.drawMeltdownWarning();
+        // v18.5 手动画按钮：GuiScreen.drawScreen 会铺默认背景，这里只画控件
+        for (int i = 0; i < this.buttonList.size(); ++i) {
+            GuiButton b = this.buttonList.get(i);
+            b.drawButton(this.mc, mouseX, mouseY, partialTicks);
+        }
     }
 
     /** Flashing red T-minus banner when the bound reactor is under 60s from meltdown. */

@@ -61,6 +61,23 @@ implements ITickable, IRealPowerTile {
     private static final double SYNC_RANGE = 96.0;
     private boolean powered;
     private int tilt = 2;
+
+    // ---- v18.5 多屏拼接（4×3 基础屏 → 最多 4×4 个模块的大屏）----
+    /** 所属矩阵 id；0 = 未合并，这块 4×3 独立运行。 */
+    private long mergeId;
+    /** 是否是本矩阵的主控（只有主控读 HBM 数据并画整面墙）。 */
+    private boolean mergeMaster;
+    /** 在本矩阵里的模块列号（0-based），不是方块列。 */
+    private int mergeGx;
+    /** 在本矩阵里的模块行号（0-based），不是方块行。 */
+    private int mergeGy;
+    /** 本矩阵的模块列数 1–4。 */
+    private int mergeCols = 1;
+    /** 本矩阵的模块行数 1–4。 */
+    private int mergeRows = 1;
+    /** 从属屏指向主控方块坐标；主控自己也有（指向自己）。 */
+    private BlockPos mergeMasterPos;
+
     private int boundDim = Integer.MIN_VALUE;
     private BlockPos sourcePos;
     private BlockPos consolePos;
@@ -451,6 +468,10 @@ implements ITickable, IRealPowerTile {
             return;
         }
         ++this.refreshTimer;
+        // v18.5 拼接从属：整面墙的数据由主控读，从属不碰 HBM、不算告警
+        if (this.isMergeSlave()) {
+            return;
+        }
         // v17.4.1: repair a panel that was placed before its tile entity
         // existed (the old place -> powerOn() path silently did nothing then).
         // Only the flag is set here, the regular refresh below does the work.
@@ -470,7 +491,8 @@ implements ITickable, IRealPowerTile {
         catch (Throwable t) {
             RbmkMonitorMod.warn("[TileRbmkMonitorScreen] mains tick failed at {}: {}", this.pos, t);
         }
-        if (this.forceSync || this.refreshTimer % this.intervalTicks == 0) {
+        // v18.5 主控每 tick 都通过反射读一次（整面墙共用这一份快照）
+        if (this.isMergeMaster() || this.forceSync || this.refreshTimer % this.intervalTicks == 0) {
             this.refresh();
         }
         try {
@@ -1675,6 +1697,24 @@ implements ITickable, IRealPowerTile {
         this.heEnergy = Math.max(0L, Math.min(RealPower.HE_CAPACITY, c.getLong("HEEnergy")));
         this.powerSource = RealPower.SOURCE_NONE; // 每 tick 扣费时刷新，不信任旧存档值
         this.tilt = c.hasKey("Tilt") ? c.getInteger("Tilt") : 2;
+        // v18.5 多屏拼接（旧存档没有这些键 → 未合并）
+        this.mergeId = c.getLong("MergeId");
+        this.mergeMaster = c.getBoolean("MergeMaster");
+        this.mergeGx = Math.max(0, c.getInteger("MergeGx"));
+        this.mergeGy = Math.max(0, c.getInteger("MergeGy"));
+        this.mergeCols = com.jiezhirbmkmod.dfc.ScreenMatrix.clampModules(
+                c.hasKey("MergeCols") ? c.getInteger("MergeCols") : 1);
+        this.mergeRows = com.jiezhirbmkmod.dfc.ScreenMatrix.clampModules(
+                c.hasKey("MergeRows") ? c.getInteger("MergeRows") : 1);
+        this.mergeMasterPos = TileRbmkMonitorScreen.readPos(c, "MergeAt");
+        if (this.mergeId == 0L) {
+            this.mergeMaster = false;
+            this.mergeGx = 0;
+            this.mergeGy = 0;
+            this.mergeCols = 1;
+            this.mergeRows = 1;
+            this.mergeMasterPos = null;
+        }
         this.sourcePos = TileRbmkMonitorScreen.readPos(c, "Src");
         this.consolePos = TileRbmkMonitorScreen.readPos(c, "Console");
         this.runTicks = c.getInteger("RunTicks");
@@ -1726,6 +1766,14 @@ implements ITickable, IRealPowerTile {
         c.setLong("HEEnergy", this.heEnergy);
         c.setInteger("PowerSource", this.powerSource);
         c.setInteger("Tilt", this.tilt);
+        // v18.5 多屏拼接
+        c.setLong("MergeId", this.mergeId);
+        c.setBoolean("MergeMaster", this.mergeMaster);
+        c.setInteger("MergeGx", this.mergeGx);
+        c.setInteger("MergeGy", this.mergeGy);
+        c.setInteger("MergeCols", this.mergeCols);
+        c.setInteger("MergeRows", this.mergeRows);
+        TileRbmkMonitorScreen.writePos(c, "MergeAt", this.mergeMasterPos);
         TileRbmkMonitorScreen.writePos(c, "Src", this.sourcePos);
         TileRbmkMonitorScreen.writePos(c, "Console", this.consolePos);
         c.setInteger("RunTicks", this.runTicks);
@@ -1850,6 +1898,103 @@ implements ITickable, IRealPowerTile {
 
     public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
         return oldState.getBlock() != newState.getBlock();
+    }
+
+    // ==================================================================
+    // v18.5 多屏拼接：数据模型访问器（第一步只提供状态与读写，
+    // 扫描/合并/解散在第二步的 ScreenMerger，渲染在第三步）
+    // ==================================================================
+
+    /** 是否处于拼接状态（含主控与从属）。 */
+    public boolean isMerged() {
+        return this.mergeId != 0L;
+    }
+
+    /** 是否是本矩阵的主控（读 HBM 数据、画整面墙的那一块）。 */
+    public boolean isMergeMaster() {
+        return this.isMerged() && this.mergeMaster;
+    }
+
+    /** 是否是从属屏（合并期间不读数据、不渲染）。 */
+    public boolean isMergeSlave() {
+        return this.isMerged() && !this.mergeMaster;
+    }
+
+    public long getMergeId() {
+        return this.mergeId;
+    }
+
+    /** 模块列号（0-based，不是方块列）。 */
+    public int getMergeGx() {
+        return this.mergeGx;
+    }
+
+    /** 模块行号（0-based，不是方块行）。 */
+    public int getMergeGy() {
+        return this.mergeGy;
+    }
+
+    /** 矩阵模块列数（1–4）。 */
+    public int getMergeCols() {
+        return this.mergeCols;
+    }
+
+    /** 矩阵模块行数（1–4）。 */
+    public int getMergeRows() {
+        return this.mergeRows;
+    }
+
+    public BlockPos getMergeMasterPos() {
+        if (this.mergeMasterPos != null) {
+            return this.mergeMasterPos;
+        }
+        return this.mergeMaster ? this.pos : null;
+    }
+
+    /** 整面墙的方块宽度（模块列数 × 4）。 */
+    public int getMergeBlocksWide() {
+        return this.mergeCols * com.jiezhirbmkmod.dfc.ScreenStructure.COLS;
+    }
+
+    /** 整面墙的方块高度（模块行数 × 3）。 */
+    public int getMergeBlocksHigh() {
+        return this.mergeRows * com.jiezhirbmkmod.dfc.ScreenStructure.ROWS;
+    }
+
+    /**
+     * 由 ScreenMerger 调用：把这块屏接入矩阵。
+     *
+     * @param id        矩阵 id（非 0）
+     * @param master    是否主控
+     * @param gx        模块列号 0-based
+     * @param gy        模块行号 0-based
+     * @param cols      矩阵模块列数 1–4
+     * @param rows      矩阵模块行数 1–4
+     * @param masterPos 主控坐标（主控自己传自己的坐标）
+     */
+    public void applyMerge(long id, boolean master, int gx, int gy, int cols, int rows, BlockPos masterPos) {
+        this.mergeId = id;
+        this.mergeMaster = master;
+        this.mergeGx = Math.max(0, gx);
+        this.mergeGy = Math.max(0, gy);
+        this.mergeCols = com.jiezhirbmkmod.dfc.ScreenMatrix.clampModules(cols);
+        this.mergeRows = com.jiezhirbmkmod.dfc.ScreenMatrix.clampModules(rows);
+        this.mergeMasterPos = masterPos;
+        this.forceSync = true;
+        this.markDirty();
+    }
+
+    /** 由 ScreenMerger 调用：恢复成独立 4×3。 */
+    public void clearMerge() {
+        this.mergeId = 0L;
+        this.mergeMaster = false;
+        this.mergeGx = 0;
+        this.mergeGy = 0;
+        this.mergeCols = 1;
+        this.mergeRows = 1;
+        this.mergeMasterPos = null;
+        this.forceSync = true;
+        this.markDirty();
     }
 
     public NBTTagCompound getUpdateTag() {

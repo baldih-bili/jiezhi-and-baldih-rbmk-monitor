@@ -39,11 +39,18 @@ extends TileEntitySpecialRenderer<TileRbmkMonitorScreen> {
         if (te == null || te.getWorld() == null) {
             return;
         }
+        // v18.5 拼接从属：合并期间不渲染、不建画布，整面墙由主控一次画出
+        if (te.isMergeSlave()) {
+            return;
+        }
         IBlockState state = te.getWorld().getBlockState(te.getPos());
         if (!(state.getBlock() instanceof BlockRbmkScreen)) {
             return;
         }
         RbmkScreenCanvas canvas = te.canvas();
+        // v18.5 画布随矩阵尺寸重建（未合并时回到 1×1，即 768×576）
+        canvas.resize(te.isMerged() ? te.getMergeCols() : 1,
+                      te.isMerged() ? te.getMergeRows() : 1);
         // v18.0 修订：真实屏断电不再"什么都不画"。旧版直接 return，玩家
         // 只看到一块空面板，分不清"还没通电"和"刚才断电了"。现在黑屏 +
         // 提示文字（与待机画面的"待机 POWER"一眼可分），外壳/面板照常
@@ -95,12 +102,25 @@ extends TileEntitySpecialRenderer<TileRbmkMonitorScreen> {
         GlStateManager.rotate((float)ScreenStructure.yawOf(facing), (float)0.0f, (float)1.0f, (float)0.0f);
         float push = 1.5f * (float)Math.sin(Math.toRadians(tilt));
         GlStateManager.translate((float)0.0f, (float)0.0f, (float)(-push));
-        this.drawHanger();
-        GlStateManager.translate((float)0.0f, (float)1.5f, (float)0.0f);
+        int cols = te.isMerged() ? te.getMergeCols() : 1;
+        int rows = te.isMerged() ? te.getMergeRows() : 1;
+        float halfW = 2.0f * cols;
+        float halfH = 1.5f * rows;
+        if (te.isMerged()) {
+            // 主控在左上角：把绘制原点挪到整面墙的中心
+            GlStateManager.translate((float)((cols - 1) * 2), (float)(-(rows - 1) * 1.5), (float)0.0f);
+            // 整面墙只留一个吊架，挂在顶边中点
+            GlStateManager.translate((float)0.0f, (float)(halfH - 1.5f), (float)0.0f);
+            this.drawHanger();
+            GlStateManager.translate((float)0.0f, (float)-(halfH - 1.5f), (float)0.0f);
+        } else {
+            this.drawHanger();
+        }
+        GlStateManager.translate((float)0.0f, (float)halfH, (float)0.0f);
         GlStateManager.rotate((float)(-tilt), (float)1.0f, (float)0.0f, (float)0.0f);
-        GlStateManager.translate((float)0.0f, (float)-1.5f, (float)0.0f);
-        this.drawShell();
-        this.drawPanel(canvas);
+        GlStateManager.translate((float)0.0f, (float)-halfH, (float)0.0f);
+        this.drawShell(halfW, halfH);
+        this.drawPanel(canvas, halfW, halfH, te.isMerged());
         GlStateManager.popAttrib();
         GlStateManager.popMatrix();
     }
@@ -123,7 +143,7 @@ extends TileEntitySpecialRenderer<TileRbmkMonitorScreen> {
         tess.draw();
     }
 
-    private void drawShell() {
+    private void drawShell(float halfW, float halfH) {
         Tessellator tess = Tessellator.getInstance();
         BufferBuilder buf = tess.getBuffer();
         GlStateManager.disableTexture2D();
@@ -131,10 +151,10 @@ extends TileEntitySpecialRenderer<TileRbmkMonitorScreen> {
         GlStateManager.disableBlend();
         buf.begin(7, DefaultVertexFormats.POSITION_COLOR);
         float e = 0.012f;
-        float x0 = -2.0f + e;
-        float x1 = 2.0f - e;
-        float y0 = -1.5f + e;
-        float y1 = 1.5f - e;
+        float x0 = -halfW + e;
+        float x1 = halfW - e;
+        float y0 = -halfH + e;
+        float y1 = halfH - e;
         RenderRbmkMonitorScreen.box(buf, x0 + 0.02f, y0 + 0.02f, 0.075f, x1 - 0.02f, y1 - 0.02f, 0.125f, -12893880);
         float zf = -0.085f;
         float zb = 0.075f;
@@ -146,16 +166,16 @@ extends TileEntitySpecialRenderer<TileRbmkMonitorScreen> {
         tess.draw();
     }
 
-    private void drawPanel(RbmkScreenCanvas canvas) {
+    private void drawPanel(RbmkScreenCanvas canvas, float halfW, float halfH, boolean merged) {
         if (canvas.texture() == null) {
             return;
         }
         Tessellator tess = Tessellator.getInstance();
         BufferBuilder buf = tess.getBuffer();
-        float x0 = -1.888f;
-        float x1 = 1.888f;
-        float y0 = -1.388f;
-        float y1 = 1.388f;
+        float x0 = -(halfW - 0.112f);
+        float x1 = halfW - 0.112f;
+        float y0 = -(halfH - 0.112f);
+        float y1 = halfH - 0.112f;
         float zf = -0.078f;
         GlStateManager.enableTexture2D();
         GlStateManager.disableLighting();
@@ -165,11 +185,16 @@ extends TileEntitySpecialRenderer<TileRbmkMonitorScreen> {
         GL13.glActiveTexture((int)33984);
         GlStateManager.bindTexture((int)canvas.texture().getGlTextureId());
         buf.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
-        float[] uv = ScreenStructure.panelUv();
-        float ux0 = uv[0];
-        float ux1 = uv[1];
-        float vy0 = uv[2];
-        float vy1 = uv[3];
+        float ux0 = 0.0f, ux1 = 1.0f, vy0 = 0.0f, vy1 = 1.0f;
+        if (!merged) {
+            // 单块 4×3：沿用原来的面板 UV（留出机体边框）
+            float[] uv = ScreenStructure.panelUv();
+            ux0 = uv[0];
+            ux1 = uv[1];
+            vy0 = uv[2];
+            vy1 = uv[3];
+        }
+        // 合并时纹理就是整面墙，UV 直接 0..1，天然无接缝
         buf.pos((double)x1, (double)y0, (double)zf).tex((double)ux1, (double)vy0).color(1.0f, 1.0f, 1.0f, 1.0f).endVertex();
         buf.pos((double)x0, (double)y0, (double)zf).tex((double)ux0, (double)vy0).color(1.0f, 1.0f, 1.0f, 1.0f).endVertex();
         buf.pos((double)x0, (double)y1, (double)zf).tex((double)ux0, (double)vy1).color(1.0f, 1.0f, 1.0f, 1.0f).endVertex();

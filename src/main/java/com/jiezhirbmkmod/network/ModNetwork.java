@@ -121,6 +121,9 @@ public class ModNetwork {
         // v18.3 PDA 快照/绑定往返（25 C→S 请求，26 S→C 回执）
         CHANNEL.registerMessage(MessageRbmkPda.Handler.class, MessageRbmkPda.class, 25, Side.SERVER);
         CHANNEL.registerMessage(MessageRbmkPda.Handler.class, MessageRbmkPda.class, 26, Side.CLIENT);
+        // v18.5 多屏拼接（C→S，discriminator 27）：终端 GUI 的合并/断开按钮
+        CHANNEL.registerMessage(com.jiezhirbmkmod.network.msg.MessageScreenMerge.Handler.class,
+                com.jiezhirbmkmod.network.msg.MessageScreenMerge.class, 27, Side.SERVER);
         // v17.8 瘦身：把散在 RbmkMonitorMod.preInit 的 8..11 收编进来（id 不变）
         CHANNEL.registerMessage(TileRbmkMonitorScreen.AutoScramToggleMessage.Handler.class,
                 TileRbmkMonitorScreen.AutoScramToggleMessage.class, 8, Side.SERVER);
