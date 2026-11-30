@@ -2002,7 +2002,12 @@ implements ITickable, IRealPowerTile {
     }
 
     public AxisAlignedBB getRenderBoundingBox() {
-        return new AxisAlignedBB(this.pos).grow(4.0).expand(0.0, 1.0, 0.0);
+        // v18.5.1 拼接墙的包围盒要跟着矩阵尺寸放大，否则主控稍微偏出屏幕
+        // 就会被原版按 4×3 的盒子剔掉，整面墙瞬间消失。
+        int cols = this.isMerged() ? this.getMergeCols() : 1;
+        int rows = this.isMerged() ? this.getMergeRows() : 1;
+        double grow = 4.0 * Math.max(1, Math.max(cols, rows));
+        return new AxisAlignedBB(this.pos).grow(grow).expand(0.0, 1.0, 0.0);
     }
 
     @SideOnly(value=Side.CLIENT)

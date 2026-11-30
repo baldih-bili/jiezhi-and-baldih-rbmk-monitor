@@ -36,12 +36,28 @@ extends TileEntitySpecialRenderer<TileRbmkMonitorScreen> {
     private static final float GAP = 0.012f;
 
     public void render(TileRbmkMonitorScreen te, double x, double y, double z, float partialTicks, int destroyStage, float alpha) {
-        if (te == null || te.getWorld() == null) {
+        // v18.5.1 渲染前实体有效性检查：拆掉/区块卸载/被炸毁的屏一律不画，
+        // 「始终关闭」模式下也不会再走到这里之后才 NPE。
+        if (te == null || te.isInvalid() || !te.hasWorld() || te.getWorld() == null) {
             return;
         }
         // v18.5 拼接从属：合并期间不渲染、不建画布，整面墙由主控一次画出
         if (te.isMergeSlave()) {
             return;
+        }
+        // v18.5.1 渲染距离剔除：-1/0 = 关闭（不做距离判断）；
+        // 16/32/48/64 = 超过该格数直接不画（视锥由 MC 依据 renderBoundingBox 处理）
+        if (!com.jiezhirbmkmod.client.ClientScreenSettings.isUnlimited()) {
+            int maxDist = com.jiezhirbmkmod.client.ClientScreenSettings.maxRenderDistance;
+            net.minecraft.entity.Entity view = net.minecraft.client.Minecraft.getMinecraft().getRenderViewEntity();
+            if (view != null) {
+                double dx = view.posX - ((double) te.getPos().getX() + 0.5D);
+                double dy = view.posY - ((double) te.getPos().getY() + 0.5D);
+                double dz = view.posZ - ((double) te.getPos().getZ() + 0.5D);
+                if (dx * dx + dy * dy + dz * dz > (double) maxDist * (double) maxDist) {
+                    return;
+                }
+            }
         }
         IBlockState state = te.getWorld().getBlockState(te.getPos());
         if (!(state.getBlock() instanceof BlockRbmkScreen)) {

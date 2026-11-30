@@ -124,6 +124,11 @@ public class ModNetwork {
         // v18.5 多屏拼接（C→S，discriminator 27）：终端 GUI 的合并/断开按钮
         CHANNEL.registerMessage(com.jiezhirbmkmod.network.msg.MessageScreenMerge.Handler.class,
                 com.jiezhirbmkmod.network.msg.MessageScreenMerge.class, 27, Side.SERVER);
+        // v18.5.1 屏幕渲染距离（28 C→S 上报，29 S→C 回执）
+        CHANNEL.registerMessage(com.jiezhirbmkmod.network.msg.MessageSetRenderDistance.Handler.class,
+                com.jiezhirbmkmod.network.msg.MessageSetRenderDistance.class, 28, Side.SERVER);
+        CHANNEL.registerMessage(com.jiezhirbmkmod.network.msg.MessageSetRenderDistance.Handler.class,
+                com.jiezhirbmkmod.network.msg.MessageSetRenderDistance.class, 29, Side.CLIENT);
         // v17.8 瘦身：把散在 RbmkMonitorMod.preInit 的 8..11 收编进来（id 不变）
         CHANNEL.registerMessage(TileRbmkMonitorScreen.AutoScramToggleMessage.Handler.class,
                 TileRbmkMonitorScreen.AutoScramToggleMessage.class, 8, Side.SERVER);

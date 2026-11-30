@@ -17,7 +17,9 @@ import com.jiezhirbmkmod.dfc.RbmkSnapshot;
 import com.jiezhirbmkmod.network.ModNetwork;
 import com.jiezhirbmkmod.network.msg.MessageRbmkTerminalComm;
 import com.jiezhirbmkmod.network.msg.MessageRbmkPptControl;
+import com.jiezhirbmkmod.client.ClientScreenSettings;
 import com.jiezhirbmkmod.network.msg.MessageScreenMerge;
+import com.jiezhirbmkmod.network.msg.MessageSetRenderDistance;
 import com.jiezhirbmkmod.network.msg.MessageTerminalCommand;
 import com.jiezhirbmkmod.network.msg.MessageTerminalCommand.CmdLine;
 import java.io.IOException;
@@ -25,7 +27,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.block.Block;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
@@ -42,6 +47,8 @@ public class GuiTerminal extends GuiScreen {
     /** v18.5 多屏拼接按钮 */
     private static final int BTN_MERGE = 9101;
     private static final int BTN_DISSOLVE = 9102;
+    /** v18.5.1 渲染距离循环切换按钮（右下角） */
+    private static final int BTN_RENDER_DISTANCE = 9103;
 
     /** sentinel host position: the host is the held laptop, not a block */
     public static final BlockPos LAPTOP_HOST = new BlockPos(0, Integer.MIN_VALUE, 0);
@@ -236,22 +243,76 @@ public class GuiTerminal extends GuiScreen {
         }
     }
 
+    /**
+     * v18.5.1 半透明按钮：80% 不透明黑底 + 80% 透明描边 + 实心文字。
+     *
+     * <p>不调用 {@code super.drawButton()}，因此完全不碰原版那张不透明
+     * 按钮贴图；底色用 {@code 0xCC000000}（alpha 204/255 ≈ 80%）。</p>
+     */
+    private static final class GlassButton extends GuiButton {
+        GlassButton(int id, int x, int y, int w, int h, String text) {
+            super(id, x, y, w, h, text);
+        }
+
+        @Override
+        public void drawButton(Minecraft mc, int mouseX, int mouseY, float partialTicks) {
+            if (!this.visible || mc == null || mc.fontRenderer == null) {
+                return;
+            }
+            this.hovered = mouseX >= this.x && mouseY >= this.y
+                    && mouseX < this.x + this.width && mouseY < this.y + this.height;
+            // 80% 不透明黑底（悬停时略提亮）
+            Gui.drawRect(this.x, this.y, this.x + this.width, this.y + this.height,
+                    this.hovered ? 0xCC1A2430 : 0xCC000000);
+            // 80% 透明描边
+            int border = this.hovered ? 0xCCFFC247 : 0xCC5A6B80;
+            Gui.drawRect(this.x, this.y, this.x + this.width, this.y + 1, border);
+            Gui.drawRect(this.x, this.y + this.height - 1,
+                    this.x + this.width, this.y + this.height, border);
+            Gui.drawRect(this.x, this.y, this.x + 1, this.y + this.height, border);
+            Gui.drawRect(this.x + this.width - 1, this.y,
+                    this.x + this.width, this.y + this.height, border);
+            // 文字实心
+            String txt = this.displayString == null ? "" : this.displayString;
+            int tw = mc.fontRenderer.getStringWidth(txt);
+            mc.fontRenderer.drawStringWithShadow(txt,
+                    this.x + (this.width - tw) / 2,
+                    this.y + (this.height - 8) / 2,
+                    this.hovered ? 0xFFFFFFFF : 0xFFE6E6E6);
+            // drawRect 会改 GlStateManager 的 color，这里复位，避免染色后续绘制
+            GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
+        }
+    }
+
     @Override
     public void initGui() {
         super.initGui();
         this.buttonList.clear();
-        // 笔记本形态没有方块目标，不给按钮
+        // 笔记本形态没有方块目标，合并/断开两个按钮就不给了；
+        // 但渲染距离是纯客户端偏好，任何形态都保留
         if (this.isLaptop()) {
+            this.buttonList.add(new GlassButton(BTN_RENDER_DISTANCE,
+                    this.width - 108, this.height - 26, 100, 20, ClientScreenSettings.label()));
             return;
         }
         int bx = this.width - 108;
-        this.buttonList.add(new GuiButton(BTN_MERGE, bx, 6, 100, 18, "合并屏幕"));
-        this.buttonList.add(new GuiButton(BTN_DISSOLVE, bx, 27, 100, 18, "断开屏幕"));
+        this.buttonList.add(new GlassButton(BTN_MERGE, bx, 6, 100, 18, "合并屏幕"));
+        this.buttonList.add(new GlassButton(BTN_DISSOLVE, bx, 27, 100, 18, "断开屏幕"));
+        // v18.5.1 渲染距离：右下角，循环 关闭/16/32/48/64
+        this.buttonList.add(new GlassButton(BTN_RENDER_DISTANCE,
+                this.width - 108, this.height - 26, 100, 20, ClientScreenSettings.label()));
     }
 
     @Override
     protected void actionPerformed(GuiButton button) throws IOException {
         if (button == null) {
+            return;
+        }
+        if (button.id == BTN_RENDER_DISTANCE) {
+            int next = ClientScreenSettings.next();
+            ClientScreenSettings.maxRenderDistance = next;   // 本地立刻生效
+            button.displayString = ClientScreenSettings.label();
+            ModNetwork.CHANNEL.sendToServer(new MessageSetRenderDistance(next));
             return;
         }
         if (button.id == BTN_MERGE || button.id == BTN_DISSOLVE) {
@@ -304,9 +365,25 @@ public class GuiTerminal extends GuiScreen {
         this.drawGraphOverlay();
         this.drawMeltdownWarning();
         // v18.5 手动画按钮：GuiScreen.drawScreen 会铺默认背景，这里只画控件
-        for (int i = 0; i < this.buttonList.size(); ++i) {
-            GuiButton b = this.buttonList.get(i);
-            b.drawButton(this.mc, mouseX, mouseY, partialTicks);
+        // v18.5.1 状态兜底：显式开混合 + 指定混合函数，画完不管成功失败都还原，
+        // 否则后面整个游戏的字体/方块/天空都会变半透明。
+        GlStateManager.pushMatrix();
+        GlStateManager.enableBlend();
+        GlStateManager.tryBlendFuncSeparate(
+                GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA,
+                GlStateManager.SourceFactor.ONE, GlStateManager.DestFactor.ZERO);
+        try {
+            for (int i = 0; i < this.buttonList.size(); ++i) {
+                GuiButton b = this.buttonList.get(i);
+                if (b != null) {
+                    b.drawButton(this.mc, mouseX, mouseY, partialTicks);
+                }
+            }
+        } finally {
+            GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
+            GlStateManager.enableTexture2D();
+            GlStateManager.disableBlend();
+            GlStateManager.popMatrix();
         }
     }
 
