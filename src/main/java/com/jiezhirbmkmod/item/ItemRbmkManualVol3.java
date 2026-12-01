@@ -43,9 +43,65 @@ extends ItemWrittenBook {
     /** 物品栏悬浮提示 */
     private static final String TOOLTIP_KEY = "tooltip.jiezhirbmkmod.rbmk_manual_vol3";
 
+    /** v18.6.1 单页字符上限（超过自动拆页）。 */
+    private static final int MAX_PAGE_CHARS = 256;
+
+    /** 按行拆页，必要时按字符硬切；返回实际写入页数。 */
+    private static int appendPages(NBTTagList pages, String text) {
+        if (text == null) {
+            return 0;
+        }
+        int written = 0;
+        StringBuilder cur = new StringBuilder();
+        String[] lines = text.split("\n", -1);
+        for (int i = 0; i < lines.length; ++i) {
+            String line = lines[i];
+            while (line.length() > MAX_PAGE_CHARS) {
+                if (cur.length() > 0) {
+                    pages.appendTag(new NBTTagString(cur.toString()));
+                    ++written;
+                    cur.setLength(0);
+                }
+                pages.appendTag(new NBTTagString(line.substring(0, MAX_PAGE_CHARS)));
+                ++written;
+                line = line.substring(MAX_PAGE_CHARS);
+            }
+            int need = cur.length() + (cur.length() > 0 ? 1 : 0) + line.length();
+            if (need > MAX_PAGE_CHARS && cur.length() > 0) {
+                pages.appendTag(new NBTTagString(cur.toString()));
+                ++written;
+                cur.setLength(0);
+            }
+            if (cur.length() > 0) {
+                cur.append('\n');
+            }
+            cur.append(line);
+        }
+        // 边界：整页为空 / 只有换行时，上面的循环不会写入任何东西 ——
+        // 这一页会被静默吞掉，书里就少一页。这里补一次兜底。
+        if (cur.length() > 0 || written == 0) {
+            pages.appendTag(new NBTTagString(cur.toString()));
+            ++written;
+        }
+        return written;
+    }
+
+    /** 这本书的实际页数（读 NBT，缺失时回落源数组长度）。 */
+    public static int pageCount(ItemStack stack) {
+        NBTTagCompound tag = stack == null ? null : stack.getTagCompound();
+        if (tag != null && tag.hasKey("pages")) {
+            int n = tag.getTagList("pages", 8).tagCount();
+            if (n > 0) {
+                return n;
+            }
+        }
+        return ItemRbmkManualVol3.PAGES.length;
+    }
+
+
     /** 全部页面。行宽与卷一同规矩：每行 ≤14 个全角字，每页 ≤170 字符。 */
     private static final String[] PAGES = new String[] {
-        "《RBMK 管理员手册》\n卷三 · 人与权限\n\n固件 18.2 · 管理员\n上岗必读\n\n只读文档。卷一管\n日常，卷二管异常，\n本卷只讲一件事：\n管好人，别管坏事。\n\n——中控设备科",
+        "《RBMK 管理员手册》\n卷三 · 人与权限\n\n固件 18.6.1 · 管理员\n上岗必读\n\n只读文档。卷一管\n日常，卷二管异常，\n本卷只讲一件事：\n管好人，别管坏事。\n\n——中控设备科",
         "第一章 权限体系\n\n管理员三件套：\n1.签发器（发卡柜台）\n2.操作员工牌\n3.审计日志\n\n权限只认服务端。\nGUI 只是前台，\n校验永远在服务端\n二次执行。",
         "第二章 签发规程\n\n签发器四步：\n1.放入空白工牌\n2.定次数与档位\n3.勾选在线玩家\n4.点授权\n\n次数 0 = 无限；\n正数 = 每张卡可\n用的管理员操作\n次数，用完即废。\n\n已签发的卡拒收回炉。",
         "第三章 工牌语义\n\n持卡 ≠ 管理员：\n卡只开放刷新率\n调节与门禁，\n不开放指令。\n\n卡被没收/作废，\n权限即刻失效。\n\n给谁发卡，谁\n就有一次「越权\n查看」的机会 ——\n发卡即授权。",
@@ -67,7 +123,7 @@ extends ItemWrittenBook {
      * 原版成书 ~21 个半角字符控制，仍是硬编码安全文件（理由同卷一）。
      */
     private static final String[] PAGES_EN = new String[] {
-        "RBMK Administrator\nHandbook Vol. III\n\nFirmware 18.2\nFor admins.\n\nRead-only. Vol. I\nruns the day, Vol. II\nthe emergency; this\none is about people\nand permissions.\n\n— Control Equip. Div.",
+        "RBMK Administrator\nHandbook Vol. III\n\nFirmware 18.6.1\nFor admins.\n\nRead-only. Vol. I\nruns the day, Vol. II\nthe emergency; this\none is about people\nand permissions.\n\n— Control Equip. Div.",
         "Ch.1 Permission\nModel\n\nThe admin trio:\n1. issuer (card counter)\n2. operator badge\n3. audit log\n\nThe server decides.\nGUIs are front desks;\nchecks always run\nagain server-side.",
         "Ch.2 Issuing\n\nIssuer, four steps:\n1. insert blank badges\n2. set uses and tiers\n3. tick online players\n4. press Authorize\n\nUses 0 = unlimited;\npositive = actions\nper card, then dead.\n\nIssued cards refuse\nto be re-melted.",
         "Ch.3 Badge Rules\n\nHolding a badge is\nnot being an admin:\nit opens tier tuning\nand gates only, no\ncommands.\n\nConfiscate or revoke\nthe card - rights die\nwith it instantly.\n\nIssuing a card grants\none peek beyond tier.\nIssuing = trust.",
@@ -113,10 +169,12 @@ extends ItemWrittenBook {
         NBTTagList pages = new NBTTagList();
         String[] src = lang != null && lang.startsWith("zh")
                 ? ItemRbmkManualVol3.PAGES : ItemRbmkManualVol3.PAGES_EN;
+        int pageCount = 0;
         for (int i = 0; i < src.length; ++i) {
-            pages.appendTag(new NBTTagString(src[i]));
+            pageCount += ItemRbmkManualVol3.appendPages(pages, src[i]);
         }
         tag.setTag("pages", pages);
+        tag.setInteger("PageCount", pageCount);
         tag.setInteger("generation", 0);
         tag.setString("Lang", lang == null ? "zh_cn" : lang);
         stack.setTagCompound(tag);
@@ -129,7 +187,14 @@ extends ItemWrittenBook {
         if (tag == null || !tag.hasKey("pages")) {
             return false;
         }
-        return tag.getTagList("pages", 8).tagCount() == ItemRbmkManualVol3.PAGES.length;
+        int actual = tag.getTagList("pages", 8).tagCount();
+        if (actual <= 0) {
+            return false;
+        }
+        if (tag.hasKey("PageCount")) {
+            return actual == tag.getInteger("PageCount");
+        }
+        return actual >= ItemRbmkManualVol3.PAGES.length;
     }
 
     /** 客户端当前语言码。仅客户端路径可调用。 */
@@ -174,7 +239,20 @@ extends ItemWrittenBook {
     @Override
     public void addInformation(ItemStack stack, World worldIn, List<String> tooltip,
             net.minecraft.client.util.ITooltipFlag flagIn) {
-        tooltip.add(I18n.translateToLocalFormatted(ItemRbmkManualVol3.TOOLTIP_KEY));
+        // 语言文件被改坏时 String.format 会抛 IllegalFormatException，
+        // 悬停就崩客户端，这里必须兜住。
+        try {
+            tooltip.add(I18n.translateToLocalFormatted(ItemRbmkManualVol3.TOOLTIP_KEY,
+                    ItemRbmkManualVol3.pageCount(stack)));
+        } catch (Throwable t) {
+            tooltip.add("§8pages: " + ItemRbmkManualVol3.pageCount(stack));
+        }
+        try {
+            tooltip.add(I18n.translateToLocalFormatted(ItemRbmkManualVol3.TOOLTIP_KEY + ".version",
+                    com.jiezhirbmkmod.Tags.VERSION));
+        } catch (Throwable t) {
+            tooltip.add("§7" + com.jiezhirbmkmod.Tags.VERSION);
+        }
     }
 
     /** 创造模式物品栏只给出厂状态的那一本 */

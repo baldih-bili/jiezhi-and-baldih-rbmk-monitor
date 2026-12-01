@@ -45,11 +45,73 @@ extends ItemWrittenBook {
     private static final String TOOLTIP_KEY = "tooltip.jiezhirbmkmod.rbmk_manual_vol2";
 
     /**
+     * v18.6.1 单页字符上限。原版书页可视区约 13 行 × 19 半角字符，超过这个
+     * 长度会被裁掉；这里超过就自动拆页，绝不让一整段塞进一页。
+     */
+    private static final int MAX_PAGE_CHARS = 256;
+
+    /**
+     * 把一页可能超长的文本按行拆成多页塞进 pages；优先在换行处断开（保住
+     * 排版），某一孤立行本身超长时才按字符硬切。返回实际写入页数。
+     */
+    private static int appendPages(NBTTagList pages, String text) {
+        if (text == null) {
+            return 0;
+        }
+        int written = 0;
+        StringBuilder cur = new StringBuilder();
+        String[] lines = text.split("\n", -1);
+        for (int i = 0; i < lines.length; ++i) {
+            String line = lines[i];
+            while (line.length() > MAX_PAGE_CHARS) {
+                if (cur.length() > 0) {
+                    pages.appendTag(new NBTTagString(cur.toString()));
+                    ++written;
+                    cur.setLength(0);
+                }
+                pages.appendTag(new NBTTagString(line.substring(0, MAX_PAGE_CHARS)));
+                ++written;
+                line = line.substring(MAX_PAGE_CHARS);
+            }
+            int need = cur.length() + (cur.length() > 0 ? 1 : 0) + line.length();
+            if (need > MAX_PAGE_CHARS && cur.length() > 0) {
+                pages.appendTag(new NBTTagString(cur.toString()));
+                ++written;
+                cur.setLength(0);
+            }
+            if (cur.length() > 0) {
+                cur.append('\n');
+            }
+            cur.append(line);
+        }
+        // 边界：整页为空 / 只有换行时，上面的循环不会写入任何东西 ——
+        // 这一页会被静默吞掉，书里就少一页。这里补一次兜底。
+        if (cur.length() > 0 || written == 0) {
+            pages.appendTag(new NBTTagString(cur.toString()));
+            ++written;
+        }
+        return written;
+    }
+
+    /** 这本书当前的实际页数（读 NBT；没有 NBT 时回落到源数组长度）。 */
+    public static int pageCount(ItemStack stack) {
+        NBTTagCompound tag = stack == null ? null : stack.getTagCompound();
+        if (tag != null && tag.hasKey("pages")) {
+            int n = tag.getTagList("pages", 8).tagCount();
+            if (n > 0) {
+                return n;
+            }
+        }
+        return ItemRbmkManualVol2.PAGES.length;
+    }
+
+
+    /**
      * 全部页面。行宽与卷一同规矩：每行 ≤14 个全角字，每页控制在约
      * 170 个字符内，超出会被原版截到下一页、排版就散了。
      */
     private static final String[] PAGES = new String[] {
-        "《RBMK 应急规程》\n操作手册 · 卷二\n\n固件 18.2 · 持证必读\n\n只读文档，与卷一\n配套使用。本卷只\n讲一件事：出事时\n该做什么。\n\n——中控设备科",
+        "《RBMK 应急规程》\n操作手册 · 卷二\n\n固件 18.6.1 · 持证必读\n\n只读文档，与卷一\n配套使用。本卷只\n讲一件事：出事时\n该做什么。\n\n——中控设备科",
         "第一章 事故分级\n\nL1 注意 黄\nL2 警告 橙\nL3 严重 红\nL4 灾难 闪白\n\n颜色只认屏，\n不认记忆。看到\n什么颜色，\n按什么响应。",
         "第二章 预警响应\n\nL1/L2 三查：\n1.查事件日志\n2.查趋势走向\n3.查现场设备\n\n确认是误报也要\n留记录：误报\n本身就是数据。\n\n60 秒内回复确认。",
         "第三章 严重响应\n\nL3 红色：15 秒\n内到场，双人\n复核，一人操作\n一人读规程。\n\n单人不得处置\nL3 事件。凑不出\n第二个人，就先\n按规程 SCRAM\n再叫人。",
@@ -69,7 +131,7 @@ extends ItemWrittenBook {
      * 原版成书 ~21 个半角字符控制，仍是硬编码安全文件（理由同卷一）。
      */
     private static final String[] PAGES_EN = new String[] {
-        "RBMK Emergency\nProcedures Vol. II\n\nFirmware 18.2\nRequired reading.\n\nRead-only companion\nto Vol. I. This volume\ncovers one thing:\nwhat to do when it\ngoes wrong.\n\n— Control Equip. Div.",
+        "RBMK Emergency\nProcedures Vol. II\n\nFirmware 18.6.1\nRequired reading.\n\nRead-only companion\nto Vol. I. This volume\ncovers one thing:\nwhat to do when it\ngoes wrong.\n\n— Control Equip. Div.",
         "Ch.1 Severity\n\nL1 notice   yellow\nL2 warning  orange\nL3 critical red\nL4 disaster strobe\n\nTrust the screen\ncolor, not memory.\nMatch the response\nto the color you\nsee.",
         "Ch.2 L1/L2\n\nThree checks:\n1. event log\n2. trend direction\n3. field equipment\n\nLog false alarms\ntoo: a false alarm\nis data.\n\nAcknowledge within\n60 seconds.",
         "Ch.3 L3 Response\n\nL3 red: on scene in\n15 seconds, two-\nperson rule - one\noperates, one reads\nthe procedure.\n\nNever handle L3\nalone. No second\nperson? SCRAM first,\ncall for help\nsecond.",
@@ -101,10 +163,12 @@ extends ItemWrittenBook {
         tag.setString("title", ItemRbmkManualVol2.TITLE);
         tag.setString("author", ItemRbmkManualVol2.AUTHOR);
         NBTTagList pages = new NBTTagList();
+        int pageCount = 0;
         for (int i = 0; i < ItemRbmkManualVol2.PAGES.length; ++i) {
-            pages.appendTag(new NBTTagString(ItemRbmkManualVol2.PAGES[i]));
+            pageCount += ItemRbmkManualVol2.appendPages(pages, ItemRbmkManualVol2.PAGES[i]);
         }
         tag.setTag("pages", pages);
+        tag.setInteger("PageCount", pageCount);
         // generation 0 = 原版，1 = 复制本，2 = 复制本的复制本。手册只允许 0
         tag.setInteger("generation", 0);
         stack.setTagCompound(tag);
@@ -117,7 +181,15 @@ extends ItemWrittenBook {
         if (tag == null || !tag.hasKey("pages")) {
             return false;
         }
-        return tag.getTagList("pages", 8).tagCount() == ItemRbmkManualVol2.PAGES.length;
+        int actual = tag.getTagList("pages", 8).tagCount();
+        if (actual <= 0) {
+            return false;
+        }
+        if (tag.hasKey("PageCount")) {
+            return actual == tag.getInteger("PageCount");
+        }
+        // 旧书没有 PageCount：页数不少于源页数即视为完整
+        return actual >= ItemRbmkManualVol2.PAGES.length;
     }
 
     // ---- v17.7 双语辅助（与卷一同款三件套，见卷一类注释） ----
@@ -152,10 +224,12 @@ extends ItemWrittenBook {
         tag.setString("author", ItemRbmkManualVol2.authorFor(lang));
         NBTTagList pages = new NBTTagList();
         String[] src = ItemRbmkManualVol2.pagesFor(lang);
+        int pageCount = 0;
         for (int i = 0; i < src.length; ++i) {
-            pages.appendTag(new NBTTagString(src[i]));
+            pageCount += ItemRbmkManualVol2.appendPages(pages, src[i]);
         }
         tag.setTag("pages", pages);
+        tag.setInteger("PageCount", pageCount);
         tag.setInteger("generation", 0);
         tag.setString("Lang", lang == null ? "zh_cn" : lang);
         stack.setTagCompound(tag);
@@ -194,7 +268,20 @@ extends ItemWrittenBook {
     @Override
     public void addInformation(ItemStack stack, World worldIn, List<String> tooltip,
             net.minecraft.client.util.ITooltipFlag flagIn) {
-        tooltip.add(I18n.translateToLocalFormatted(ItemRbmkManualVol2.TOOLTIP_KEY));
+        // 语言文件被改坏时 String.format 会抛 IllegalFormatException，
+        // 悬停就崩客户端，这里必须兜住。
+        try {
+            tooltip.add(I18n.translateToLocalFormatted(ItemRbmkManualVol2.TOOLTIP_KEY,
+                    ItemRbmkManualVol2.pageCount(stack)));
+        } catch (Throwable t) {
+            tooltip.add("§8pages: " + ItemRbmkManualVol2.pageCount(stack));
+        }
+        try {
+            tooltip.add(I18n.translateToLocalFormatted(ItemRbmkManualVol2.TOOLTIP_KEY + ".version",
+                    com.jiezhirbmkmod.Tags.VERSION));
+        } catch (Throwable t) {
+            tooltip.add("§7" + com.jiezhirbmkmod.Tags.VERSION);
+        }
     }
 
     /** 创造模式物品栏只给出厂状态的那一本 */
