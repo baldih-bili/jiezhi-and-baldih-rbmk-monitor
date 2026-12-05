@@ -54,7 +54,18 @@ extends Item {
     public static final String SCREEN_PPT = "screen.jiezhirbmkmod.ppt";
 
     public ItemRefreshTuner() {
-        this.setRegistryName("jiezhirbmkmod", "rbmk_refresh_tuner");
+        this("rbmk_refresh_tuner");
+    }
+
+    /**
+     * Registry name is set exactly once, here. Forge's
+     * {@code IForgeRegistryEntry.Impl#setRegistryName} throws
+     * IllegalStateException on a second call, so subclasses (notably
+     * {@link ItemRefreshTunerBasic}) must pass their own id through
+     * {@code super(...)} instead of calling setRegistryName again.
+     */
+    protected ItemRefreshTuner(String registryName) {
+        this.setRegistryName("jiezhirbmkmod", registryName);
         this.setTranslationKey("rbmk_refresh_tuner");
         this.setMaxStackSize(1);
         this.setCreativeTab(ModItems.TAB);

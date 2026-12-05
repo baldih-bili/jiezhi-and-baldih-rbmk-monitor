@@ -1,6 +1,18 @@
 RBMK Monitor - Changelog
 ========================
 
+18.6.2
+- Fixed the startup crash in ItemRefreshTunerBasic: because it extends
+  ItemRefreshTuner, the super constructor had already set the registry name
+  "rbmk_refresh_tuner"; calling setRegistryName a second time with
+  "rbmk_refresh_tuner_basic_v1" threw IllegalStateException and aborted mod
+  loading. Subclasses now pass their registry name through super(...), and
+  Forge sees each name exactly once.
+- Aligned version metadata: Tags.VERSION / build.gradle / changelog had drifted
+  (18.6.0 vs 18.6.1); all now read 18.6.2.
+- mcmod.info: the /give example for the basic tuner now uses the real registry
+  id `rbmk_refresh_tuner_basic_v1`.
+
 18.6.1
 - 屏幕渲染距离默认改为「始终关闭」(-1)：不做距离剔除，等于 18.5 的原版显示。
   * ClientScreenSettings.maxRenderDistance 默认值 32 -> -1。

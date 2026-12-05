@@ -24,7 +24,10 @@ public class ItemRefreshTunerBasic
 extends ItemRefreshTuner {
 
     public ItemRefreshTunerBasic() {
-        this.setRegistryName("jiezhirbmkmod", "rbmk_refresh_tuner_basic_v1");
+        // v18.6.2 fix: the super constructor used to hard-code
+        // "rbmk_refresh_tuner", and calling setRegistryName here a second time
+        // threw IllegalStateException during ModItems class initialization.
+        super("rbmk_refresh_tuner_basic_v1");
         this.setTranslationKey("rbmk_refresh_tuner_basic");
     }
 
