@@ -18,8 +18,6 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * v17.9 黑客玩法二期 · 反向追踪：{@code /rbmktrace [玩家]}（权限等级 2）。
@@ -36,18 +34,13 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  * </ul>
  *
  * <p>只读命令：不改任何状态；查询本身写一条 TRACE 审计痕（谁在何时
- * 查了谁）。与 {@link RevokeCommand} 同款注册方式。</p>
+ * 查了谁）。与 {@link RevokeCommand} 一样由主类的 FML 生命周期回调注册。</p>
  */
 public class TraceCommand
 extends CommandBase {
 
     /** 无参数模式：以命令发出者为中心的扫描半径 */
     public static final int TRACE_RADIUS = 64;
-
-    @SubscribeEvent
-    public void onServerStarting(FMLServerStartingEvent event) {
-        event.registerServerCommand(this);
-    }
 
     @Override
     public String getName() {

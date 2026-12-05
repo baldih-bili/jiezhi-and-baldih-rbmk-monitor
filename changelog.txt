@@ -1,6 +1,18 @@
 RBMK Monitor - Changelog
 ========================
 
+18.6.3
+- Fixed the next startup crash exposed after 18.6.2: AuditCommand,
+  RevokeCommand, TraceCommand and CompatCommand subscribed to
+  FMLServerStartingEvent with @SubscribeEvent on MinecraftForge.EVENT_BUS.
+  In Forge 1.12.2 that event extends FMLEvent, not eventhandler.Event, so
+  EventBus.register throws IllegalArgumentException and aborts preInit.
+- Commands are now registered in RbmkMonitorMod.onServerStarting via
+  @Mod.EventHandler / event.registerServerCommand(...); the four command
+  classes no longer carry the invalid subscription. This bug had been hidden
+  behind the 18.6.2 registry-name crash.
+- Version bumped 18.6.2 -> 18.6.3.
+
 18.6.2
 - Fixed the startup crash in ItemRefreshTunerBasic: because it extends
   ItemRefreshTuner, the super constructor had already set the registry name

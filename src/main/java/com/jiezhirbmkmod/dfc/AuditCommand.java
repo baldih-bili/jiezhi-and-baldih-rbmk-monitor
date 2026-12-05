@@ -12,8 +12,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * v17.7 审计查询命令：{@code /rbmkaudit [n]}。
@@ -22,16 +20,11 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  * 与黑客开关变动，普通玩家不该翻。默认打印最近 20 条，最多 200 条
  * （内存尾迹的容量上限，更早的请去存档目录翻 {@code rbmk_audit.log}）。</p>
  *
- * <p>{@link #onServerStarting} 挂在 Forge 事件总线上，由主类在 init 时
- * 注册 —— 与 HackAppManager 同款注册方式，不需要额外的启动钩子。</p>
+ * <p>由主类 {@code RbmkMonitorMod.onServerStarting} 通过 FML 生命周期
+ * 注册（v18.6.3 起；FMLServerStartingEvent 不能走 Forge 事件总线）。</p>
  */
 public class AuditCommand
 extends CommandBase {
-
-    @SubscribeEvent
-    public void onServerStarting(FMLServerStartingEvent event) {
-        event.registerServerCommand(this);
-    }
 
     @Override
     public String getName() {

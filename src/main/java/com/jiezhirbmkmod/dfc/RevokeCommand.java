@@ -13,8 +13,6 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
-import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * v17.7 工牌吊销命令：{@code /rbmkrevoke <玩家|all>}。
@@ -24,16 +22,11 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
  * 管理员再按需重签。按人吊销只灭发给该名字的卡；全服吊销
  * （{@code all}）连旧版无持有人记录的卡一并灭掉。</p>
  *
- * <p>与 {@link AuditCommand} 同款注册方式（Forge 事件总线订阅
- * FMLServerStartingEvent），数据层在 {@link BadgeRevocation}。</p>
+ * <p>与 {@link AuditCommand} 同款注册方式（主类的 FML 生命周期回调
+ * onServerStarting），数据层在 {@link BadgeRevocation}。</p>
  */
 public class RevokeCommand
 extends CommandBase {
-
-    @SubscribeEvent
-    public void onServerStarting(FMLServerStartingEvent event) {
-        event.registerServerCommand(this);
-    }
 
     @Override
     public String getName() {

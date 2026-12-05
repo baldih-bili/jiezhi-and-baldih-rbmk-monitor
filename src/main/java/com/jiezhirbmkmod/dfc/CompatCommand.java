@@ -12,8 +12,6 @@ import net.minecraft.util.text.TextComponentString;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.ModContainer;
-import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 
 /**
@@ -38,11 +36,6 @@ extends CommandBase {
     /** 排除掉自身与平台自带的容器，不参与冲突扫描 */
     private static final String[] IGNORED_MODS =
             {"jiezhirbmkmod", "mcp", "fml", "forge", "minecraft", "mercurius_updater"};
-
-    @SubscribeEvent
-    public void onServerStarting(FMLServerStartingEvent event) {
-        event.registerServerCommand(this);
-    }
 
     @Override
     public String getName() {

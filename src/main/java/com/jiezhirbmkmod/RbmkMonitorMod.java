@@ -18,6 +18,7 @@ import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.SidedProxy;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.network.IGuiHandler;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.registry.GameRegistry;
@@ -73,13 +74,10 @@ public class RbmkMonitorMod {
         GameRegistry.registerTileEntity(com.jiezhirbmkmod.block.TileRbmkPatrol.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_patrol"));
         // v17.9 多堆芯聚合中控
         GameRegistry.registerTileEntity(com.jiezhirbmkmod.block.TileRbmkAggregate.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_aggregate"));
-        MinecraftForge.EVENT_BUS.register((Object)new com.jiezhirbmkmod.dfc.AuditCommand());
-        // v17.7: 工牌吊销命令 /rbmkrevoke —— 与审计命令同款注册方式
-        MinecraftForge.EVENT_BUS.register((Object)new com.jiezhirbmkmod.dfc.RevokeCommand());
-        // v17.9 黑客玩法二期：反向追踪 /rbmktrace
-        MinecraftForge.EVENT_BUS.register((Object)new com.jiezhirbmkmod.dfc.TraceCommand());
-        // v17.9 兼容探针 /rbmkcompat（纯只读，任何玩家可用）
-        MinecraftForge.EVENT_BUS.register((Object)new com.jiezhirbmkmod.dfc.CompatCommand());
+        // v18.6.3: 命令改由 onServerStarting 通过 FML 生命周期注册。
+        // 不能注册到 MinecraftForge.EVENT_BUS：FMLServerStartingEvent 继承
+        // FMLEvent，不是 eventhandler.Event，@SubscribeEvent 会在 register 时抛
+        // IllegalArgumentException。
         net.minecraftforge.fml.common.registry.EntityRegistry.registerModEntity(
                 (ResourceLocation)new ResourceLocation(Tags.MODID, "flying_block"),
                 com.jiezhirbmkmod.entity.EntityFlyingBlock.class,
@@ -92,6 +90,23 @@ public class RbmkMonitorMod {
     @Mod.EventHandler
     public void init(FMLInitializationEvent event) {
         proxy.init();
+    }
+
+    /**
+     * v18.6.3: register all four commands through the FML lifecycle.
+     *
+     * <p>FMLServerStartingEvent is an {@code FMLEvent}, not an
+     * {@code eventhandler.Event}. Subscribing to it on MinecraftForge.EVENT_BUS
+     * with {@code @SubscribeEvent} throws IllegalArgumentException during
+     * EventBus.register and aborts mod loading. {@code @Mod.EventHandler} on
+     * the mod class is the supported 1.12.2 path for this event.</p>
+     */
+    @Mod.EventHandler
+    public void onServerStarting(FMLServerStartingEvent event) {
+        event.registerServerCommand(new com.jiezhirbmkmod.dfc.AuditCommand());
+        event.registerServerCommand(new com.jiezhirbmkmod.dfc.RevokeCommand());
+        event.registerServerCommand(new com.jiezhirbmkmod.dfc.TraceCommand());
+        event.registerServerCommand(new com.jiezhirbmkmod.dfc.CompatCommand());
     }
 
     /**
