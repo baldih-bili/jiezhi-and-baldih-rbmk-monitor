@@ -1,6 +1,25 @@
 RBMK Monitor - Changelog
 ========================
 
+18.6.4
+- Fixed placed PPT/custom/cycle screens being invisible while still having a
+  collision box. Forge 1.12.2 looks up TileEntitySpecialRenderers by the exact
+  tile class; renderers bound to TileRbmkMonitorScreen / TileRbmkMediaScreen
+  did not cover their subclasses. All screen tile classes are now bound
+  explicitly.
+- Fixed block models for aggregate hub, patrol hub, badge issuer and alarm
+  light: their blockstates pointed at models/rbmk_*.json instead of
+  models/block/rbmk_*.json, so placed blocks showed no model.
+- Fixed PDA inventory icon (purple/black missing model): it was the only item
+  without an explicit ModelLoader binding.
+- Replaced duplicate/wrong icons for the media screen (real), network router
+  and aggregate hub with distinct pixel-art textures.
+- Fixed unlocalized `tile.rbmk_aggregate.name` and added missing patrol/screen
+  part translation keys.
+- Split control/network devices into a separate "RBMK Devices" creative tab so
+  the display tab is no longer cluttered.
+- Version bumped 18.6.3 -> 18.6.4.
+
 18.6.3
 - Fixed the next startup crash exposed after 18.6.2: AuditCommand,
   RevokeCommand, TraceCommand and CompatCommand subscribed to

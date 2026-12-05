@@ -20,6 +20,13 @@ public class ModBlocks {
             return new ItemStack(RBMK_SCREEN);
         }
     };
+    /** v18.6.4: 控制/网络设备单独成 tab，避免和十几种显示屏混在一起 */
+    public static final CreativeTabs TAB_DEVICE = new CreativeTabs("jiezhirbmkmod_device"){
+
+        public ItemStack createIcon() {
+            return new ItemStack(RBMK_ROUTER);
+        }
+    };
     public static final Block RBMK_SCREEN = new BlockRbmkScreen();
     public static final ItemBlock ITEM_RBMK_SCREEN = new ItemBlock(RBMK_SCREEN);
     public static final Block RBMK_MONITOR = new BlockRbmkMonitor();
@@ -145,26 +152,26 @@ public class ModBlocks {
         ITEM_RBMK_GRAPH.setRegistryName(RBMK_GRAPH.getRegistryName());
         ITEM_RBMK_GRAPH.setCreativeTab(TAB_SCREEN);
         ITEM_RBMK_SIREN.setRegistryName(RBMK_SIREN.getRegistryName());
-        ITEM_RBMK_SIREN.setCreativeTab(TAB_SCREEN);
+        ITEM_RBMK_SIREN.setCreativeTab(TAB_DEVICE);
         ITEM_RBMK_SIREN.setHasSubtypes(true);
         ITEM_RBMK_TERMINAL.setRegistryName(RBMK_TERMINAL.getRegistryName());
         ITEM_RBMK_TERMINAL.setCreativeTab(TAB_SCREEN);
         ITEM_RBMK_TERM_SCREEN.setRegistryName(RBMK_TERM_SCREEN.getRegistryName());
         ITEM_RBMK_TERM_SCREEN.setCreativeTab(TAB_SCREEN);
         ITEM_RBMK_ROUTER.setRegistryName(RBMK_ROUTER.getRegistryName());
-        ITEM_RBMK_ROUTER.setCreativeTab(TAB_SCREEN);
+        ITEM_RBMK_ROUTER.setCreativeTab(TAB_DEVICE);
         ITEM_RBMK_MEDIA_SCREEN.setRegistryName(RBMK_MEDIA_SCREEN.getRegistryName());
         ITEM_RBMK_MEDIA_SCREEN.setCreativeTab(TAB_SCREEN);
         ITEM_RBMK_PPT_SCREEN.setRegistryName(RBMK_PPT_SCREEN.getRegistryName());
         ITEM_RBMK_PPT_SCREEN.setCreativeTab(TAB_SCREEN);
         ITEM_RBMK_ALARM_LIGHT.setRegistryName(RBMK_ALARM_LIGHT.getRegistryName());
-        ITEM_RBMK_ALARM_LIGHT.setCreativeTab(TAB_SCREEN);
+        ITEM_RBMK_ALARM_LIGHT.setCreativeTab(TAB_DEVICE);
         ITEM_RBMK_ISSUER.setRegistryName(RBMK_ISSUER.getRegistryName());
-        ITEM_RBMK_ISSUER.setCreativeTab(TAB_SCREEN);
+        ITEM_RBMK_ISSUER.setCreativeTab(TAB_DEVICE);
         ITEM_RBMK_PATROL.setRegistryName(RBMK_PATROL.getRegistryName());
-        ITEM_RBMK_PATROL.setCreativeTab(TAB_SCREEN);
+        ITEM_RBMK_PATROL.setCreativeTab(TAB_DEVICE);
         ITEM_RBMK_AGGREGATE.setRegistryName(RBMK_AGGREGATE.getRegistryName());
-        ITEM_RBMK_AGGREGATE.setCreativeTab(TAB_SCREEN);
+        ITEM_RBMK_AGGREGATE.setCreativeTab(TAB_DEVICE);
 
         // v17.4 real screens
         ITEM_RBMK_SCREEN_REAL.setRegistryName(RBMK_SCREEN_REAL.getRegistryName());

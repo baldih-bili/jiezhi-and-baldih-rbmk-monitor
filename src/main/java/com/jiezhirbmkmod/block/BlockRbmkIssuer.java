@@ -44,7 +44,7 @@ implements net.minecraft.block.ITileEntityProvider {
         this.setHardness(2.5F);
         this.setResistance(8.0F);
         this.setSoundType(SoundType.METAL);
-        this.setCreativeTab(ModBlocks.TAB_SCREEN);
+        this.setCreativeTab(ModBlocks.TAB_DEVICE);
     }
 
     @Override

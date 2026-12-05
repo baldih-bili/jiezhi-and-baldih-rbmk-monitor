@@ -69,13 +69,23 @@ extends CommonProxy {
         // v18.2 黑匣子管理（客户端聊天命令 /rbmkhistory list|merge）
         net.minecraftforge.client.ClientCommandHandler.instance.registerCommand(
                 new com.jiezhirbmkmod.client.RbmkHistoryCommand());
-        ClientRegistry.bindTileEntitySpecialRenderer(TileRbmkMonitorScreen.class, (TileEntitySpecialRenderer)new RenderRbmkMonitorScreen());
+        // 1.12 的 TESR 绑定按 TileEntity 的“精确类”查找，父类绑定不会自动覆盖子类。
+        // 这几个屏幕方块创建的是各自的 TE 子类，必须单独绑定，否则放置后只剩碰撞箱、
+        // 画面完全不渲染（PPT/自定义/轮播都踩过这个坑）。
+        ClientRegistry.bindTileEntitySpecialRenderer(TileRbmkMonitorScreen.class,
+                (TileEntitySpecialRenderer)new RenderRbmkMonitorScreen());
         ClientRegistry.bindTileEntitySpecialRenderer(com.jiezhirbmkmod.block.TileRbmkMediaScreen.class,
                 (TileEntitySpecialRenderer)new com.jiezhirbmkmod.client.dfc.RenderRbmkMediaScreen());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.jiezhirbmkmod.block.TileRbmkPptScreen.class,
+                (TileEntitySpecialRenderer)new com.jiezhirbmkmod.client.dfc.RenderRbmkMediaScreen());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.jiezhirbmkmod.block.TileCustomScreen.class,
+                (TileEntitySpecialRenderer)new RenderRbmkMonitorScreen());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.jiezhirbmkmod.block.TileRbmkCycleScreen.class,
+                (TileEntitySpecialRenderer)new RenderRbmkMonitorScreen());
+        ClientRegistry.bindTileEntitySpecialRenderer(com.jiezhirbmkmod.block.TileRbmkTermScreen.class,
+                (TileEntitySpecialRenderer)new RenderRbmkMonitorScreen());
         ClientRegistry.bindTileEntitySpecialRenderer(com.jiezhirbmkmod.block.TileAlarmLight.class,
                 (TileEntitySpecialRenderer)new com.jiezhirbmkmod.client.render.RenderAlarmLight());
-        // the terminal wall display is its own TE subclass, give it the same renderer
-        ClientRegistry.bindTileEntitySpecialRenderer(com.jiezhirbmkmod.block.TileRbmkTermScreen.class, (TileEntitySpecialRenderer)new RenderRbmkMonitorScreen());
         net.minecraftforge.fml.client.registry.RenderingRegistry.registerEntityRenderingHandler(
                 com.jiezhirbmkmod.entity.EntityFlyingBlock.class,
                 new net.minecraftforge.fml.client.registry.IRenderFactory<com.jiezhirbmkmod.entity.EntityFlyingBlock>() {
@@ -230,6 +240,7 @@ extends CommonProxy {
             }
         }
         this.bindItemModel(ModItems.RBMK_LAPTOP, "jiezhirbmkmod:rbmk_laptop");
+        this.bindItemModel(ModItems.RBMK_PDA, "jiezhirbmkmod:rbmk_pda");
         this.bindItemModel(ModItems.RBMK_REMOTE, "jiezhirbmkmod:rbmk_remote");
         this.bindItemModel(ModItems.RBMK_PPT_REMOTE, "jiezhirbmkmod:rbmk_ppt_remote");
         this.bindItemModel(ModItems.RBMK_REFRESH_TUNER, "jiezhirbmkmod:rbmk_refresh_tuner");

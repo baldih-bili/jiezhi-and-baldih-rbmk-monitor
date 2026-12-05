@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "jiezhirbmkmod:rbmk_issuer"
+      "model": "jiezhirbmkmod:block/rbmk_issuer"
     }
   }
 }

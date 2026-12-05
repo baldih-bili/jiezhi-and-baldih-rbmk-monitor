@@ -95,7 +95,7 @@ public class BlockAlarmLight extends Block {
         this.setResistance(6.0F);
         this.setSoundType(SoundType.METAL);
         this.setHarvestLevel("pickaxe", 0);
-        this.setCreativeTab(ModBlocks.TAB_SCREEN);
+        this.setCreativeTab(ModBlocks.TAB_DEVICE);
         this.setLightLevel(0.0F);
         this.setDefaultState(this.blockState.getBaseState()
                 .withProperty(FACING, EnumFacing.UP)

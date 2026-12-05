@@ -1,5 +1,6 @@
 itemGroup.jiezhirbmkmod=jiezhirbmkmod物品
 itemGroup.jiezhirbmkmod_screen=RBMK显示器
+itemGroup.jiezhirbmkmod_device=RBMK设备
 
 tile.rbmk_screen.name=RBMK 监控显示器
 tile.rbmk_monitor.name=RBMK 堆芯监视器
@@ -11,6 +12,9 @@ tile.rbmk_siren.name=RBMK 警报器
 tile.rbmk_terminal.name=RBMK 终端显示屏
 tile.rbmk_term_screen.name=RBMK 终端大屏
 tile.rbmk_router.name=RBMK 网络路由器
+tile.rbmk_aggregate.name=多堆芯聚合中控
+tile.rbmk_patrol.name=RBMK 巡屏中控
+tile.rbmk_screen_part.name=RBMK 显示屏部件
 
 # ---- 显示屏 tooltip（v7.1 补齐：原先这三组键缺失，工具栏会显示原始 key）----
 tooltip.jiezhirbmkmod.rbmk_screen.0=%s 格吊装多方块（4x3），右键开关机

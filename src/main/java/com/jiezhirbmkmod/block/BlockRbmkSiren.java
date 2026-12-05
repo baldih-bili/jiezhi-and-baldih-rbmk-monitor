@@ -47,7 +47,7 @@ public class BlockRbmkSiren extends Block {
         this.setResistance(10.0F);
         this.setSoundType(SoundType.METAL);
         this.setHarvestLevel("pickaxe", 0);
-        this.setCreativeTab(ModBlocks.TAB_SCREEN);
+        this.setCreativeTab(ModBlocks.TAB_DEVICE);
         this.setDefaultState(this.blockState.getBaseState().withProperty(COLOR, net.minecraft.item.EnumDyeColor.RED));
     }
 

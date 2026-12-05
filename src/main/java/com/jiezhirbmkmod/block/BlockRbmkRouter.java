@@ -19,6 +19,6 @@ public class BlockRbmkRouter extends Block {
         this.setSoundType(SoundType.METAL);
         this.setHarvestLevel("pickaxe", 0);
         this.setLightLevel(0.15F);
-        this.setCreativeTab(ModBlocks.TAB_SCREEN);
+        this.setCreativeTab(ModBlocks.TAB_DEVICE);
     }
 }

@@ -1,5 +1,6 @@
 itemGroup.jiezhirbmkmod=jiezhirbmkmod Items
 itemGroup.jiezhirbmkmod_screen=RBMK Screens
+itemGroup.jiezhirbmkmod_device=RBMK Devices
 
 tile.rbmk_screen.name=RBMK Monitor Panel
 tile.rbmk_monitor.name=RBMK Core Monitor
@@ -11,6 +12,9 @@ tile.rbmk_siren.name=RBMK Alarm Siren
 tile.rbmk_terminal.name=RBMK Terminal
 tile.rbmk_term_screen.name=RBMK Terminal Display
 tile.rbmk_router.name=RBMK Network Router
+tile.rbmk_aggregate.name=Reactor Aggregate Hub
+tile.rbmk_patrol.name=RBMK Patrol Hub
+tile.rbmk_screen_part.name=RBMK Display Part
 
 # ---- Screen tooltips (v7.1: these keys were missing in v7.0, hotbar showed raw keys) ----
 tooltip.jiezhirbmkmod.rbmk_screen.0=%s-block ceiling mount (4x3), right-click to toggle
