@@ -149,6 +149,10 @@ extends CommonProxy {
         if (id == CommonProxy.GUI_AGGREGATE) {
             return new com.jiezhirbmkmod.client.gui.GuiRbmkAggregate();
         }
+        // v18.8 值班时间线：列表由 MessageDutyTimeline 下发，GUI 自己也会请求
+        if (id == CommonProxy.GUI_DUTY_TIMELINE) {
+            return new com.jiezhirbmkmod.client.gui.GuiDutyTimeline();
+        }
         if (id == CommonProxy.GUI_ALARM_LIGHT) {
             TileEntity te7 = world.getTileEntity(new BlockPos(x, y, z));
             if (te7 instanceof com.jiezhirbmkmod.block.TileAlarmLight) {
@@ -241,6 +245,9 @@ extends CommonProxy {
         }
         this.bindItemModel(ModItems.RBMK_LAPTOP, "jiezhirbmkmod:rbmk_laptop");
         this.bindItemModel(ModItems.RBMK_PDA, "jiezhirbmkmod:rbmk_pda");
+        // v18.8 数据卡带 / 结构扫描仪（单独绑定，避免 18.6.4 那种"紫黑块"复发）
+        this.bindItemModel(ModItems.RBMK_DATA_CARTRIDGE, "jiezhirbmkmod:rbmk_data_cartridge");
+        this.bindItemModel(ModItems.RBMK_STRUCTURE_SCANNER, "jiezhirbmkmod:rbmk_structure_scanner");
         this.bindItemModel(ModItems.RBMK_REMOTE, "jiezhirbmkmod:rbmk_remote");
         this.bindItemModel(ModItems.RBMK_PPT_REMOTE, "jiezhirbmkmod:rbmk_ppt_remote");
         this.bindItemModel(ModItems.RBMK_REFRESH_TUNER, "jiezhirbmkmod:rbmk_refresh_tuner");

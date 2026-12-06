@@ -30,6 +30,8 @@ implements IGuiHandler {
     public static final int GUI_PATROL = 12;
     /** v17.9 多堆芯聚合中控 GUI（归属表走 MessageAggregateSync 专用包，无槽） */
     public static final int GUI_AGGREGATE = 13;
+    /** v18.8 值班时间线 GUI（数据走 MessageDutyTimeline 专用包，无槽） */
+    public static final int GUI_DUTY_TIMELINE = 14;
 
     public void preInit() {
     }
@@ -55,7 +57,7 @@ implements IGuiHandler {
             return null;
         }
         if (id == GUI_ALERT || id == GUI_SIREN || id == GUI_TERMINAL || id == GUI_LAPTOP
-                || id == GUI_ALARM_LIGHT) {
+                || id == GUI_ALARM_LIGHT || id == GUI_DUTY_TIMELINE) {
             // These screens are plain GuiScreens, but Forge's openGui() only
             // sends the OpenGui packet when the server side returns a
             // non-null container. Returning an empty container is the

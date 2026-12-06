@@ -67,6 +67,10 @@ public class MessageTerminalCommand implements IMessage {
             "watch <m> <op> <v> do <a>   threshold guard rule: m=heat/peak/flux/water/steam/enrich/xenon, op=> or <, a=scram/alarm/audit",
             "watch list               show all guard rules",
             "watch del <n>            delete rule #n; watch clear deletes all",
+            "timeline [n|gui|export]  duty timeline: recent events / GUI / CSV+HTML",
+            "link <level> do <action> alarm-link matrix (alarm/scram/audit/msg/redstone/light)",
+            "link list|del <n>|clear  manage alarm-link rules",
+            "cartridge                replay the held RBMK data cartridge",
             "history                  list previously typed commands (local)",
             "cls                      clear the screen (local)",
             "exit                     close the terminal (local)"
@@ -81,7 +85,8 @@ public class MessageTerminalCommand implements IMessage {
     public static final String[] WATCH_METRICS = new String[]{"heat", "peak", "flux", "water", "steam", "enrich", "xenon"};
     public static final String[] WATCH_ACTIONS = new String[]{"scram", "alarm", "audit"};
     public static final String[] COMMANDS = new String[]{"help", "status", "rods", "scram", "bind", "clear",
-            "cls", "exit", "az5", "unbind", "quit", "where", "siren", "history", "watch", "void"};
+            "cls", "exit", "az5", "unbind", "quit", "where", "siren", "history", "watch", "void",
+            "timeline", "link", "cartridge"};
 
     public static final class CmdLine {
         public final int color;
@@ -465,6 +470,12 @@ public class MessageTerminalCommand implements IMessage {
                 Handler.cmdVoid(world, console, out);
             } else if ("watch".equals(cmd)) {
                 Handler.cmdWatch(world, console, parts, out, player);
+            } else if ("timeline".equals(cmd)) {
+                Handler.cmdTimeline(world, console, parts, out, player);
+            } else if ("link".equals(cmd)) {
+                Handler.cmdLink(world, console, parts, out, player);
+            } else if ("cartridge".equals(cmd)) {
+                Handler.cmdCartridge(out, player);
             } else {
                 out.add(new CmdLine(C_ERR, "  '" + cmd + "' is not recognized as an RBMK terminal command. Type 'help'."));
             }
@@ -810,6 +821,130 @@ public class MessageTerminalCommand implements IMessage {
             out.add(new CmdLine(C_OK, "  Guard rule armed: " + parts[1] + " " + parts[2] + " "
                     + parts[3] + " do " + parts[5]));
             out.add(new CmdLine(C_DIM, "  Scans once per second; cooldown 10s between actions; survives restarts (rbmk_watch.json)."));
+        }
+
+        // ==================== v18.8 值班时间线 / 告警联动 / 数据卡带 ====================
+
+        /** timeline [n|gui|export]：查询时间线、打开 GUI、导出 CSV/HTML。 */
+        private static void cmdTimeline(World world, TileEntity console, String[] parts,
+                List<CmdLine> out, EntityPlayerMP player) {
+            if (parts.length >= 2 && "export".equals(parts[1])) {
+                out.add(new CmdLine(C_OK, "  " + com.jiezhirbmkmod.dfc.DutyTimeline.export()));
+                return;
+            }
+            if (parts.length >= 2 && "gui".equals(parts[1])) {
+                if (com.jiezhirbmkmod.RbmkMonitorMod.instance == null) {
+                    out.add(new CmdLine(C_ERR, "  Mod instance unavailable."));
+                    return;
+                }
+                BlockPos p = console.getPos();
+                player.openGui(com.jiezhirbmkmod.RbmkMonitorMod.instance,
+                        com.jiezhirbmkmod.proxy.CommonProxy.GUI_DUTY_TIMELINE,
+                        world, p.getX(), p.getY(), p.getZ());
+                out.add(new CmdLine(C_OK, "  Duty timeline GUI opened."));
+                return;
+            }
+            int n = 20;
+            if (parts.length >= 2) {
+                try {
+                    n = Integer.parseInt(parts[1]);
+                } catch (NumberFormatException e) {
+                    out.add(new CmdLine(C_ERR, "  Usage: timeline [n|gui|export]"));
+                    return;
+                }
+            }
+            n = Math.max(1, Math.min(100, n));
+            List<com.jiezhirbmkmod.dfc.DutyTimeline.Event> events =
+                    com.jiezhirbmkmod.dfc.DutyTimeline.snapshot(n);
+            if (events.isEmpty()) {
+                out.add(new CmdLine(C_DIM, "  Duty timeline is empty. Key operations and alerts will appear here."));
+                return;
+            }
+            out.add(new CmdLine(C_OUT, "  Duty timeline (latest " + events.size() + "):"));
+            for (int i = 0; i < events.size(); ++i) {
+                out.add(new CmdLine(C_OUT, "  " + events.get(i).line()));
+            }
+            out.add(new CmdLine(C_DIM, "  'timeline gui' opens a scrollable view; 'timeline export' writes CSV+HTML."));
+        }
+
+        /** link <level> do <action> [args]：管理告警联动矩阵规则。 */
+        private static void cmdLink(World world, TileEntity console, String[] parts,
+                List<CmdLine> out, EntityPlayerMP player) {
+            if (!com.jiezhirbmkmod.dfc.RbmkConfig.allowAlarmLink) {
+                out.add(new CmdLine(C_ERR, "  Alarm-link matrix is disabled on this server (allowAlarmLink=false)."));
+                return;
+            }
+            if (parts.length >= 2 && "list".equals(parts[1])) {
+                List<com.jiezhirbmkmod.dfc.AlarmLinkChain.Rule> rules =
+                        com.jiezhirbmkmod.dfc.AlarmLinkChain.snapshotRules();
+                if (rules.isEmpty()) {
+                    out.add(new CmdLine(C_DIM, "  No alarm-link rules. Add one: link 3 do alarm"));
+                    return;
+                }
+                out.add(new CmdLine(C_OUT, "  Alarm-link rules (" + rules.size() + "):"));
+                for (int i = 0; i < rules.size(); ++i) {
+                    com.jiezhirbmkmod.dfc.AlarmLinkChain.Rule r = rules.get(i);
+                    out.add(new CmdLine(C_OUT, "  #" + (i + 1) + " [" + r.key + "] "
+                            + r.describe() + "  (by " + r.createdBy + ")"));
+                }
+                return;
+            }
+            if (parts.length >= 2 && "clear".equals(parts[1])) {
+                int n = com.jiezhirbmkmod.dfc.AlarmLinkChain.clearRules();
+                out.add(new CmdLine(n > 0 ? C_OK : C_WARN, "  Deleted " + n + " alarm-link rule(s)."));
+                return;
+            }
+            if (parts.length >= 3 && "del".equals(parts[1])) {
+                int idx;
+                try {
+                    idx = Integer.parseInt(parts[2]);
+                } catch (NumberFormatException e) {
+                    out.add(new CmdLine(C_ERR, "  Usage: link del <rule number>"));
+                    return;
+                }
+                String removed = com.jiezhirbmkmod.dfc.AlarmLinkChain.removeRule(idx);
+                out.add(new CmdLine(removed == null ? C_ERR : C_OK,
+                        removed == null ? "  No such rule #" + idx : "  Deleted rule #" + idx + ": " + removed));
+                return;
+            }
+            if (parts.length < 5 || !"do".equals(parts[2])) {
+                out.add(new CmdLine(C_ERR, "  Usage: link <level> do <action> [args]"));
+                out.add(new CmdLine(C_DIM, "  level: 1=warn 2=high 3=critical"));
+                out.add(new CmdLine(C_DIM, "  action: alarm/scram/audit/msg <text>/redstone <x> <y> <z> <0-15>/light"));
+                return;
+            }
+            int level;
+            try {
+                level = Integer.parseInt(parts[1]);
+            } catch (NumberFormatException e) {
+                out.add(new CmdLine(C_ERR, "  Level must be 1, 2 or 3."));
+                return;
+            }
+            StringBuilder arg = new StringBuilder();
+            for (int i = 4; i < parts.length; ++i) {
+                if (arg.length() > 0) {
+                    arg.append(' ');
+                }
+                arg.append(parts[i]);
+            }
+            String err = com.jiezhirbmkmod.dfc.AlarmLinkChain.addRule(world, console.getPos(),
+                    level, parts[3], arg.toString(), player == null ? null : player.getName());
+            if (err != null) {
+                out.add(new CmdLine(C_ERR, "  " + err));
+                return;
+            }
+            out.add(new CmdLine(C_OK, "  Alarm-link rule armed: level " + level + " do " + parts[3]
+                    + (arg.length() > 0 ? " " + arg : "")));
+            out.add(new CmdLine(C_DIM, "  Scans once per second; cooldown 10s; saved in rbmk_link.json."));
+        }
+
+        /** cartridge：回放手持数据卡带（完全来自物品 NBT，不连服务器）。 */
+        private static void cmdCartridge(List<CmdLine> out, EntityPlayerMP player) {
+            ItemStack held = com.jiezhirbmkmod.item.ItemDataCartridge.findHeld(player);
+            String[] lines = com.jiezhirbmkmod.item.ItemDataCartridge.lines(held);
+            for (int i = 0; i < lines.length; ++i) {
+                out.add(new CmdLine(i == 0 ? C_WARN : C_OUT, lines[i]));
+            }
         }
     }
 }

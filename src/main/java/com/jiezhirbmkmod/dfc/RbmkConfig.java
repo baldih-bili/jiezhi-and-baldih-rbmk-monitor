@@ -76,6 +76,11 @@ public final class RbmkConfig {
      * （SCRAM / 报警 / 审计），由 {@link WatchChain} 每 20 tick 扫描执行。
      */
     public static boolean allowThresholdWatch = false;
+    /**
+     * v18.8 告警联动矩阵开关，<b>默认开</b>。规则通过终端 {@code link} 管理，
+     * 命中时按等级触发 报警/停堆/审计/消息/红石/报警灯，全部写审计与时间线。
+     */
+    public static boolean allowAlarmLink = true;
     public static int defaultWarnC = DEFAULT_WARN_C;
     public static int defaultCritC = DEFAULT_CRIT_C;
     public static int defaultRateWarnD = DEFAULT_RATE_WARN_D;
@@ -274,6 +279,15 @@ public final class RbmkConfig {
                     "黑客攻击玩法开关（默认关）：开启需全服主/管理员审批通过"
                     + "（玩家双击操作员工牌发起），关闭只需一名管理员/房主同意；"
                     + "false 时仅 OP / 持签发工牌者可发起网络攻击");
+
+            // ★ v18.8 修复：allowThresholdWatch 此前只写不读 —— 审批通过后重启
+            //   就悄悄变回 false，watch 规则全部失效。这里补上启动加载。
+            allowThresholdWatch = cfg.getBoolean("allowThresholdWatch", "security", false,
+                    "阈值自动化防护链开关（默认关）：开启需管理员审批；开启后终端 watch 命令可用");
+
+            allowAlarmLink = cfg.getBoolean("allowAlarmLink", "security", true,
+                    "告警联动矩阵开关（默认开）：终端 link 命令按告警等级触发"
+                    + " 报警/SCRAM/审计/消息/红石/报警灯");
 
             if (cfg.hasChanged()) {
                 cfg.save();

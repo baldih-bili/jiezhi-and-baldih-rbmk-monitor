@@ -357,6 +357,7 @@ public final class WatchChain {
         }
         String where = "dim" + world.provider.getDimension() + " @" + console.getPos();
         String detail = rule.describe() + " (now " + trimNum(value) + ") " + where;
+        DutyTimeline.record("GUARD", "SYSTEM", rule.action + " " + detail, world, console.getPos());
         if (ACTION_SCRAM.equals(rule.action)) {
             int set = 0;
             try {

@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "jiezhirbmkmod:items/rbmk_data_cartridge"
+  }
+}

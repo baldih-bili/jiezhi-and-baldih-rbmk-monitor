@@ -84,6 +84,9 @@ public final class AuditLog {
                     System.out.println("[jiezhirbmkmod] audit log unavailable: " + t);
                 }
             }
+            // v18.8 值班时间线：审计事件自动入流（AUDIT 自身不再写审计，避免递归）
+            DutyTimeline.record("AUDIT", player,
+                    action + (detail == null || detail.isEmpty() ? "" : " | " + detail), null, null);
         }
     }
 

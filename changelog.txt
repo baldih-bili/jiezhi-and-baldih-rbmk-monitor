@@ -1,6 +1,29 @@
 RBMK Monitor - Changelog
 ========================
 
+18.8.0
+- Duty timeline: audits, alert transitions, SCRAM, guard-chain and alarm-link
+  actions are collected into one JSONL stream (rbmk_timeline.jsonl, last 500
+  events in memory). Terminal 'timeline [n|gui|export]' prints, opens a
+  scrollable GUI, or exports CSV + HTML to rbmk_export/.
+- Alarm-link matrix: terminal 'link <1-3> do <action>' binds level-triggered
+  rules to the console, saved in rbmk_link.json. Actions: alarm, scram, audit,
+  msg <text>, redstone <x> <y> <z> <0-15>, light. 1s scan, 10s cooldown,
+  every hit written to audit + timeline. Config security.allowAlarmLink
+  defaults to true.
+- New item rbmk_data_cartridge: bind to a console by right-click, sneak +
+  right-click writes an RbmkSnapshot into item NBT, plain right-click reads it
+  offline; terminal 'cartridge' replays the held cartridge.
+- New item rbmk_structure_scanner: right-click a 4x3 screen to check all 12
+  parts and their facing, plus merge matrix size / master / tilt report.
+- Network protocol 11 -> 12 (new duty timeline packets id 30/31).
+- Fix: security.allowThresholdWatch was written to config but never read back
+  on startup, so an approved threshold guard silently disabled after restart.
+- Hardening: 11 addInformation overrides missing @SideOnly(Side.CLIENT)
+  annotated; GuiRbmkPatrol.acceptBound now rejects malformed long[] entries.
+- Tests: ClientSafetySentinelTest (2) + Feature18_8SentinelTest (3), 19 total.
+- Version bumped 18.7.0 -> 18.8.0.
+
 18.7.0
 - SSS (screen-space spotlight) light slots 8 -> 32: up to 16 wall lamps / 32
   floor lamps. Java arrays, shader uniform [32] and the fragment loop bound

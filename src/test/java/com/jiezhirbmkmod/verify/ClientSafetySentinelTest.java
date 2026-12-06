@@ -1,0 +1,89 @@
+package com.jiezhirbmkmod.verify;
+
+import org.junit.Test;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+import static org.junit.Assert.assertTrue;
+
+/**
+ * 两条客户端安全哨兵（纯源码扫描，不加载 Forge 类）：
+ *
+ * <ol>
+ * <li>凡 addInformation 签名里用到 ITooltipFlag（客户端类）的方法，必须标
+ *     {@code @SideOnly(Side.CLIENT)}，否则专用服务端加载该类时可能
+ *     NoClassDefFoundError；</li>
+ * <li>GuiRbmkPatrol.acceptBound 是网络包入口，畸形/被截断的 long[] 必须
+ *     先做 null/长度校验才能取 [0..2]，否则打开巡屏 GUI 时客户端数组越界。</li>
+ * </ol>
+ */
+public class ClientSafetySentinelTest {
+    private static final File SRC_DIR = new File("src/main/java");
+    private static final File PATROL = new File(
+            "src/main/java/com/jiezhirbmkmod/client/gui/GuiRbmkPatrol.java");
+
+    private static final Pattern ADD_INFO = Pattern.compile("public void addInformation\\s*\\(");
+    private static final Pattern SIDE_ONLY = Pattern.compile(
+            "@SideOnly\\(\\s*(?:value\\s*=\\s*)?Side\\.CLIENT\\s*\\)");
+
+    @Test
+    public void tooltipOverridesAreClientOnly() throws IOException {
+        List<String> errors = new ArrayList<String>();
+        for (File f : javaFiles(SRC_DIR)) {
+            String text = read(f);
+            if (text.indexOf("ITooltipFlag") < 0) {
+                continue;
+            }
+            Matcher m = ADD_INFO.matcher(text);
+            while (m.find()) {
+                String pre = text.substring(Math.max(0, m.start() - 400), m.start());
+                if (!SIDE_ONLY.matcher(pre).find()) {
+                    errors.add(f.getName() + " 的 addInformation 引用 ITooltipFlag "
+                            + "但缺少 @SideOnly(Side.CLIENT)");
+                }
+            }
+        }
+        assertTrue(errors.toString(), errors.isEmpty());
+    }
+
+    @Test
+    public void patrolBoundArrayIsLengthChecked() throws IOException {
+        String text = read(PATROL);
+        int start = text.indexOf("public static void acceptBound(");
+        assertTrue("找不到 GuiRbmkPatrol.acceptBound", start >= 0);
+        int end = text.indexOf("\n    }", start);
+        assertTrue("acceptBound 方法体不完整", end > start);
+        String body = text.substring(start, end);
+        int guard = body.indexOf("p == null || p.length < 3");
+        int add = body.indexOf("BOUND.add(");
+        assertTrue("acceptBound 缺少 null/长度校验", guard >= 0);
+        assertTrue("acceptBound 必须从校验之后才能写入 BOUND", guard < add);
+    }
+
+    private static String read(File f) throws IOException {
+        return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
+    }
+
+    private static List<File> javaFiles(File dir) {
+        List<File> out = new ArrayList<File>();
+        File[] entries = dir.listFiles();
+        if (entries == null) {
+            return out;
+        }
+        for (File f : entries) {
+            if (f.isDirectory()) {
+                out.addAll(javaFiles(f));
+            } else if (f.getName().endsWith(".java")) {
+                out.add(f);
+            }
+        }
+        return out;
+    }
+}

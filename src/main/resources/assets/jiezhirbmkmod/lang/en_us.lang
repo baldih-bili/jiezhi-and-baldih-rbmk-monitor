@@ -565,3 +565,12 @@ msg.jiezhirbmkmod.watchapp.unanimous=Unanimous approval of all ops/hosts
 msg.jiezhirbmkmod.watchapp.announce_on=Threshold guard chain ENABLED: terminal 'watch' is now available (applicant %s, %s)
 msg.jiezhirbmkmod.watchapp.announce_off=Threshold guard chain DISABLED: terminal 'watch' is now inert (applicant %s, %s)
 gui.jiezhirbmkmod.custom.layout=Layout editor...
+# v18.8 duty timeline / alarm link / handheld tools
+item.rbmk_data_cartridge.name=RBMK Data Cartridge
+tooltip.jiezhirbmkmod.rbmk_data_cartridge.0=Right-click an RBMK console to bind
+tooltip.jiezhirbmkmod.rbmk_data_cartridge.1=§9Snapshot from %d,%d,%d
+tooltip.jiezhirbmkmod.rbmk_data_cartridge.2=§8Bound, no snapshot yet (sneak + right-click)
+item.rbmk_structure_scanner.name=RBMK Structure Scanner
+tooltip.jiezhirbmkmod.rbmk_structure_scanner.0=Right-click a 4x3 screen: diagnose missing parts
+tooltip.jiezhirbmkmod.rbmk_structure_scanner.1=§8Also reports merge matrix / facing / master
+gui.jiezhirbmkmod.timeline.title=RBMK Duty Timeline

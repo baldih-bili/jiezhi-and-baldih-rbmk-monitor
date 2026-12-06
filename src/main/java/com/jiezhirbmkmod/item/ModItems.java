@@ -49,6 +49,10 @@ public class ModItems {
     public static final Item RBMK_MANUAL_VOL3 = new ItemRbmkManualVol3();
     /** v18.3 便携式移动中控台（PDA）：绑定控制台、看快照、跑终端指令 */
     public static final Item RBMK_PDA = new ItemRbmkPda();
+    /** v18.8 数据卡带：绑定控制台后写入堆况快照，可离线读取 / 终端回放 */
+    public static final Item RBMK_DATA_CARTRIDGE = new ItemDataCartridge();
+    /** v18.8 结构扫描仪：诊断 4×3 屏零件缺失/朝向错误与拼接矩阵状态 */
+    public static final Item RBMK_STRUCTURE_SCANNER = new ItemStructureScanner();
 
     @SubscribeEvent
     public void onRegisterItems(RegistryEvent.Register<Item> event) {
@@ -71,6 +75,8 @@ public class ModItems {
         event.getRegistry().register(RBMK_RECIPE_CARD);
         event.getRegistry().register(RBMK_MANUAL_VOL3);
         event.getRegistry().register(RBMK_PDA);
+        event.getRegistry().register(RBMK_DATA_CARTRIDGE);
+        event.getRegistry().register(RBMK_STRUCTURE_SCANNER);
     }
 
     static {
@@ -93,6 +99,8 @@ public class ModItems {
         RBMK_RECIPE_CARD.setCreativeTab(TAB);
         RBMK_MANUAL_VOL3.setCreativeTab(TAB);
         RBMK_PDA.setCreativeTab(TAB);
+        RBMK_DATA_CARTRIDGE.setCreativeTab(TAB);
+        RBMK_STRUCTURE_SCANNER.setCreativeTab(TAB);
     }
 }
 

@@ -73,6 +73,11 @@ extends GuiContainer {
         }
         for (int i = 0; i < list.size(); ++i) {
             long[] p = list.get(i);
+            // 与 GuiRbmkAggregate.acceptPairs 同款防御：畸形/被截断的网络包
+            // 不能让客户端在打开巡屏 GUI 时数组越界崩溃，坏条目直接丢弃。
+            if (p == null || p.length < 3) {
+                continue;
+            }
             BOUND.add(new BlockPos((int) p[0], (int) p[1], (int) p[2]));
         }
     }

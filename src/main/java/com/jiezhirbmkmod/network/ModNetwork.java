@@ -27,8 +27,9 @@ public class ModNetwork {
      * 跟着跳一版，让 /rbmkcompat 的输出一眼能认出这是 18.0 的包表。</p>
      * <p>v18.3：升到 11。MessageTerminalCommand 增加了 PDA 标记位（线上
      * 格式变了），并新增 PDA 快照/绑定包（id 25/26），旧端必须升级。</p>
+     * <p>v18.8：升到 12。新增值班时间线请求/回执包（id 30/31）。</p>
      */
-    public static final int PROTOCOL = 11;
+    public static final int PROTOCOL = 12;
 
     /**
      * v17.8/17.9 网络包瘦身：全部 23 个 discriminator 注册收进这一张表。
@@ -65,6 +66,11 @@ public class ModNetwork {
      * id 24  C→S  MessageCustomLayoutSet      自定义页布局
      * id 25  C→S  MessageRbmkPda              PDA 快照请求 / 绑定请求
      * id 26  S→C  MessageRbmkPda              PDA 快照 / 绑定回执
+     * id 27  C→S  MessageScreenMerge          多屏拼接 / 断开
+     * id 28  C→S  MessageSetRenderDistance    渲染距离上报
+     * id 29  S→C  MessageSetRenderDistance    渲染距离回执
+     * id 30  C→S  MessageDutyTimeline         值班时间线请求 / 导出请求
+     * id 31  S→C  MessageDutyTimeline         值班时间线列表 / 导出路径
      * </pre>
      */
     public static void init() {
@@ -129,6 +135,11 @@ public class ModNetwork {
                 com.jiezhirbmkmod.network.msg.MessageSetRenderDistance.class, 28, Side.SERVER);
         CHANNEL.registerMessage(com.jiezhirbmkmod.network.msg.MessageSetRenderDistance.Handler.class,
                 com.jiezhirbmkmod.network.msg.MessageSetRenderDistance.class, 29, Side.CLIENT);
+        // v18.8 值班时间线（30 C→S 请求，31 S→C 回执）
+        CHANNEL.registerMessage(com.jiezhirbmkmod.network.msg.MessageDutyTimeline.Handler.class,
+                com.jiezhirbmkmod.network.msg.MessageDutyTimeline.class, 30, Side.SERVER);
+        CHANNEL.registerMessage(com.jiezhirbmkmod.network.msg.MessageDutyTimeline.Handler.class,
+                com.jiezhirbmkmod.network.msg.MessageDutyTimeline.class, 31, Side.CLIENT);
         // v17.8 瘦身：把散在 RbmkMonitorMod.preInit 的 8..11 收编进来（id 不变）
         CHANNEL.registerMessage(TileRbmkMonitorScreen.AutoScramToggleMessage.Handler.class,
                 TileRbmkMonitorScreen.AutoScramToggleMessage.class, 8, Side.SERVER);

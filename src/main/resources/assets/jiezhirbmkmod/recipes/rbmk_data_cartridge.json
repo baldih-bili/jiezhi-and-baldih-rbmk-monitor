@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "item": "jiezhirbmkmod:rbmk_data_cartridge",
+    "count": 1
+  },
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:iron_ingot",
+    "minecraft:redstone",
+    "minecraft:comparator"
+  ]
+}

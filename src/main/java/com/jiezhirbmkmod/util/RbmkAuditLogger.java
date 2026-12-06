@@ -85,6 +85,10 @@ public final class RbmkAuditLogger {
                 System.out.println("[RBMK-Monitor] audit log write failed: " + t);
             }
         }
+        // v18.8 值班时间线：SCRAM / auto-scram / hack 等关键操作同步入流
+        com.jiezhirbmkmod.dfc.DutyTimeline.record("SCRAM".equalsIgnoreCase(action)
+                || "auto-scram".equalsIgnoreCase(action) ? "SCRAM" : "AUDIT",
+                who, action + ": " + (detail == null ? "" : detail), null, null);
     }
 
     /** 便捷重载：自动拼 {@code at (x, y, z)}。 */

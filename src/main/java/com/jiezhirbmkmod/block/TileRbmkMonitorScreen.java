@@ -967,10 +967,19 @@ implements ITickable, IRealPowerTile {
                 news.add("【告警" + (lv >= AlertPolicy.LEVEL_CRIT ? "·严重" : "·预警") + "】" + reason);
                 this.appendEvents(news);
                 this.fireSiren(lv >= AlertPolicy.LEVEL_CRIT);
+                // v18.8 值班时间线：告警升级入流（服务端侧，屏在客户端也会调 evalAlert）
+                if (this.world != null && !this.world.isRemote) {
+                    com.jiezhirbmkmod.dfc.DutyTimeline.record("ALERT", "SYSTEM",
+                            "level " + lv + " " + reason, this.world, this.pos);
+                }
             } else if (lv == AlertPolicy.LEVEL_NONE) {
                 List<String> news = new ArrayList<String>();
                 news.add("告警解除（读数已回到阈值内）");
                 this.appendEvents(news);
+                if (this.world != null && !this.world.isRemote) {
+                    com.jiezhirbmkmod.dfc.DutyTimeline.record("ALERT", "SYSTEM",
+                            "cleared", this.world, this.pos);
+                }
             }
         }
         this.lastAlertLevel = lv;

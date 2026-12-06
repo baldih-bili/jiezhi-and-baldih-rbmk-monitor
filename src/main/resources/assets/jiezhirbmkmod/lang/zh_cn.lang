@@ -565,3 +565,12 @@ msg.jiezhirbmkmod.watchapp.unanimous=全服主/管理员一致同意
 msg.jiezhirbmkmod.watchapp.announce_on=阈值自动化防护链已开启：终端 watch 命令现已可用（申请人 %s，%s）
 msg.jiezhirbmkmod.watchapp.announce_off=阈值自动化防护链已关闭：终端 watch 命令已停用（申请人 %s，%s）
 gui.jiezhirbmkmod.custom.layout=布局编辑器…
+# v18.8 值班时间线 / 告警联动 / 手持工具
+item.rbmk_data_cartridge.name=RBMK 数据卡带
+tooltip.jiezhirbmkmod.rbmk_data_cartridge.0=右键 RBMK 控制台绑定，潜行右键写入快照
+tooltip.jiezhirbmkmod.rbmk_data_cartridge.1=§9快照来源 %d,%d,%d
+tooltip.jiezhirbmkmod.rbmk_data_cartridge.2=§8已绑定，尚未写入快照
+item.rbmk_structure_scanner.name=RBMK 结构扫描仪
+tooltip.jiezhirbmkmod.rbmk_structure_scanner.0=右键 4×3 屏：诊断缺失零件与朝向错误
+tooltip.jiezhirbmkmod.rbmk_structure_scanner.1=§8同时报告拼接矩阵 / 朝向 / 主控
+gui.jiezhirbmkmod.timeline.title=RBMK 值班时间线

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "result": {
+    "item": "jiezhirbmkmod:rbmk_structure_scanner",
+    "count": 1
+  },
+  "ingredients": [
+    "jiezhirbmkmod:rbmk_probe",
+    "minecraft:compass",
+    "minecraft:iron_ingot",
+    "minecraft:redstone_lamp"
+  ]
+}
