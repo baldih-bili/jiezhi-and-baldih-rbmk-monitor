@@ -67,6 +67,34 @@ public class ClientSafetySentinelTest {
         assertTrue("acceptBound 必须从校验之后才能写入 BOUND", guard < add);
     }
 
+    /**
+     * 18.8.3：禁止任何面板再自写 mouseDragged 拖动控件。
+     *
+     * <p>报警灯 RGB/转速滑条的根因就是自写 Slider 覆写 mouseDragged 却没有
+     * isMouseDown 闸 —— 拖动被广播时四根一起跟着鼠标跑、值全变成同一个。
+     * 原版 GuiSlider 首行判 isMouseDown，天生只动被按住那根。这里锁住：
+     * 客户端 GUI 里不得再出现 mouseDragged 覆写（注释提到不算）。</p>
+     */
+    @Test
+    public void noCustomMouseDraggedInGui() throws IOException {
+        File guiDir = new File("src/main/java/com/jiezhirbmkmod/client/gui");
+        List<String> offenders = new ArrayList<String>();
+        for (File f : javaFiles(guiDir)) {
+            String text = read(f);
+            for (String line : text.split("\\n")) {
+                String trimmed = line.trim();
+                if (trimmed.startsWith("//") || trimmed.startsWith("*")) {
+                    continue;
+                }
+                if (trimmed.contains("void mouseDragged(")) {
+                    offenders.add(f.getName() + ": " + trimmed);
+                }
+            }
+        }
+        assertTrue("GUI 里出现自写 mouseDragged 控件（会重现四滑条同动 bug）: "
+                + offenders.toString(), offenders.isEmpty());
+    }
+
     private static String read(File f) throws IOException {
         return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
     }

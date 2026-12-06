@@ -10,7 +10,9 @@ import com.jiezhirbmkmod.network.msg.MessageAlarmLight;
 import java.io.IOException;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.gui.GuiPageButtonList;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.GuiSlider;
 import net.minecraft.client.resources.I18n;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -63,6 +65,15 @@ extends GuiScreen {
     /** 四档按钮的 id，与 {@link #SPOT_ORDER} 同序 */
     private static final int[] SPOT_BUTTONS = new int[]{10, 11, 12, 13};
 
+    /** 原版滑条的文本：名称 + 当前整数值，例如 "R 128" / "转速 60" */
+    private static final GuiSlider.FormatHelper SLIDER_FORMAT =
+            new GuiSlider.FormatHelper() {
+                @Override
+                public String getText(int id, String name, float value) {
+                    return name + " " + Math.round(value);
+                }
+            };
+
     /** 四档按钮的文案键，与 {@link #SPOT_ORDER} 同序 */
     private static final String[] SPOT_KEYS = new String[]{
         "gui.jiezhirbmkmod.alarm_light.spot_auto",
@@ -73,10 +84,30 @@ extends GuiScreen {
 
     private final TileAlarmLight tile;
 
-    private Slider sliderR;
-    private Slider sliderG;
-    private Slider sliderB;
-    private Slider sliderRpm;
+    // 18.8.3：改用原版 GuiSlider。自写 Slider 的 mouseDragged 没有 isMouseDown
+    // 闸，GuiScreen 把拖动广播给所有按钮时四根会一起跟着鼠标跑、值全变一样；
+    // 原版 GuiSlider 只在 isMouseDown 为真时响应，天生只动被按住的那一根。
+    private GuiSlider sliderR;
+    private GuiSlider sliderG;
+    private GuiSlider sliderB;
+    private GuiSlider sliderRpm;
+
+    /** 原版滑条回调：id 直接对应 R/G/B/转速，0..1 映射回各自的量程。 */
+    private final GuiPageButtonList.GuiResponder sliderResponder =
+            new GuiPageButtonList.GuiResponder() {
+                @Override
+                public void setEntryValue(int id, boolean value) {
+                }
+
+                @Override
+                public void setEntryValue(int id, String value) {
+                }
+
+                @Override
+                public void setEntryValue(int id, float value) {
+                    GuiAlarmLightPanel.this.onSliderChanged(id, value);
+                }
+            };
 
     // 本地状态：服务端包回来之前的"乐观值"
     private boolean localOn;
@@ -116,8 +147,33 @@ extends GuiScreen {
         return Math.max(4, this.height / 2 - H / 2);
     }
 
+    /** 原版 GuiSlider.getSliderValue() 返回的就是 min..max 的真实值，不用再缩放 */
+    private static int sliderValue(GuiSlider s) {
+        return Math.round(s.getSliderValue());
+    }
+
+    private static void setSliderValue(GuiSlider s, int value) {
+        s.setSliderValue(value, false);
+    }
+
+    private int red() {
+        return sliderValue(this.sliderR);
+    }
+
+    private int green() {
+        return sliderValue(this.sliderG);
+    }
+
+    private int blue() {
+        return sliderValue(this.sliderB);
+    }
+
+    private int rpm() {
+        return sliderValue(this.sliderRpm);
+    }
+
     private int currentColor() {
-        return (this.sliderR.value << 16) | (this.sliderG.value << 8) | this.sliderB.value;
+        return (this.red() << 16) | (this.green() << 8) | this.blue();
     }
 
     /** 从方块实体把几个旋钮读进本地字段 */
@@ -145,11 +201,17 @@ extends GuiScreen {
         int rgb = this.tile == null ? 0xFF2A2A : this.tile.getColor();
         int rpm = c == null ? 20 : c.rpm;
 
-        this.sliderR = new Slider(0, l, t + 64, W, 18, "R", (rgb >> 16) & 255, 0, 255);
-        this.sliderG = new Slider(1, l, t + 84, W, 18, "G", (rgb >> 8) & 255, 0, 255);
-        this.sliderB = new Slider(2, l, t + 104, W, 18, "B", rgb & 255, 0, 255);
-        this.sliderRpm = new Slider(3, l, t + 126, W, 18,
-                I18n.format("gui.jiezhirbmkmod.alarm_light.rpm"), rpm, 0, AlarmConfig.MAX_RPM);
+        // 原版 GuiSlider 固定 150×20；面板 W=220，居中摆放，纵向按原节奏错开。
+        int sx = l + (W - 150) / 2;
+        this.sliderR = new GuiSlider(this.sliderResponder, 0, sx, t + 62,
+                "R", 0F, 255F, (rgb >> 16) & 255, SLIDER_FORMAT);
+        this.sliderG = new GuiSlider(this.sliderResponder, 1, sx, t + 84,
+                "G", 0F, 255F, (rgb >> 8) & 255, SLIDER_FORMAT);
+        this.sliderB = new GuiSlider(this.sliderResponder, 2, sx, t + 106,
+                "B", 0F, 255F, rgb & 255, SLIDER_FORMAT);
+        this.sliderRpm = new GuiSlider(this.sliderResponder, 3, sx, t + 128,
+                I18n.format("gui.jiezhirbmkmod.alarm_light.rpm"), 0F,
+                AlarmConfig.MAX_RPM, rpm, SLIDER_FORMAT);
         this.buttonList.add(this.sliderR);
         this.buttonList.add(this.sliderG);
         this.buttonList.add(this.sliderB);
@@ -394,8 +456,26 @@ extends GuiScreen {
         }
         this.lockTicks = 10;
         NetGuard.sendToServer(new MessageAlarmLight(this.tile.getPos(),
-                this.currentColor(), this.sliderRpm.value, this.localOn, this.localSpot,
+                this.currentColor(), this.rpm(), this.localOn, this.localSpot,
                 this.localTrigger, auto));
+    }
+
+    /**
+     * 原版 GuiSlider 的值回调（id = 0..3 对应 R/G/B/转速）。
+     *
+     * <p>18.8.3：原版滑条在拖动过程中每次位置变化都会回调这里，松手也会回调。
+     * 每次都发包让 R/G/B/转速能"单独调节、立刻见效"——不必再点「保存」。
+     * 面板注释说的"每次点击当场发包"现在对滑条也成立了。</p>
+     *
+     * <p>联动中滑条是置灰的，原版 GuiSlider.mousePressed 在 !enabled 时直接
+     * 返回 false，不会拖动也不会回调；所以这里不需要再判断 localAuto。</p>
+     */
+    private void onSliderChanged(int id, float value) {
+        if (id < 0 || id > 3) {
+            return;
+        }
+        this.send(MessageAlarmLight.AUTO_KEEP);
+        this.updateLabels();
     }
 
     @Override
@@ -517,21 +597,16 @@ extends GuiScreen {
 
     /** 把快照值写回控件与本地状态（不发包，发包由调用方按联动差异决定） */
     private void restoreSnapshot() {
-        this.setSlider(this.sliderR, (this.snapColor >> 16) & 255);
-        this.setSlider(this.sliderG, (this.snapColor >> 8) & 255);
-        this.setSlider(this.sliderB, this.snapColor & 255);
-        this.setSlider(this.sliderRpm, this.snapRpm);
+        setSliderValue(this.sliderR, (this.snapColor >> 16) & 255);
+        setSliderValue(this.sliderG, (this.snapColor >> 8) & 255);
+        setSliderValue(this.sliderB, this.snapColor & 255);
+        setSliderValue(this.sliderRpm, this.snapRpm);
         this.localOn = this.snapOn;
         this.localSpot = this.snapSpot;
         this.localTrigger = this.snapTrigger;
         this.localAuto = this.snapAuto;
         this.applyEnabledState();
         this.updateLabels();
-    }
-
-    private static void setSlider(Slider s, int value) {
-        s.value = Math.max(0, Math.min(s.max, value));
-        s.displayString = s.label + " " + s.value;
     }
 
     /** 客户端聊天栏提示（带颜色）；专用服务器永远不会加载这个类 */
@@ -583,7 +658,7 @@ extends GuiScreen {
                 w.println("rbmk-alarm-settings=v1");
                 w.println("color=" + String.format(java.util.Locale.ROOT, "#%06X",
                         Integer.valueOf(this.currentColor())));
-                w.println("rpm=" + Integer.valueOf(this.sliderRpm.value));
+                w.println("rpm=" + Integer.valueOf(this.rpm()));
                 w.println("on=" + Boolean.toString(this.localOn));
                 w.println("spot=" + spotName(this.localSpot));
                 w.println("trigger=" + triggerName(this.localTrigger));
@@ -622,7 +697,7 @@ extends GuiScreen {
                     java.nio.charset.StandardCharsets.UTF_8);
             // 目标状态从"当前面板"起步，文件里有值的键才覆盖
             int color = this.currentColor();
-            int rpm = this.sliderRpm.value;
+            int rpm = this.rpm();
             boolean on = this.localOn;
             int spot = this.localSpot;
             int trigger = this.localTrigger;
@@ -661,10 +736,10 @@ extends GuiScreen {
                 // 其它键：忽略（向前兼容）
             }
             // 应用到本地状态并发包（联动差异处理与「取消」同款两段式）
-            this.setSlider(this.sliderR, (color >> 16) & 255);
-            this.setSlider(this.sliderG, (color >> 8) & 255);
-            this.setSlider(this.sliderB, color & 255);
-            this.setSlider(this.sliderRpm, rpm);
+            setSliderValue(this.sliderR, (color >> 16) & 255);
+            setSliderValue(this.sliderG, (color >> 8) & 255);
+            setSliderValue(this.sliderB, color & 255);
+            setSliderValue(this.sliderRpm, rpm);
             this.localOn = on;
             this.localSpot = spot;
             this.localTrigger = trigger;
@@ -758,67 +833,5 @@ extends GuiScreen {
         if ("always".equals(s)) return TileAlarmLight.TRIGGER_ALWAYS;
         if ("off".equals(s)) return TileAlarmLight.TRIGGER_OFF;
         return parseInt(s, TileAlarmLight.TRIGGER_CLICK, TileAlarmLight.TRIGGER_OFF, ln);
-    }
-
-    /** 通用 0..max 滑条（画在 GuiButton 里面，省得自己处理点击） */
-    private static class Slider
-    extends GuiButton {
-        private final String label;
-        private final int barX;
-        private final int barY;
-        private final int barW;
-        private final int max;
-        private int value;
-
-        Slider(int id, int x, int y, int width, int height, String label, int value,
-                int min, int max) {
-            super(id, x, y, width, height, label + " " + value);
-            this.label = label;
-            this.barX = x + 4;
-            this.barY = y + height - 5;
-            this.barW = Math.max(1, width - 8);
-            this.max = Math.max(1, max);
-            this.value = Math.max(min, Math.min(max, value));
-            this.displayString = this.label + " " + this.value;
-        }
-
-        @Override
-        public boolean mousePressed(Minecraft mc, int mouseX, int mouseY) {
-            if (!this.enabled) {
-                return false;
-            }
-            if (super.mousePressed(mc, mouseX, mouseY)) {
-                this.setFromMouse(mouseX);
-                return true;
-            }
-            return false;
-        }
-
-        @Override
-        protected void mouseDragged(Minecraft mc, int mouseX, int mouseY) {
-            if (this.enabled) {
-                this.setFromMouse(mouseX);
-            }
-        }
-
-        private void setFromMouse(int mouseX) {
-            float f = (float) (mouseX - this.barX) / (float) this.barW;
-            int v = Math.round(Math.max(0.0F, Math.min(1.0F, f)) * this.max);
-            this.value = Math.max(0, Math.min(this.max, v));
-            this.displayString = this.label + " " + this.value;
-        }
-
-        @Override
-        public void drawButton(Minecraft mc, int mouseX, int mouseY, float partialTicks) {
-            if (!this.visible) {
-                return;
-            }
-            super.drawButton(mc, mouseX, mouseY, partialTicks);
-            net.minecraft.client.gui.Gui.drawRect(this.barX, this.barY,
-                    this.barX + this.barW, this.barY + 3, 0x66000000);
-            net.minecraft.client.gui.Gui.drawRect(this.barX, this.barY,
-                    this.barX + this.barW * this.value / this.max, this.barY + 3,
-                    this.enabled ? 0xFF39FF14 : 0xFF6B6B6B);
-        }
     }
 }

@@ -1,6 +1,22 @@
 RBMK Monitor - Changelog
 ========================
 
+18.8.3
+- Siren renderer buttons: the single toggle button (which showed one label and
+  faded to "Baldih (no JiezhiMod)" when the API was missing) is now two separate
+  always-visible buttons: "Jiezhi" and "Baldih". The active one is highlighted
+  with a green frame; when the Jiezhi API is unavailable its button is greyed
+  out with an "(off)" label and Baldih stays selectable. Both modes are now
+  clearly present instead of looking like the buttons had disappeared.
+- Alarm light R/G/B/RPM sliders now use the vanilla Minecraft GuiSlider instead
+  of a hand-rolled one. The custom slider had no isMouseDown guard, so when the
+  GUI broadcast a drag to every button all four bars followed the cursor and
+  snapped to the same value — they could not be adjusted individually. The
+  vanilla widget only responds while its own isMouseDown is set, so each bar
+  moves independently. Value changes also commit immediately (no "Save" click
+  needed), and the linked-to-alarm mode still greys the sliders out as before.
+- Added source-level sentinel tests locking both fixes; version bumped to 18.8.3.
+
 18.8.2
 - AI diagnosis now uses one implementation everywhere. Bare 'diagnose' used to
   run an obsolete thread that ignored the configured 'local' mode, had no busy

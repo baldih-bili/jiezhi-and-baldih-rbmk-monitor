@@ -42,6 +42,8 @@ public class GuiRbmkSiren extends GuiScreen {
     private static final int Y_GAP_L = 190, Y_GAP = 204;
     private static final int Y_MODE_L = 226, Y_MODE = 240;
     private static final int Y_CAT_L = 262, Y_CAT = 276;
+    // 18.8.3：渲染后端拆成「节枝 / Baldih」两个独立按钮，与保存/关闭同排。
+    // 两个按钮各 50 宽、间隔 2，正好占满原来单一按钮的 118 宽区域。
     private static final int Y_SAVE = 304;
 
     private static final int ID_SOUND = 200;      // +0..COUNT-1
@@ -52,7 +54,10 @@ public class GuiRbmkSiren extends GuiScreen {
     private static final int ID_PITCH_DOWN = 700;
     private static final int ID_PITCH_UP = 701;
     private static final int ID_FLASH = 702;
-    private static final int ID_RENDERER = 703;
+    // 18.8.3：拆成两个独立渲染后端按钮，始终都画出来；节枝 API 不可用时只把
+    // 「节枝」置灰，不再用「Baldih（未装节枝）」这种单一按钮掩盖掉两个模式。
+    private static final int ID_RENDER_JIEZHI = 703;
+    private static final int ID_RENDER_BALDIH = 704;
     private static final int ID_PREVIEW = 800;
     private static final int ID_SAVE = 801;
     private static final int ID_CLOSE = 802;
@@ -147,7 +152,9 @@ public class GuiRbmkSiren extends GuiScreen {
         for (int i = 0; i < SirenPresets.CAT_COUNT; ++i) {
             this.buttonList.add(new GuiButton(ID_CAT + i, px + M + i * 52, py + Y_CAT, 50, BH, SirenPresets.catLabel(i)));
         }
-        this.buttonList.add(new GuiButton(ID_RENDERER, px + M, py + Y_SAVE, 118, BH, ""));
+        // 两个渲染后端按钮并排，各占 58 宽；节枝不可用时仍画出来，只是置灰。
+        this.buttonList.add(new GuiButton(ID_RENDER_JIEZHI, px + M, py + Y_SAVE, 58, BH, ""));
+        this.buttonList.add(new GuiButton(ID_RENDER_BALDIH, px + M + 60, py + Y_SAVE, 58, BH, ""));
         this.buttonList.add(new GuiButton(ID_CLOSE, px + W - M - 50, py + Y_SAVE, 50, BH, "关闭"));
         this.buttonList.add(new GuiButton(ID_SAVE, px + W - M - 106, py + Y_SAVE, 50, BH, "保存"));
         this.syncLabels();
@@ -162,11 +169,31 @@ public class GuiRbmkSiren extends GuiScreen {
     }
 
     private void syncLabels() {
-        GuiButton renderer = this.byId(ID_RENDERER);
-        renderer.enabled = TileRbmkSiren.hasJiezhiRenderer();
-        renderer.displayString = net.minecraft.client.resources.I18n.format(
-                "gui.jiezhirbmkmod.siren.renderer." + (!renderer.enabled ? "fallback"
-                        : this.jiezhiRenderer ? "jiezhi" : "baldih"));
+        // 18.8.3：两个后端按钮始终可见，当前生效的那个加方括号，节枝 API 不可用时
+        // 只把「节枝」置灰（点了也没反应），Baldih 永远可选。
+        boolean api = TileRbmkSiren.hasJiezhiRenderer();
+        GuiButton jz = this.byId(ID_RENDER_JIEZHI);
+        GuiButton bd = this.byId(ID_RENDER_BALDIH);
+        // 按钮只有 58 宽，用短标签；选中态靠 highlightSelections() 的绿框表示，
+        // 不往文案里塞方括号 —— 否则「渲染：Baldih」这种长串会溢出按钮、压到邻居。
+        if (jz != null) {
+            jz.enabled = api;
+            // 不可用时给出原因，别让玩家对着灰按钮猜
+            jz.displayString = api
+                    ? net.minecraft.client.resources.I18n.format(
+                            "gui.jiezhirbmkmod.siren.renderer.btn_jiezhi")
+                    : net.minecraft.client.resources.I18n.format(
+                            "gui.jiezhirbmkmod.siren.renderer.jiezhi_off");
+        }
+        if (bd != null) {
+            bd.enabled = true;
+            bd.displayString = net.minecraft.client.resources.I18n.format(
+                    "gui.jiezhirbmkmod.siren.renderer.btn_baldih");
+        }
+        // 没有节枝 API 时强制回退 Baldih，避免存档里存着节枝却永远画不出来
+        if (!api) {
+            this.jiezhiRenderer = false;
+        }
         GuiButton f = this.byId(ID_FLASH);
         if (f != null) {
             f.displayString = "闪灯 " + (this.flash ? "开" : "关");
@@ -230,8 +257,10 @@ public class GuiRbmkSiren extends GuiScreen {
             this.pitch = SirenPresets.clampPitch(this.pitch + (id == ID_PITCH_UP ? 0.05F : -0.05F));
         } else if (id == ID_FLASH) {
             this.flash = !this.flash;
-        } else if (id == ID_RENDERER && TileRbmkSiren.hasJiezhiRenderer()) {
-            this.jiezhiRenderer = !this.jiezhiRenderer;
+        } else if (id == ID_RENDER_JIEZHI && TileRbmkSiren.hasJiezhiRenderer()) {
+            this.jiezhiRenderer = true;
+        } else if (id == ID_RENDER_BALDIH) {
+            this.jiezhiRenderer = false;
         } else if (id == ID_PREVIEW) {
             this.preview();
             return;
@@ -355,6 +384,12 @@ public class GuiRbmkSiren extends GuiScreen {
         this.tint(ID_GAP + this.gapTier);
         this.tint(ID_MODE + this.mode);
         this.tint(ID_CAT + this.category);
+        // 渲染后端：绿框落在当前生效的那个按钮上，不可用时节枝按钮不参与高亮
+        if (TileRbmkSiren.hasJiezhiRenderer()) {
+            this.tint(this.jiezhiRenderer ? ID_RENDER_JIEZHI : ID_RENDER_BALDIH);
+        } else {
+            this.tint(ID_RENDER_BALDIH);
+        }
     }
 
     private void tint(int id) {

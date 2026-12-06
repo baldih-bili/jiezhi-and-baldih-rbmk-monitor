@@ -57,6 +57,39 @@ public class AlarmLightPersistenceTest {
         }
     }
 
+    /**
+     * v18.8.3：R/G/B/转速必须用原版 GuiSlider。
+     *
+     * <p>自写 Slider 的 mouseDragged 没有 isMouseDown 闸，GuiScreen 把拖动广播
+     * 给所有按钮时四根一起跟着鼠标跑、值全变成同一个；原版 GuiSlider 只在
+     * isMouseDown 为真时响应，天生只动被按住的那一根。同时值变化要回调发包，
+     * 不必再点「保存」。</p>
+     */
+    @Test
+    public void slidersUseVanillaGuiSliderAndCommit() throws IOException {
+        String gui = read(GUI);
+        assertTrue("未改用原版 GuiSlider", gui.contains("new GuiSlider("));
+        assertTrue("自写 Slider 内部类未删除", !gui.contains("private class Slider"));
+        assertTrue("缺少原版滑条回调接口",
+                gui.contains("GuiPageButtonList.GuiResponder"));
+        assertTrue("缺少滑条值回调",
+                gui.contains("public void setEntryValue(int id, float value)"));
+        assertTrue("值回调未转发",
+                gui.contains("GuiAlarmLightPanel.this.onSliderChanged(id, value)"));
+        assertTrue("缺少滑条变化入口",
+                gui.contains("private void onSliderChanged(int id, float value)"));
+        // 变化必须走 AUTO_KEEP：只改颜色/转速，不动联动状态
+        int start = gui.indexOf("private void onSliderChanged(int id, float value)");
+        int end = gui.indexOf('}', gui.indexOf('}', start) + 1);
+        assertTrue("滑条变化未用 AUTO_KEEP",
+                gui.substring(start, end).contains("send(MessageAlarmLight.AUTO_KEEP)"));
+        // 四根滑条都还在，id 0..3
+        assertTrue("R 滑条缺失", gui.contains("new GuiSlider(this.sliderResponder, 0,"));
+        assertTrue("G 滑条缺失", gui.contains("new GuiSlider(this.sliderResponder, 1,"));
+        assertTrue("B 滑条缺失", gui.contains("new GuiSlider(this.sliderResponder, 2,"));
+        assertTrue("转速滑条缺失", gui.contains("new GuiSlider(this.sliderResponder, 3,"));
+    }
+
     private static String read(String path) throws IOException {
         return new String(Files.readAllBytes(new File(path).toPath()), StandardCharsets.UTF_8);
     }

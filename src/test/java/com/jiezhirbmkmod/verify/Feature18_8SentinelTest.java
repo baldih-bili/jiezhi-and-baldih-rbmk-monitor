@@ -92,7 +92,18 @@ public class Feature18_8SentinelTest {
         String tile = read(SRC + "block/TileRbmkSiren.java");
         String packet = read(SRC + "network/msg/MessageSirenTune.java");
         String collector = read(SRC + "client/render/AlarmSpotlights.java");
-        assertTrue(gui.contains("this.jiezhiRenderer = !this.jiezhiRenderer"));
+        // v18.8.3：渲染后端从单一切换按钮拆成「节枝 / Baldih」两个独立按钮，
+        // 始终都画出来；API 不可用时只置灰节枝按钮，不再用 fallback 文案掩盖。
+        assertTrue("节枝按钮未接入", gui.contains("id == ID_RENDER_JIEZHI"));
+        assertTrue("Baldih 按钮未接入", gui.contains("id == ID_RENDER_BALDIH"));
+        assertTrue("节枝按钮未画", gui.contains("new GuiButton(ID_RENDER_JIEZHI"));
+        assertTrue("Baldih 按钮未画", gui.contains("new GuiButton(ID_RENDER_BALDIH"));
+        assertTrue("节枝按钮未置灰", gui.contains("jz.enabled = api"));
+        assertTrue("选中态未高亮", gui.contains("this.tint(this.jiezhiRenderer ? ID_RENDER_JIEZHI : ID_RENDER_BALDIH)"));
+        String zh = read("src/main/resources/assets/jiezhirbmkmod/lang/zh_cn.lang");
+        assertTrue("语言键缺失", zh.contains("gui.jiezhirbmkmod.siren.renderer.jiezhi_off="));
+        assertTrue("节枝短标签缺失", zh.contains("gui.jiezhirbmkmod.siren.renderer.btn_jiezhi="));
+        assertTrue("Baldih 短标签缺失", zh.contains("gui.jiezhirbmkmod.siren.renderer.btn_baldih="));
         assertTrue(gui.contains("this.flash, this.jiezhiRenderer));"));
         // v18.8.1：主类不得再 implements 节枝接口，接口实现下沉到按 API 可用性
         // 才加载的桥接子类；hasJiezhiRenderer 改走 JiezhiCompat 版本探针。
