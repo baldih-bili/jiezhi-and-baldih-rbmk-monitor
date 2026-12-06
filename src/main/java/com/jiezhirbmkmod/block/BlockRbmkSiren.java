@@ -87,6 +87,13 @@ public class BlockRbmkSiren extends Block {
 
     @Override
     public TileEntity createTileEntity(World world, IBlockState state) {
+        // v18.8.1：节枝 5.8+ 且公开 SSS 接口存在时才创建带接口的桥接实体，
+        // 让节枝的 AlarmSpotlights 能通过 instanceof 收集到它；其它情况一律
+        // 用不引用任何节枝类型的主类，避免 5.7.x 的类加载崩溃。
+        // 桥接类继承 TileRbmkSiren，所有 instanceof TileRbmkSiren / 强转仍然成立。
+        if (com.jiezhirbmkmod.compat.JiezhiCompat.hasApi()) {
+            return new com.jiezhirbmkmod.compat.TileRbmkSirenJiezhi();
+        }
         return new TileRbmkSiren();
     }
 

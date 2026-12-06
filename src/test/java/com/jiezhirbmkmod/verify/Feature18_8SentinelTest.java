@@ -94,7 +94,16 @@ public class Feature18_8SentinelTest {
         String collector = read(SRC + "client/render/AlarmSpotlights.java");
         assertTrue(gui.contains("this.jiezhiRenderer = !this.jiezhiRenderer"));
         assertTrue(gui.contains("this.flash, this.jiezhiRenderer));"));
-        assertTrue(tile.contains("implements ITickable, com.jiezhimod.api.ISpotLightSource"));
+        // v18.8.1：主类不得再 implements 节枝接口，接口实现下沉到按 API 可用性
+        // 才加载的桥接子类；hasJiezhiRenderer 改走 JiezhiCompat 版本探针。
+        assertTrue("主类不应再硬接节枝接口", !tile.contains("implements ITickable, com.jiezhimod.api.ISpotLightSource"));
+        assertTrue("主类不应含 com.jiezhimod 类型", !tile.contains("com.jiezhimod."));
+        String bridge = read(SRC + "compat/TileRbmkSirenJiezhi.java");
+        assertTrue("桥接类缺少 Optional.Interface", bridge.contains("Optional.Interface"));
+        assertTrue("桥接类未实现节枝接口", bridge.contains("implements com.jiezhimod.api.ISpotLightSource"));
+        String compat = read(SRC + "compat/JiezhiCompat.java");
+        assertTrue("版本探针未限定 5.8+", compat.contains("Integer.parseInt(parts[1]) >= 8"));
+        assertTrue("版本探针未做接口存在性检查", compat.contains("Class.forName(IFACE"));
         assertTrue(tile.contains("usesJiezhiRenderer() ? activeLightColor() : 0"));
         assertTrue(tile.contains("this.jiezhiRenderer && hasJiezhiRenderer()"));
         assertTrue(tile.contains("c.getBoolean(\"JiezhiRenderer\")"));
@@ -102,6 +111,11 @@ public class Feature18_8SentinelTest {
         assertTrue(collector.contains("!siren.usesJiezhiRenderer() && siren.activeLightColor() != 0"));
         assertTrue(packet.contains("buf.isReadable() && buf.readBoolean()"));
         assertTrue(packet.contains("msg.flash, msg.jiezhiRenderer"));
+        // 重复发包已移除：服务端 handler 不再显式 sendToAllAround
+        assertTrue("服务端仍在重复发包", !packet.contains(
+                "new MessageSirenTune(world, msg.pos, tile)"));
+        // 客户端 handler 判空
+        assertTrue("客户端 handler 未判空 mc", packet.contains("if (mc == null)"));
     }
 
     private static String read(String path) throws IOException {

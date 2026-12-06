@@ -1,6 +1,23 @@
 RBMK Monitor - Changelog
 ========================
 
+18.8.1
+- Fixed duplicate sync packets on every siren tune: the server handler sent a
+  second MessageSirenTune right after applyConfig() had already broadcast it.
+- Restored the siren GUI to the 18.7.1 safe layout (322px tall, 14px label gaps)
+  instead of the cramped 238px/12px layout that could overlap Chinese labels.
+- Jiezhi renderer back-end is now gated on JiezhiMod 5.8+ AND the public
+  ISpotLightSource API being present. 5.7.x or a missing API falls back to the
+  Baldih back-end and the Jiezhi button is disabled. The interface is no longer
+  implemented by the main tile entity class; a bridge subclass is only loaded
+  when the API is available, so 5.7.x can no longer crash on class loading.
+- Fixed the client message handler dereferencing Minecraft before a null check.
+- Fixed alarm light settings not persisting: spot mode and trigger mode were
+  never written to NBT and were missing from the sync tag, so switching modes
+  or colors was lost on restart and never reached the client. Save/Cancel
+  labels now match the siren panel.
+- Version bumped 18.8.0 -> 18.8.1.
+
 18.7.1
 - Fixed purple/black "missing model" icons for rbmk_router, rbmk_patrol and
   rbmk_issuer. Their item models now use item/generated with their own items/

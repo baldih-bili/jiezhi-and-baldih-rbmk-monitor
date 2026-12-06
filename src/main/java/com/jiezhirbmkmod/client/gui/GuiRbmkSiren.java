@@ -26,19 +26,23 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 public class GuiRbmkSiren extends GuiScreen {
 
     private static final int W = 250;
-    private static final int H = 238;
+    private static final int H = 322;
     private static final int M = 8;
-    private static final int BH = 14;
+    private static final int BH = 16;
 
+    // 每组「标签 → 按钮」至少留 14px：字体行高约 10px，留够空隙才不会让
+    // 上一组的标签被下一组按钮盖住（旧布局只隔 8px，中文标签直接压在按钮上）。
+    // 18.8.1 恢复 18.7.1 的 14px 标准：渲染后端按钮与「保存/关闭」同排，
+    // 不靠压缩纵向间距去塞控件。音调组的 -+ 与标签 x 方向错开，不会压字。
     private static final int Y_STATUS = 18;
-    private static final int Y_PALETTE = 31;
-    private static final int Y_SOUND_L = 61, Y_SOUND = 73;
-    private static final int Y_VOL_L = 91, Y_VOL = 103;
-    private static final int Y_PITCH_L = 124, Y_PITCH = 121;
-    private static final int Y_GAP_L = 139, Y_GAP = 151;
-    private static final int Y_MODE_L = 169, Y_MODE = 181;
-    private static final int Y_CAT_L = 196, Y_CAT = 208;
-    private static final int Y_SAVE = 224;
+    private static final int Y_PALETTE = 36;
+    private static final int Y_SOUND_L = 82, Y_SOUND = 96;
+    private static final int Y_VOL_L = 118, Y_VOL = 132;
+    private static final int Y_PITCH_L = 154, Y_PITCH = 168;
+    private static final int Y_GAP_L = 190, Y_GAP = 204;
+    private static final int Y_MODE_L = 226, Y_MODE = 240;
+    private static final int Y_CAT_L = 262, Y_CAT = 276;
+    private static final int Y_SAVE = 304;
 
     private static final int ID_SOUND = 200;      // +0..COUNT-1
     private static final int ID_VOLUME = 300;     // +0..3
@@ -53,7 +57,7 @@ public class GuiRbmkSiren extends GuiScreen {
     private static final int ID_SAVE = 801;
     private static final int ID_CLOSE = 802;
 
-    private static final int PAL_X = M, PAL_Y = Y_PALETTE, PAL_W = 25, PAL_H = 12, PAL_GAP = 2, PAL_COLS = 8;
+    private static final int PAL_X = M, PAL_Y = Y_PALETTE, PAL_W = 25, PAL_H = 18, PAL_GAP = 2, PAL_COLS = 8;
 
     private static final float[] VOLUMES = new float[]{0.5F, 1.0F, 2.0F, 4.0F};
     private static final String[] VOLUME_LABELS = new String[]{"很轻", "正常", "较响", "全基地"};
@@ -154,7 +158,7 @@ public class GuiRbmkSiren extends GuiScreen {
     }
 
     private int top() {
-        return Math.max(0, (this.height - H) / 2);
+        return Math.max(4, (this.height - H) / 2);
     }
 
     private void syncLabels() {

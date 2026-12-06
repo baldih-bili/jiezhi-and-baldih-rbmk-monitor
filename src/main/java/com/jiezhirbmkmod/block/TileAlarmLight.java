@@ -902,8 +902,9 @@ public class TileAlarmLight extends TileEntity implements ITickable,
                 ? new BlockPos(compound.getInteger("AlarmSrcX"),
                         compound.getInteger("AlarmSrcY"), compound.getInteger("AlarmSrcZ"))
                 : null;
-        this.spotMode = clampMode(compound.getInteger("SpotMode"));
-        this.triggerMode = readTrigger(compound);
+        // v18.8.1：统一走 readModes；readTrigger 的「缺键=任意」兼容语义由
+        // readModes 在无 Trigger 键时不改字段来替代（新实体字段初值即 TRIGGER_ANY）。
+        this.readModes(compound);
         this.resolved = null;
         this.resolveTried = false;
         this.powered = compound.getBoolean("Powered");
@@ -932,6 +933,22 @@ public class TileAlarmLight extends TileEntity implements ITickable,
      */
     private static int readTrigger(NBTTagCompound c) {
         return c.hasKey("Trigger") ? clampTrigger(c.getInteger("Trigger")) : TRIGGER_ANY;
+    }
+
+    /** v18.8.1：光锥模式 + 触发方式写进任意 NBT（存档与同步包共用一处）。 */
+    private void writeModes(NBTTagCompound c) {
+        c.setInteger("SpotMode", this.spotMode);
+        c.setInteger("Trigger", this.triggerMode);
+    }
+
+    /** v18.8.1：从任意 NBT 读回模式；缺键时保持旧行为，避免空包把灯刷成默认。 */
+    private void readModes(NBTTagCompound c) {
+        if (c.hasKey("SpotMode")) {
+            this.spotMode = clampMode(c.getInteger("SpotMode"));
+        }
+        if (c.hasKey("Trigger")) {
+            this.triggerMode = clampTrigger(c.getInteger("Trigger"));
+        }
     }
 
     /** 把联动源写进任何一个 NBT（存档与 {@code getUpdateTag} 共用，避免两处漏字段） */
@@ -992,6 +1009,10 @@ public class TileAlarmLight extends TileEntity implements ITickable,
         super.writeToNBT(compound);
         this.cfg.writeToNBT(compound);
         this.writeSource(compound);
+        // v18.8.1 修复：光锥模式与触发方式必须写进存档。原来 readFromNBT 会读
+        // SpotMode/Trigger，但这里从来不写 —— 玩家在面板切完模式、颜色，重进
+        // 世界就退回默认，表现为"设置无法保存"。
+        this.writeModes(compound);
         compound.setBoolean("Powered", this.powered);
         // v17.9：手动配置快照只进存档 —— getUpdateTag 不带它，
         // 客户端不需要知道"玩家原本染的什么颜色"，恢复由服务端做完再广播
@@ -1009,6 +1030,9 @@ public class TileAlarmLight extends TileEntity implements ITickable,
         this.cfg.writeToNBT(c);
         // ★ 联动源与光锥模式必须一起下发：客户端没有任何别的途径知道这两件事
         this.writeSource(c);
+        // v18.8.1 修复：这两个字段原来只在存档 NBT 里出现，同步包里没有；
+        // onDataPacket 也不解析，导致客户端模式永远停在默认、切了不生效。
+        this.writeModes(c);
         c.setBoolean("Powered", this.powered);
         return c;
     }
@@ -1034,6 +1058,7 @@ public class TileAlarmLight extends TileEntity implements ITickable,
         }
         this.cfg.readFromNBT(c);
         this.readSource(c);
+        this.readModes(c);
         this.powered = c.getBoolean("Powered");
         this.phaseOffset = this.phaseFromPos();
         if (this.world != null) {
@@ -1056,6 +1081,7 @@ public class TileAlarmLight extends TileEntity implements ITickable,
         }
         this.cfg.readFromNBT(tag);
         this.readSource(tag);
+        this.readModes(tag);
         this.powered = tag.getBoolean("Powered");
         this.phaseOffset = this.phaseFromPos();
     }

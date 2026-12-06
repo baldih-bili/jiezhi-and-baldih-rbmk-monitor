@@ -21,32 +21,32 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 
-@net.minecraftforge.fml.common.Optional.Interface(iface = "com.jiezhimod.api.ISpotLightSource", modid = "jiezhimod")
-public class TileRbmkSiren extends TileEntity implements ITickable, com.jiezhimod.api.ISpotLightSource {
+public class TileRbmkSiren extends TileEntity implements ITickable {
 
     private boolean jiezhiRenderer;
 
-    @Override
+    /**
+     * 节枝接口方法（getLightPos/getLightColor/getLightRange）保留为普通 public 方法：
+     * 它们只用 Vec3d/int/float，不含任何节枝类型，专用服与未装节枝时都能安全加载。
+     * 真正 implements 节枝接口的是 {@link com.jiezhirbmkmod.compat.TileRbmkSirenJiezhi}
+     * 桥接子类，只有 {@link com.jiezhirbmkmod.compat.JiezhiCompat#hasApi()} 为真时才加载。
+     */
     public net.minecraft.util.math.Vec3d getLightPos() {
         return new net.minecraft.util.math.Vec3d(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
     }
 
-    @Override
     public int getLightColor() {
         return usesJiezhiRenderer() ? activeLightColor() : 0;
     }
 
-    @Override
     public float getLightRange() { return 8.0F; }
 
-    @Override
-    @net.minecraftforge.fml.common.Optional.Method(modid = "jiezhimod")
-    public com.jiezhimod.client.render.LightType getLightType() {
-        return com.jiezhimod.client.render.LightType.SIGN;
-    }
-
+    /**
+     * v18.8.1：不再只看 modid——节枝 5.7.x 或接口缺失时一律回退 Baldih，
+     * 且 UI 据此把「节枝」按钮置灰。判据集中到 JiezhiCompat，主类不引用任何节枝类型。
+     */
     public static boolean hasJiezhiRenderer() {
-        return net.minecraftforge.fml.common.Loader.isModLoaded("jiezhimod");
+        return com.jiezhirbmkmod.compat.JiezhiCompat.hasApi();
     }
 
     public boolean prefersJiezhiRenderer() { return this.jiezhiRenderer; }

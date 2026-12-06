@@ -98,7 +98,13 @@ public class MessageSirenTune implements IMessage {
                 player.getServerWorld().addScheduledTask(() -> applyServer(player.getServerWorld(), msg, player));
                 return null;
             }
+            // v18.8.1：客户端正在卸载时 getMinecraft() 可能还没建好或已置空，
+            // 直接 mc.addScheduledTask 会 NPE 打错误日志。与 18.7.0 修过的
+            // MessageRbmkMonitorScreen 同类问题，这里先判空再排任务。
             net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
+            if (mc == null) {
+                return null;
+            }
             mc.addScheduledTask(() -> applyClient(mc.world, msg));
             return null;
         
@@ -125,13 +131,11 @@ public class MessageSirenTune implements IMessage {
                 }
             }
             TileRbmkSiren tile = (TileRbmkSiren) te;
+            // v18.8.1：applyConfig 内部已经 broadcast() 一次权威状态到周围客户端。
+            // 这里曾经又显式发了一包内容完全相同的 MessageSirenTune，导致每次调音
+            // 每个客户端收到双份包（幂等但白白翻倍网络流量）。删掉重复发送。
             tile.applyConfig(msg.preset, msg.volume, msg.pitch, msg.gap, msg.mode, msg.category, msg.flash, msg.jiezhiRenderer);
             world.checkLight(msg.pos);
-            NetGuard.sendToAllAround(
-                    (IMessage) new MessageSirenTune(world, msg.pos, tile),
-                    new NetworkRegistry.TargetPoint(world.provider.getDimension(),
-                            (double) msg.pos.getX() + 0.5D, (double) msg.pos.getY() + 0.5D,
-                            (double) msg.pos.getZ() + 0.5D, 96.0D));
         }
 
         private static void applyClient(World world, MessageSirenTune msg) {

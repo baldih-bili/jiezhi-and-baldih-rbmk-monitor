@@ -145,6 +145,7 @@ msg.jiezhirbmkmod.alarm_light.no_screen_near=No display within 16 blocks, move o
 msg.jiezhirbmkmod.alarm_light.redstone_only=This lamp is set to "redstone" trigger - right-click will not toggle it (change it in the panel)
 gui.jiezhirbmkmod.alarm_light.title=Alarm Light Control
 gui.jiezhirbmkmod.alarm_light.apply=Apply
+gui.jiezhirbmkmod.alarm_light.save=Save
 gui.jiezhirbmkmod.alarm_light.rpm=Spin
 gui.jiezhirbmkmod.alarm_light.link_on=Auto-colour: ON
 gui.jiezhirbmkmod.alarm_light.link_off=Auto-colour: OFF

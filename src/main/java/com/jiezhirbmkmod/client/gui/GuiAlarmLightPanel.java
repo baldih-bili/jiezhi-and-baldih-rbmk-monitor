@@ -165,8 +165,10 @@ extends GuiScreen {
             this.buttonList.add(new GuiButton(SPOT_BUTTONS[i],
                     l + i * (spotW + spotGap), t + 194, spotW, 20, ""));
         }
+        // v18.8.1：文案与警报器统一为「保存 / 取消」。行为不变：
+        // 保存 = 立即提交当前面板状态；取消 = 回滚到打开面板那一刻的快照。
         this.buttonList.add(new GuiButton(7, l, t + H - 22, (W - 4) / 2, 20,
-                I18n.format("gui.jiezhirbmkmod.alarm_light.apply")));
+                I18n.format("gui.jiezhirbmkmod.alarm_light.save")));
         this.buttonList.add(new GuiButton(8, l + W - (W - 4) / 2, t + H - 22, (W - 4) / 2, 20,
                 I18n.format("gui.jiezhirbmkmod.alarm_light.cancel")));
         // 导出 / 导入：设置落成 .txt 与从 .txt 恢复（原生文件对话框，只在客户端跑）

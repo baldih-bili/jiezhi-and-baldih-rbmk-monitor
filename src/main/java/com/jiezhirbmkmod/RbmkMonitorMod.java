@@ -25,7 +25,9 @@ import net.minecraftforge.fml.common.registry.GameRegistry;
 import org.apache.logging.log4j.Logger;
 
 @Mod(modid = Tags.MODID, name = Tags.NAME, version = Tags.VERSION,
-        dependencies = "after:jiezhimod@[5.8.0,)")
+        // v18.8.1：只声明软依赖用于加载排序，不在注解里做版本约束——
+        // 5.7.x 装了也要让本模组正常加载并回退 Baldih，版本闸门交给 JiezhiCompat。
+        dependencies = "after:jiezhimod")
 public class RbmkMonitorMod {
     @Mod.Instance(value = Tags.MODID)
     public static RbmkMonitorMod instance;
@@ -63,7 +65,17 @@ public class RbmkMonitorMod {
         MinecraftForge.EVENT_BUS.register((Object)new com.jiezhirbmkmod.dfc.HackAppManager());
         GameRegistry.registerTileEntity(TileRbmkMonitorScreen.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_monitor_screen"));
         GameRegistry.registerTileEntity(TileCustomScreen.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_custom"));
-        GameRegistry.registerTileEntity(TileRbmkSiren.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_siren"));
+        // v18.8.1：同一个 registry name 只注册一个类。节枝 5.8+ 接口可用时注册
+        // 带 SSS 接口的桥接子类（存档恢复也走它）；否则注册不引用任何节枝类型的
+        // 主类，避免 5.7.x 因 implements 找不到的接口而类加载崩溃。两者 NBT 字段
+        // 完全一致（桥接类继承主类），跨环境换存档也能正常读回。
+        if (com.jiezhirbmkmod.compat.JiezhiCompat.hasApi()) {
+            GameRegistry.registerTileEntity(com.jiezhirbmkmod.compat.TileRbmkSirenJiezhi.class,
+                    (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_siren"));
+        } else {
+            GameRegistry.registerTileEntity(TileRbmkSiren.class,
+                    (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_siren"));
+        }
         GameRegistry.registerTileEntity(com.jiezhirbmkmod.block.TileRbmkTerminal.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_terminal"));
         GameRegistry.registerTileEntity(com.jiezhirbmkmod.block.TileRbmkTermScreen.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_term_screen"));
         GameRegistry.registerTileEntity(com.jiezhirbmkmod.block.TileRbmkCycleScreen.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_cycle_screen"));

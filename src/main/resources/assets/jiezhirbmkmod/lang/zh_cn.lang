@@ -145,6 +145,7 @@ msg.jiezhirbmkmod.alarm_light.no_screen_near=16 格内没有显示屏，先把�
 msg.jiezhirbmkmod.alarm_light.redstone_only=这盏灯设成了「红石触发」，右键不会开关它（面板里可以改）
 gui.jiezhirbmkmod.alarm_light.title=报警灯控制面板
 gui.jiezhirbmkmod.alarm_light.apply=应用
+gui.jiezhirbmkmod.alarm_light.save=保存
 gui.jiezhirbmkmod.alarm_light.rpm=转速
 gui.jiezhirbmkmod.alarm_light.link_on=自动染色：开
 gui.jiezhirbmkmod.alarm_light.link_off=自动染色：关
