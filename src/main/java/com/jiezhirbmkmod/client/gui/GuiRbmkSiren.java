@@ -26,22 +26,19 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 public class GuiRbmkSiren extends GuiScreen {
 
     private static final int W = 250;
-    private static final int H = 322;
+    private static final int H = 238;
     private static final int M = 8;
-    private static final int BH = 16;
+    private static final int BH = 14;
 
-    // 每组「标签 → 按钮」至少留 14px：字体行高约 10px，留够空隙才不会让
-    // 上一组的标签被下一组按钮盖住（旧布局只隔 8px，中文标签直接压在按钮上）。
     private static final int Y_STATUS = 18;
-    private static final int Y_PALETTE = 36;
-    private static final int Y_SOUND_L = 82, Y_SOUND = 96;
-    private static final int Y_VOL_L = 118, Y_VOL = 132;
-    private static final int Y_PITCH_L = 154, Y_PITCH = 168;
-    private static final int Y_GAP_L = 190, Y_GAP = 204;
-    private static final int Y_MODE_L = 226, Y_MODE = 240;
-    private static final int Y_CAT_L = 262, Y_CAT = 276;
-    private static final int Y_NOTE = 300;
-    private static final int Y_SAVE = 304;
+    private static final int Y_PALETTE = 31;
+    private static final int Y_SOUND_L = 61, Y_SOUND = 73;
+    private static final int Y_VOL_L = 91, Y_VOL = 103;
+    private static final int Y_PITCH_L = 124, Y_PITCH = 121;
+    private static final int Y_GAP_L = 139, Y_GAP = 151;
+    private static final int Y_MODE_L = 169, Y_MODE = 181;
+    private static final int Y_CAT_L = 196, Y_CAT = 208;
+    private static final int Y_SAVE = 224;
 
     private static final int ID_SOUND = 200;      // +0..COUNT-1
     private static final int ID_VOLUME = 300;     // +0..3
@@ -51,11 +48,12 @@ public class GuiRbmkSiren extends GuiScreen {
     private static final int ID_PITCH_DOWN = 700;
     private static final int ID_PITCH_UP = 701;
     private static final int ID_FLASH = 702;
+    private static final int ID_RENDERER = 703;
     private static final int ID_PREVIEW = 800;
     private static final int ID_SAVE = 801;
     private static final int ID_CLOSE = 802;
 
-    private static final int PAL_X = M, PAL_Y = Y_PALETTE, PAL_W = 25, PAL_H = 18, PAL_GAP = 2, PAL_COLS = 8;
+    private static final int PAL_X = M, PAL_Y = Y_PALETTE, PAL_W = 25, PAL_H = 12, PAL_GAP = 2, PAL_COLS = 8;
 
     private static final float[] VOLUMES = new float[]{0.5F, 1.0F, 2.0F, 4.0F};
     private static final String[] VOLUME_LABELS = new String[]{"很轻", "正常", "较响", "全基地"};
@@ -73,6 +71,7 @@ public class GuiRbmkSiren extends GuiScreen {
     private int mode;
     private int category;
     private boolean flash;
+    private boolean jiezhiRenderer;
     private boolean dirty;
 
     public GuiRbmkSiren(TileRbmkSiren tile) {
@@ -86,6 +85,7 @@ public class GuiRbmkSiren extends GuiScreen {
         this.mode = SirenPresets.clampMode(tile.getMode());
         this.category = SirenPresets.clampCat(tile.getCategory());
         this.flash = tile.isFlashLight();
+        this.jiezhiRenderer = tile.prefersJiezhiRenderer();
     }
 
     private static int nearest(float[] tiers, float v) {
@@ -143,8 +143,9 @@ public class GuiRbmkSiren extends GuiScreen {
         for (int i = 0; i < SirenPresets.CAT_COUNT; ++i) {
             this.buttonList.add(new GuiButton(ID_CAT + i, px + M + i * 52, py + Y_CAT, 50, BH, SirenPresets.catLabel(i)));
         }
-        this.buttonList.add(new GuiButton(ID_CLOSE, px + W - M - 50, py + Y_SAVE, 50, BH + 2, "关闭"));
-        this.buttonList.add(new GuiButton(ID_SAVE, px + W - M - 106, py + Y_SAVE, 50, BH + 2, "保存"));
+        this.buttonList.add(new GuiButton(ID_RENDERER, px + M, py + Y_SAVE, 118, BH, ""));
+        this.buttonList.add(new GuiButton(ID_CLOSE, px + W - M - 50, py + Y_SAVE, 50, BH, "关闭"));
+        this.buttonList.add(new GuiButton(ID_SAVE, px + W - M - 106, py + Y_SAVE, 50, BH, "保存"));
         this.syncLabels();
     }
 
@@ -153,10 +154,15 @@ public class GuiRbmkSiren extends GuiScreen {
     }
 
     private int top() {
-        return Math.max(4, (this.height - H) / 2);
+        return Math.max(0, (this.height - H) / 2);
     }
 
     private void syncLabels() {
+        GuiButton renderer = this.byId(ID_RENDERER);
+        renderer.enabled = TileRbmkSiren.hasJiezhiRenderer();
+        renderer.displayString = net.minecraft.client.resources.I18n.format(
+                "gui.jiezhirbmkmod.siren.renderer." + (!renderer.enabled ? "fallback"
+                        : this.jiezhiRenderer ? "jiezhi" : "baldih"));
         GuiButton f = this.byId(ID_FLASH);
         if (f != null) {
             f.displayString = "闪灯 " + (this.flash ? "开" : "关");
@@ -220,6 +226,8 @@ public class GuiRbmkSiren extends GuiScreen {
             this.pitch = SirenPresets.clampPitch(this.pitch + (id == ID_PITCH_UP ? 0.05F : -0.05F));
         } else if (id == ID_FLASH) {
             this.flash = !this.flash;
+        } else if (id == ID_RENDERER && TileRbmkSiren.hasJiezhiRenderer()) {
+            this.jiezhiRenderer = !this.jiezhiRenderer;
         } else if (id == ID_PREVIEW) {
             this.preview();
             return;
@@ -253,9 +261,9 @@ public class GuiRbmkSiren extends GuiScreen {
 
     private void save() {
         NetGuard.sendToServer((IMessage) new MessageSirenTune(this.pos, this.colorMeta, this.preset,
-                this.volume(), this.pitch, this.gap(), this.mode, this.category, this.flash));
+                this.volume(), this.pitch, this.gap(), this.mode, this.category, this.flash, this.jiezhiRenderer));
         this.tile.applyConfigLocal(this.preset, this.volume(), this.pitch, this.gap(),
-                this.mode, this.category, this.flash);
+                this.mode, this.category, this.flash, this.jiezhiRenderer);
         this.dirty = false;
     }
 
@@ -270,7 +278,7 @@ public class GuiRbmkSiren extends GuiScreen {
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-        super.drawScreen(mouseX, mouseY, partialTicks);
+        this.drawDefaultBackground();
         int px = this.left();
         int py = this.top();
         GuiDraw.drawRoundedRect(px, py, W, H, 8.0F, 0xF014171B);
@@ -290,7 +298,7 @@ public class GuiRbmkSiren extends GuiScreen {
         this.label(px + M + 34, py + Y_MODE_L, "循环=连响 / 单次=一遍 / 慢拍≥2秒");
         this.label(px + M, py + Y_CAT_L, "声道");
         this.label(px + M + 34, py + Y_CAT_L, "方块近 / 环境远 / 总音量不吃滑条");
-        this.label(px + M, py + Y_NOTE, "染料右键换色；信号来自任意一面");
+        super.drawScreen(mouseX, mouseY, partialTicks);
         this.highlightSelections();
         this.drawPalettePick(px, py);
     }

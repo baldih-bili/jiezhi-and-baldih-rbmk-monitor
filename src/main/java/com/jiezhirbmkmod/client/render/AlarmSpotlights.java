@@ -4,6 +4,7 @@ import com.jiezhirbmkmod.RbmkMonitorMod;
 import com.jiezhirbmkmod.api.ISpotLightSource;
 import com.jiezhirbmkmod.block.BlockAlarmLight;
 import com.jiezhirbmkmod.block.TileAlarmLight;
+import com.jiezhirbmkmod.block.TileRbmkSiren;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.math.BlockPos;
@@ -84,8 +85,8 @@ public final class AlarmSpotlights {
     // 内部状态
     // ------------------------------------------------------------------
     /** 候选登记簿：坐标 → 光源；TreeMap 保证遍历顺序稳定，避免等距灯互抢槽位闪抖 */
-    private final Map<BlockPos, ISpotLightSource> candidates =
-            new TreeMap<BlockPos, ISpotLightSource>();
+    private final Map<BlockPos, TileEntity> candidates =
+            new TreeMap<BlockPos, TileEntity>();
     /** 本帧按距离升序排列的槽位（下标 0 最近） */
     private final List<Slot> slots = new ArrayList<Slot>(MAX_LIGHTS);
     /** 槽位对象池，避免每帧 new */
@@ -163,11 +164,7 @@ public final class AlarmSpotlights {
         scanOneSlice(w, camX, camY, camZ);
         prune();
 
-        for (ISpotLightSource src : this.candidates.values()) {
-            if (!(src instanceof TileEntity)) {
-                continue;
-            }
-            TileEntity te = (TileEntity) src;
+        for (TileEntity te : this.candidates.values()) {
             if (te.isInvalid() || te.getWorld() != w) {
                 continue;
             }
@@ -220,6 +217,10 @@ public final class AlarmSpotlights {
 
     /** 灯是否真的在发光：警报灯要查开关与颜色，第三方光源只查颜色。 */
     private boolean isLit(TileEntity te, World w) {
+        if (te instanceof TileRbmkSiren) {
+            TileRbmkSiren siren = (TileRbmkSiren) te;
+            return !siren.usesJiezhiRenderer() && siren.activeLightColor() != 0;
+        }
         if (!(te instanceof ISpotLightSource)) {
             return false;
         }
@@ -264,11 +265,11 @@ public final class AlarmSpotlights {
                 continue;
             }
             for (TileEntity te : chunk.getTileEntityMap().values()) {
-                if (!(te instanceof ISpotLightSource) || te.isInvalid()) {
+                if ((!(te instanceof ISpotLightSource) && !(te instanceof TileRbmkSiren)) || te.isInvalid()) {
                     continue;
                 }
                 if (te.getPos().distanceSq(camX, camY, camZ) <= SCAN_RADIUS_SQ) {
-                    this.candidates.put(te.getPos(), (ISpotLightSource) te);
+                    this.candidates.put(te.getPos(), te);
                 } else {
                     this.candidates.remove(te.getPos());
                 }
@@ -279,11 +280,10 @@ public final class AlarmSpotlights {
 
     /** 清掉已经失效、或者离得太远的登记项。 */
     private void prune() {
-        Iterator<Map.Entry<BlockPos, ISpotLightSource>> it = this.candidates.entrySet().iterator();
+        Iterator<Map.Entry<BlockPos, TileEntity>> it = this.candidates.entrySet().iterator();
         while (it.hasNext()) {
-            Map.Entry<BlockPos, ISpotLightSource> e = it.next();
-            ISpotLightSource src = e.getValue();
-            if (!(src instanceof TileEntity) || ((TileEntity) src).isInvalid()
+            Map.Entry<BlockPos, TileEntity> e = it.next();
+            if (e.getValue().isInvalid()
                     || e.getKey().distanceSq(camX, camY, camZ) > SCAN_RADIUS_SQ) {
                 it.remove();
             }
@@ -305,9 +305,10 @@ public final class AlarmSpotlights {
     /** 公共字段：实体、距离、按感知亮度归一化后的 RGB。 */
     private boolean base(Slot slot, TileEntity te) {
         slot.te = te;
-        slot.src = (ISpotLightSource) te;
+        slot.src = te instanceof ISpotLightSource ? (ISpotLightSource) te : null;
         slot.distSq = te.getPos().distanceSq(camX, camY, camZ);
-        int argb = slot.src.getLightColor() & 0xFFFFFF;
+        int argb = (te instanceof TileRbmkSiren ? ((TileRbmkSiren) te).activeLightColor()
+                : slot.src.getLightColor()) & 0xFFFFFF;
         float r = ((argb >> 16) & 0xFF) / 255.0F;
         float g = ((argb >> 8) & 0xFF) / 255.0F;
         float b = (argb & 0xFF) / 255.0F;
@@ -351,17 +352,18 @@ public final class AlarmSpotlights {
         if (!base(slot, te)) {
             return false;
         }
-        Vec3d p = slot.src.getLightPos();
+        TileRbmkSiren siren = te instanceof TileRbmkSiren ? (TileRbmkSiren) te : null;
+        Vec3d p = siren == null ? slot.src.getLightPos() : siren.getLightPos();
         if (p == null) {
             return false;
         }
-        LightType type = slot.src.getLightType();
+        LightType type = siren == null ? slot.src.getLightType() : LightType.POINT;
         if (type == null) {
             type = LightType.POINT;
         }
         slot.pos = p;
         slot.dir = new Vec3d(0.0D, 1.0D, 0.0D); // 点光不用方向，给个占位
-        slot.range = Math.max(0.5F, slot.src.getLightRange());
+        slot.range = Math.max(0.5F, siren == null ? slot.src.getLightRange() : siren.getLightRange());
         slot.cosInner = type.cosInner();
         slot.cosOuter = type.cosOuter();
         slot.omni = type.omni() ? 1.0F : 0.0F;

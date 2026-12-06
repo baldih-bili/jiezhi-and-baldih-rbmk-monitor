@@ -49,7 +49,7 @@ public class Feature18_8SentinelTest {
     @Test
     public void timelinePacketAndGuiAreWired() throws IOException {
         String net = read(SRC + "network/ModNetwork.java");
-        assertTrue("协议代号未升到 12", net.contains("PROTOCOL = 12"));
+        assertTrue("协议代号未同步到警报器后端变更", net.contains("PROTOCOL = 13"));
         assertTrue("时间线包 30 未注册", net.contains("MessageDutyTimeline.class, 30, Side.SERVER"));
         assertTrue("时间线包 31 未注册", net.contains("MessageDutyTimeline.class, 31, Side.CLIENT"));
         assertTrue("GUI id 未分配", read(SRC + "proxy/CommonProxy.java")
@@ -84,6 +84,24 @@ public class Feature18_8SentinelTest {
         assertTrue("allowThresholdWatch 启动未加载", cfg.contains(
                 "allowThresholdWatch = cfg.getBoolean(\"allowThresholdWatch\""));
         assertTrue("allowAlarmLink 配置缺失", cfg.contains("allowAlarmLink = cfg.getBoolean"));
+    }
+
+    @Test
+    public void sirenRendererSelectionReachesBothRenderers() throws IOException {
+        String gui = read(SRC + "client/gui/GuiRbmkSiren.java");
+        String tile = read(SRC + "block/TileRbmkSiren.java");
+        String packet = read(SRC + "network/msg/MessageSirenTune.java");
+        String collector = read(SRC + "client/render/AlarmSpotlights.java");
+        assertTrue(gui.contains("this.jiezhiRenderer = !this.jiezhiRenderer"));
+        assertTrue(gui.contains("this.flash, this.jiezhiRenderer));"));
+        assertTrue(tile.contains("implements ITickable, com.jiezhimod.api.ISpotLightSource"));
+        assertTrue(tile.contains("usesJiezhiRenderer() ? activeLightColor() : 0"));
+        assertTrue(tile.contains("this.jiezhiRenderer && hasJiezhiRenderer()"));
+        assertTrue(tile.contains("c.getBoolean(\"JiezhiRenderer\")"));
+        assertTrue(tile.contains("c.setBoolean(\"JiezhiRenderer\", this.jiezhiRenderer)"));
+        assertTrue(collector.contains("!siren.usesJiezhiRenderer() && siren.activeLightColor() != 0"));
+        assertTrue(packet.contains("buf.isReadable() && buf.readBoolean()"));
+        assertTrue(packet.contains("msg.flash, msg.jiezhiRenderer"));
     }
 
     private static String read(String path) throws IOException {

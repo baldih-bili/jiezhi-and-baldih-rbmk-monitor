@@ -21,7 +21,41 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 
-public class TileRbmkSiren extends TileEntity implements ITickable {
+@net.minecraftforge.fml.common.Optional.Interface(iface = "com.jiezhimod.api.ISpotLightSource", modid = "jiezhimod")
+public class TileRbmkSiren extends TileEntity implements ITickable, com.jiezhimod.api.ISpotLightSource {
+
+    private boolean jiezhiRenderer;
+
+    @Override
+    public net.minecraft.util.math.Vec3d getLightPos() {
+        return new net.minecraft.util.math.Vec3d(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+    }
+
+    @Override
+    public int getLightColor() {
+        return usesJiezhiRenderer() ? activeLightColor() : 0;
+    }
+
+    @Override
+    public float getLightRange() { return 8.0F; }
+
+    @Override
+    @net.minecraftforge.fml.common.Optional.Method(modid = "jiezhimod")
+    public com.jiezhimod.client.render.LightType getLightType() {
+        return com.jiezhimod.client.render.LightType.SIGN;
+    }
+
+    public static boolean hasJiezhiRenderer() {
+        return net.minecraftforge.fml.common.Loader.isModLoaded("jiezhimod");
+    }
+
+    public boolean prefersJiezhiRenderer() { return this.jiezhiRenderer; }
+
+    public boolean usesJiezhiRenderer() { return this.jiezhiRenderer && hasJiezhiRenderer(); }
+
+    public int activeLightColor() {
+        return isLightOn() ? getColor().getColorValue() & 0xFFFFFF : 0;
+    }
 
     private static final int MIN_REPEAT = 14;
     private static final int PULSE_MIN = 40;
@@ -126,7 +160,8 @@ public class TileRbmkSiren extends TileEntity implements ITickable {
         }
     }
 
-    public void applyConfig(int preset, float vol, float pt, int gap, int md, int cat, boolean flash) {
+    public void applyConfig(int preset, float vol, float pt, int gap, int md, int cat, boolean flash, boolean jiezhiRenderer) {
+        this.jiezhiRenderer = jiezhiRenderer;
         this.preset = SirenPresets.wrap(preset);
         this.volume = SirenPresets.clampVolume(vol);
         this.pitch = SirenPresets.clampPitch(pt);
@@ -143,7 +178,8 @@ public class TileRbmkSiren extends TileEntity implements ITickable {
         this.broadcast();
     }
 
-    public void applyConfigLocal(int preset, float vol, float pt, int gap, int md, int cat, boolean flash) {
+    public void applyConfigLocal(int preset, float vol, float pt, int gap, int md, int cat, boolean flash, boolean jiezhiRenderer) {
+        this.jiezhiRenderer = jiezhiRenderer;
         this.preset = SirenPresets.wrap(preset);
         this.volume = SirenPresets.clampVolume(vol);
         this.pitch = SirenPresets.clampPitch(pt);
@@ -234,6 +270,7 @@ public class TileRbmkSiren extends TileEntity implements ITickable {
         this.mode = SirenPresets.clampMode(c.getInteger("Mode"));
         this.category = SirenPresets.clampCat(c.getInteger("Cat"));
         this.flashLight = !c.hasKey("Flash") || c.getBoolean("Flash");
+        this.jiezhiRenderer = c.getBoolean("JiezhiRenderer");
         this.manualOn = c.getBoolean("Manual");
         this.prevPowered = false;
         this.ringing = false;
@@ -250,6 +287,7 @@ public class TileRbmkSiren extends TileEntity implements ITickable {
         c.setInteger("Mode", this.mode);
         c.setInteger("Cat", this.category);
         c.setBoolean("Flash", this.flashLight);
+        c.setBoolean("JiezhiRenderer", this.jiezhiRenderer);
         c.setBoolean("Manual", this.manualOn);
         return c;
     }

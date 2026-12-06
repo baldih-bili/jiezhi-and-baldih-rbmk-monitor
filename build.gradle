@@ -14,7 +14,36 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'wtf.gofancy.fancygradle'
 // Single source of truth for the mod version. Tags.java and mcmod.info are
 // checked/injected against this value by verifyModMetadata below.
-version = '18.7.1'
+version = '18.8.0'
+
+// Compile against signatures only. These classes are never shipped with the mod.
+def upstreamApiSources = layout.buildDirectory.dir('generated/upstreamApi')
+tasks.register('generateUpstreamApiSignatures') {
+    outputs.dir(upstreamApiSources)
+    doLast {
+        def root = upstreamApiSources.get().asFile
+        def signatures = [
+            'com/jiezhimod/api/ISpotLightSource.java': '''package com.jiezhimod.api;
+public interface ISpotLightSource {
+    net.minecraft.util.math.Vec3d getLightPos();
+    int getLightColor();
+    float getLightRange();
+    com.jiezhimod.client.render.LightType getLightType();
+}''',
+            'com/jiezhimod/client/render/LightType.java': '''package com.jiezhimod.client.render;
+public enum LightType { SIGN }
+'''
+        ]
+        signatures.each { path, signature ->
+            def target = new File(root, path)
+            target.parentFile.mkdirs()
+            target.setText(signature, 'UTF-8')
+        }
+    }
+}
+sourceSets.main.java.srcDir(upstreamApiSources)
+compileJava.dependsOn tasks.named('generateUpstreamApiSignatures')
+jar.exclude('com/jiezhimod/**')
 group = 'com.jiezhirbmkmod'
 archivesBaseName = 'RBMK-Monitor'
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)

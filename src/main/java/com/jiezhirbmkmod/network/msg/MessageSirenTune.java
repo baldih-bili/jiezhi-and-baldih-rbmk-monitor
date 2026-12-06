@@ -28,12 +28,14 @@ public class MessageSirenTune implements IMessage {
     private int mode;
     private int category;
     private boolean flash;
+    private boolean jiezhiRenderer;
 
     public MessageSirenTune() {
     }
 
     public MessageSirenTune(BlockPos pos, int colorMeta, int preset, float volume, float pitch,
-            int gap, int mode, int category, boolean flash) {
+            int gap, int mode, int category, boolean flash, boolean jiezhiRenderer) {
+        this.jiezhiRenderer = jiezhiRenderer;
         this.pos = pos;
         this.colorMeta = colorMeta;
         this.preset = preset;
@@ -47,7 +49,7 @@ public class MessageSirenTune implements IMessage {
 
     public MessageSirenTune(World world, BlockPos pos, TileRbmkSiren tile) {
         this(pos, colorOf(world, pos), tile.getPreset(), tile.getVolume(), tile.getPitch(),
-                tile.getGapTicks(), tile.getMode(), tile.getCategory(), tile.isFlashLight());
+                tile.getGapTicks(), tile.getMode(), tile.getCategory(), tile.isFlashLight(), tile.prefersJiezhiRenderer());
     }
 
     private static int colorOf(World world, BlockPos pos) {
@@ -67,6 +69,8 @@ public class MessageSirenTune implements IMessage {
         this.mode = buf.readInt();
         this.category = buf.readInt();
         this.flash = buf.readBoolean();
+        // Earlier 18.8.0 builds end immediately after flash.
+        this.jiezhiRenderer = buf.isReadable() && buf.readBoolean();
     }
 
     @Override
@@ -82,6 +86,7 @@ public class MessageSirenTune implements IMessage {
         buf.writeInt(this.mode);
         buf.writeInt(this.category);
         buf.writeBoolean(this.flash);
+        buf.writeBoolean(this.jiezhiRenderer);
     }
 
     public static class Handler implements IMessageHandler<MessageSirenTune, IMessage> {
@@ -120,7 +125,7 @@ public class MessageSirenTune implements IMessage {
                 }
             }
             TileRbmkSiren tile = (TileRbmkSiren) te;
-            tile.applyConfig(msg.preset, msg.volume, msg.pitch, msg.gap, msg.mode, msg.category, msg.flash);
+            tile.applyConfig(msg.preset, msg.volume, msg.pitch, msg.gap, msg.mode, msg.category, msg.flash, msg.jiezhiRenderer);
             world.checkLight(msg.pos);
             NetGuard.sendToAllAround(
                     (IMessage) new MessageSirenTune(world, msg.pos, tile),
@@ -136,7 +141,7 @@ public class MessageSirenTune implements IMessage {
             TileEntity te = world.getTileEntity(msg.pos);
             if (te instanceof TileRbmkSiren) {
                 ((TileRbmkSiren) te).applyConfigLocal(msg.preset, msg.volume, msg.pitch, msg.gap,
-                        msg.mode, msg.category, msg.flash);
+                        msg.mode, msg.category, msg.flash, msg.jiezhiRenderer);
             }
         }
     }

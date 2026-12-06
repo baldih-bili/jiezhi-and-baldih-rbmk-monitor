@@ -24,7 +24,8 @@ import net.minecraftforge.fml.common.network.NetworkRegistry;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = Tags.MODID, name = Tags.NAME, version = Tags.VERSION)
+@Mod(modid = Tags.MODID, name = Tags.NAME, version = Tags.VERSION,
+        dependencies = "after:jiezhimod@[5.8.0,)")
 public class RbmkMonitorMod {
     @Mod.Instance(value = Tags.MODID)
     public static RbmkMonitorMod instance;

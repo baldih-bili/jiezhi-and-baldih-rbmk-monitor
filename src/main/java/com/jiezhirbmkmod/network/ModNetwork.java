@@ -29,7 +29,8 @@ public class ModNetwork {
      * 格式变了），并新增 PDA 快照/绑定包（id 25/26），旧端必须升级。</p>
      * <p>v18.8：升到 12。新增值班时间线请求/回执包（id 30/31）。</p>
      */
-    public static final int PROTOCOL = 12;
+    // 13: the siren settings packet now includes the saved renderer choice.
+    public static final int PROTOCOL = 13;
 
     /**
      * v17.8/17.9 网络包瘦身：全部 23 个 discriminator 注册收进这一张表。

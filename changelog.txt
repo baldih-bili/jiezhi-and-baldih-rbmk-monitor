@@ -14,6 +14,11 @@ RBMK Monitor - Changelog
 - Version bumped 18.7.0 -> 18.7.1.
 
 18.8.0
+- The siren panel saves a per-block lighting backend: Baldih SSS or the
+  optional JiezhiMod 5.8.0 public light-source API. Only the selected backend
+  receives the active point light. Baldih is used when JiezhiMod is absent.
+- Restore the siren buttons above the panel background and fit the controls
+  in a 240-pixel-tall scaled viewport. Network protocol: 13.
 - Duty timeline: audits, alert transitions, SCRAM, guard-chain and alarm-link
   actions are collected into one JSONL stream (rbmk_timeline.jsonl, last 500
   events in memory). Terminal 'timeline [n|gui|export]' prints, opens a
