@@ -1,6 +1,26 @@
 RBMK Monitor - Changelog
 ========================
 
+18.8.2
+- AI diagnosis now uses one implementation everywhere. Bare 'diagnose' used to
+  run an obsolete thread that ignored the configured 'local' mode, had no busy
+  gate (spamming it sent N concurrent paid requests), and swallowed the real
+  HTTP error. It now shares the dispatcher used by 'diagnose local|ai|auto'
+  and the PDA. No snapshot no longer means fake zero readings being sent to
+  the model as if they were real.
+- API Key is no longer stored in plaintext in .ai_config; it is obfuscated and
+  the file permissions are tightened. Legacy plaintext configs still load.
+  Obfuscation is not encryption: never share the config file.
+- API endpoint is validated: https only, with a localhost/127.0.0.1 exception
+  for local OpenAI-compatible servers. Plaintext http to a remote host is
+  rejected both when saving and right before the Bearer header is sent.
+- AI output: missing 'content' field now reports the real error; long Chinese
+  lines wrap on punctuation; truncation is announced instead of silent;
+  overlapping diagnoses no longer interleave their terminal output.
+- AI answers that arrive after the terminal was closed are parked and replayed
+  the next time a terminal is opened.
+- Version bumped 18.8.1 -> 18.8.2.
+
 18.8.1
 - Fixed duplicate sync packets on every siren tune: the server handler sent a
   second MessageSirenTune right after applyConfig() had already broadcast it.

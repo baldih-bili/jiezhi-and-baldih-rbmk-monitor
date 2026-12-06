@@ -14,7 +14,7 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'wtf.gofancy.fancygradle'
 // Single source of truth for the mod version. Tags.java and mcmod.info are
 // checked/injected against this value by verifyModMetadata below.
-version = '18.8.1'
+version = '18.8.2'
 
 // Compile against signatures only. These classes are never shipped with the mod.
 def upstreamApiSources = layout.buildDirectory.dir('generated/upstreamApi')

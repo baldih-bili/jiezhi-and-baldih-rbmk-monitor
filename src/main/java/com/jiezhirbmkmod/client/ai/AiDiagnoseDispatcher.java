@@ -98,9 +98,8 @@ public final class AiDiagnoseDispatcher {
                     out.add(new CmdLine(MessageTerminalCommand.C_DIM,
                             "  可改用 diagnose local 走本地逻辑树，或 ai status 检查配置。"));
                 }
-                finally {
-                    BUSY.set(false);
-                }
+                // BUSY is released by post() *after* the callback has run, so a
+                // second diagnosis cannot overtake this one's terminal output.
                 post(out, cb);
             }
         }, "rbmk-ai-diagnose");
@@ -191,6 +190,11 @@ public final class AiDiagnoseDispatcher {
     // ---------------------------------------------------------------- remote
 
     private static String requestAi(String context) throws Exception {
+        // last line of defence: never put the Bearer token on an unsafe link,
+        // even if the config field was changed behind the GUI's back
+        if (!RbmkConfig.isAllowedAiUrl(RbmkConfig.aiApiUrl)) {
+            throw new IOException("API 地址不符合安全策略（只允许 https 或本机 http），已拒绝发送 API Key");
+        }
         HttpURLConnection conn = (HttpURLConnection) new URL(RbmkConfig.aiApiUrl).openConnection();
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(30000);
@@ -243,7 +247,10 @@ public final class AiDiagnoseDispatcher {
                 throw new IOException("响应中没有 choices: " + snippet(body, 160));
             }
             JsonObject msg = choices.get(0).getAsJsonObject().getAsJsonObject("message");
-            String content = msg == null ? null : msg.get("content").getAsString();
+            if (msg == null || !msg.has("content") || msg.get("content").isJsonNull()) {
+                throw new IOException("响应中没有 content: " + snippet(body, 160));
+            }
+            String content = msg.get("content").getAsString();
             if (content == null || content.trim().isEmpty()) {
                 throw new IOException("模型返回空内容");
             }
@@ -286,15 +293,31 @@ public final class AiDiagnoseDispatcher {
     private static void post(final List<CmdLine> lines, final Callback cb) {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc == null) {
-            cb.onResult(lines);
-            return;
-        }
-        mc.addScheduledTask(new Runnable() {
-            @Override
-            public void run() {
+            try {
                 cb.onResult(lines);
             }
-        });
+            finally {
+                BUSY.set(false);
+            }
+            return;
+        }
+        try {
+            mc.addScheduledTask(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        cb.onResult(lines);
+                    }
+                    finally {
+                        BUSY.set(false);
+                    }
+                }
+            });
+        }
+        catch (Throwable t) {
+            // client shutting down: never leave the gate stuck closed
+            BUSY.set(false);
+        }
     }
 
     private static String readAll(InputStream is) throws IOException {
@@ -318,15 +341,42 @@ public final class AiDiagnoseDispatcher {
     private static List<String> wrap(String text, int maxLines) {
         List<String> out = new ArrayList<String>();
         String[] raw = text.split("\\r?\\n");
+        int total = 0;
+        for (int i = 0; i < raw.length; ++i) {
+            String line = raw[i].trim();
+            if (!line.isEmpty()) {
+                total += (line.length() + 77) / 78;
+            }
+        }
         for (int i = 0; i < raw.length && out.size() < maxLines; ++i) {
             String line = raw[i].trim();
             while (line.length() > 78 && out.size() < maxLines) {
-                out.add(line.substring(0, 78));
-                line = line.substring(78);
+                int cut = 78;
+                // prefer a punctuation / space boundary so Chinese sentences
+                // are not sliced in the middle of a word
+                for (int p = 78; p >= 52; --p) {
+                    char c = line.charAt(p - 1);
+                    if (c == '。' || c == '；' || c == '，' || c == '、'
+                            || c == '！' || c == '？' || c == '.' || c == ';'
+                            || c == ',' || c == ' ') {
+                        cut = p;
+                        break;
+                    }
+                }
+                out.add(line.substring(0, cut));
+                line = line.substring(cut).trim();
             }
-            if (!line.isEmpty()) {
+            if (!line.isEmpty() && out.size() < maxLines) {
                 out.add(line);
             }
+        }
+        if (total > maxLines && !out.isEmpty()) {
+            int last = out.size() - 1;
+            String tail = out.get(last);
+            if (tail.length() > 66) {
+                tail = tail.substring(0, 66);
+            }
+            out.set(last, tail + " …(后续已省略)");
         }
         return out;
     }

@@ -323,9 +323,13 @@ public final class RbmkConfig {
                 if ("mode".equals(key)) {
                     aiMode = normalizeAiMode(value);
                 } else if ("key".equals(key)) {
-                    aiApiKey = value;
+                    // v18.8.2: accept legacy plaintext too, so old configs keep working
+                    aiApiKey = decodeAiKey(value);
                 } else if ("url".equals(key) && !value.isEmpty()) {
-                    aiApiUrl = value;
+                    // v18.8.2: never send a Bearer token over a non-TLS link
+                    if (isAllowedAiUrl(value)) {
+                        aiApiUrl = value.trim();
+                    }
                 }
             }
             return true;
@@ -348,14 +352,30 @@ public final class RbmkConfig {
             StringBuilder sb = new StringBuilder();
             sb.append("# RBMK-Monitor AI diagnostics config\n");
             sb.append("mode=").append(aiMode).append('\n');
-            sb.append("key=").append(aiApiKey).append('\n');
+            // v18.8.2: never leave a usable API key in plain text on disk
+            sb.append("key=").append(encodeAiKey(aiApiKey)).append('\n');
             sb.append("url=").append(aiApiUrl).append('\n');
             Files.write(aiConfigFile.toPath(), sb.toString().getBytes(StandardCharsets.UTF_8));
             try {
-                Files.setAttribute(aiConfigFile.toPath(), "dos:hidden", Boolean.TRUE);
+                java.nio.file.Path p = aiConfigFile.toPath();
+                try {
+                    // POSIX: owner read/write only
+                    Files.setPosixFilePermissions(p,
+                            java.nio.file.attribute.PosixFilePermissions.fromString("rw-------"));
+                }
+                catch (Throwable noPosix) {
+                    // Windows has no POSIX permissions: hide + system flag
+                    try {
+                        Files.setAttribute(p, "dos:hidden", Boolean.TRUE);
+                        Files.setAttribute(p, "dos:system", Boolean.TRUE);
+                    }
+                    catch (Throwable ignored2) {
+                        // file systems without attributes: the dot prefix still hides it
+                    }
+                }
             }
-            catch (Throwable ignored2) {
-                // non-Windows file systems: the dot prefix is the hidden marker
+            catch (Throwable ignored3) {
+                // best effort only: the obfuscated value is already written
             }
         }
         catch (Throwable ignored) {
@@ -380,14 +400,102 @@ public final class RbmkConfig {
         saveAiConfig();
     }
 
-    public static void setAiUrl(String url) {
+    /** @return false when the URL would expose the Bearer token over plain HTTP */
+    public static boolean setAiUrl(String url) {
         String u = url == null ? "" : url.trim();
-        aiApiUrl = u.isEmpty() ? DEFAULT_AI_URL : u;
+        if (u.isEmpty()) {
+            aiApiUrl = DEFAULT_AI_URL;
+            saveAiConfig();
+            return true;
+        }
+        if (!isAllowedAiUrl(u)) {
+            return false;
+        }
+        aiApiUrl = u;
         saveAiConfig();
+        return true;
+    }
+
+    /**
+     * v18.8.2: only TLS endpoints are allowed, with a narrow localhost escape
+     * hatch for people running a local OpenAI-compatible server (Ollama etc.).
+     */
+    public static boolean isAllowedAiUrl(String url) {
+        if (url == null || url.trim().isEmpty()) {
+            return false;
+        }
+        try {
+            java.net.URI uri = new java.net.URI(url.trim());
+            String scheme = uri.getScheme();
+            String host = uri.getHost();
+            if (host == null || host.trim().isEmpty()) {
+                return false;
+            }
+            if ("https".equalsIgnoreCase(scheme)) {
+                return true;
+            }
+            if ("http".equalsIgnoreCase(scheme)) {
+                String h = host.toLowerCase(java.util.Locale.ROOT);
+                return "localhost".equals(h) || "127.0.0.1".equals(h) || "[::1]".equals(h);
+            }
+            return false;
+        }
+        catch (Throwable t) {
+            return false;
+        }
     }
 
     public static String aiConfigPath() {
         return aiConfigFile == null ? "(未初始化)" : aiConfigFile.getAbsolutePath();
+    }
+
+    // ---- v18.8.2: API key obfuscation ------------------------------------
+    // This is NOT encryption - anybody with the file can still decode it. It
+    // stops a casual glance / grep / screenshot from leaking a live key, and
+    // is paired with 0600 (POSIX) or hidden+system (Windows) file attributes.
+
+    private static final String AI_KEY_PREFIX = "obf1:";
+
+    private static String encodeAiKey(String key) {
+        if (key == null || key.isEmpty()) {
+            return "";
+        }
+        byte[] raw = key.getBytes(StandardCharsets.UTF_8);
+        byte[] x = new byte[raw.length];
+        for (int i = 0; i < raw.length; ++i) {
+            x[i] = (byte) (raw[i] ^ 0x5A);
+        }
+        return AI_KEY_PREFIX + java.util.Base64.getEncoder().encodeToString(x);
+    }
+
+    private static String decodeAiKey(String value) {
+        if (value == null || value.isEmpty()) {
+            return "";
+        }
+        String v = value.trim();
+        if (!v.startsWith(AI_KEY_PREFIX)) {
+            // legacy plaintext config written by <= 18.8.1
+            return stripQuotes(v);
+        }
+        try {
+            byte[] x = java.util.Base64.getDecoder().decode(v.substring(AI_KEY_PREFIX.length()));
+            byte[] raw = new byte[x.length];
+            for (int i = 0; i < x.length; ++i) {
+                raw[i] = (byte) (x[i] ^ 0x5A);
+            }
+            return new String(raw, StandardCharsets.UTF_8);
+        }
+        catch (Throwable t) {
+            return "";
+        }
+    }
+
+    private static String stripQuotes(String v) {
+        if (v.length() >= 2 && ((v.charAt(0) == '"' && v.charAt(v.length() - 1) == '"')
+                || (v.charAt(0) == '\'' && v.charAt(v.length() - 1) == '\''))) {
+            return v.substring(1, v.length() - 1).trim();
+        }
+        return v;
     }
 
     private static String normalizeAiMode(String mode) {

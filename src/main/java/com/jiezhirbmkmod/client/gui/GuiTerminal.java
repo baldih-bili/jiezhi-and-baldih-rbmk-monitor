@@ -191,6 +191,25 @@ public class GuiTerminal extends GuiScreen {
         this.pushLines(lines);
     }
 
+    /**
+     * v18.8.2: an AI answer can land after the player closed the terminal.
+     * Park it here and replay it the next time a terminal is opened, instead
+     * of writing into a GuiScreen instance nobody can see any more.
+     */
+    private static final java.util.Queue<List<CmdLine>> PENDING_AI_OUTPUT =
+            new java.util.concurrent.ConcurrentLinkedQueue<List<CmdLine>>();
+
+    /** Deliver AI output to the live GUI, or park it for the next open. */
+    private void deliverAiResult(List<CmdLine> lines) {
+        net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getMinecraft();
+        if (mc != null && mc.currentScreen == this) {
+            this.pushLines(lines);
+        }
+        else {
+            PENDING_AI_OUTPUT.add(lines);
+        }
+    }
+
     private void pushLines(List<CmdLine> lines) {
         // v18.0 管道过滤：回显行与错误/警告放行，其余按阶段逐条过筛；
         // 超时的过滤器自动失效（回包丢失不吞后续输出）
@@ -287,6 +306,13 @@ public class GuiTerminal extends GuiScreen {
     @Override
     public void initGui() {
         super.initGui();
+        // v18.8.2: replay AI answers that completed while the terminal was closed
+        while (!PENDING_AI_OUTPUT.isEmpty()) {
+            List<CmdLine> parked = PENDING_AI_OUTPUT.poll();
+            if (parked != null) {
+                this.pushLines(parked);
+            }
+        }
         this.buttonList.clear();
         // 笔记本形态没有方块目标，合并/断开两个按钮就不给了；
         // 但渲染距离是纯客户端偏好，任何形态都保留
@@ -1115,7 +1141,11 @@ public class GuiTerminal extends GuiScreen {
         this.pushLines(out);
     }
 
-    /** bare 'diagnose': snapshot readings -> AI expert thread -> terminal output */
+    /**
+     * bare 'diagnose': snapshot readings -> the same dispatcher used by
+     * 'diagnose local|ai|auto' and the PDA. v18.8.2: this used to go through a
+     * second, obsolete implementation that ignored aiMode and had no busy gate.
+     */
     private void runSnapshotAiDiagnose(String raw) {
         List<CmdLine> out = new ArrayList<>();
         out.add(new CmdLine(MessageTerminalCommand.C_PROMPT, "C:\\RBMK> " + raw));
@@ -1123,13 +1153,12 @@ public class GuiTerminal extends GuiScreen {
         final RbmkSnapshot data = monitor == null ? null : monitor.getData();
         out.add(new CmdLine(MessageTerminalCommand.C_WARN, "[SYSTEM] 正在请求 AI 专家进行深度诊断..."));
         this.pushLines(out);
-        com.jiezhirbmkmod.client.ai.AiDiagnoseThread.start(data,
-                new com.jiezhirbmkmod.client.ai.AiDiagnoseThread.Callback() {
-                    @Override
-                    public void onResult(boolean ok, List<CmdLine> lines) {
-                        GuiTerminal.this.pushLines(lines);
-                    }
-                });
+        AiDiagnoseDispatcher.diagnose(data, new AiDiagnoseDispatcher.Callback() {
+            @Override
+            public void onResult(List<CmdLine> lines) {
+                GuiTerminal.this.deliverAiResult(lines);
+            }
+        });
     }
 
     private static boolean isSafePictureName(String name) {
@@ -1348,7 +1377,7 @@ public class GuiTerminal extends GuiScreen {
         AiDiagnoseDispatcher.diagnose(data, new AiDiagnoseDispatcher.Callback() {
             @Override
             public void onResult(List<CmdLine> lines) {
-                GuiTerminal.this.pushLines(lines);
+                GuiTerminal.this.deliverAiResult(lines);
             }
         });
     }
@@ -1373,8 +1402,12 @@ public class GuiTerminal extends GuiScreen {
         } else if ("url".equals(sub)) {
             if (parts.length < 3 || parts[2].trim().isEmpty()) {
                 out.add(new CmdLine(MessageTerminalCommand.C_ERR, "  用法: ai url <API地址>"));
+            } else if (!RbmkConfig.setAiUrl(parts[2].trim())) {
+                out.add(new CmdLine(MessageTerminalCommand.C_ERR,
+                        "  [AI] API 地址无效：只接受 https:// 地址；本机测试可用 http://localhost 或 http://127.0.0.1。"));
+                out.add(new CmdLine(MessageTerminalCommand.C_DIM,
+                        "  明文 http 会把 API Key 暴露给链路上的任何人，已拒绝保存。"));
             } else {
-                RbmkConfig.setAiUrl(parts[2].trim());
                 out.add(new CmdLine(MessageTerminalCommand.C_OK,
                         "[AI] API 地址已保存: " + RbmkConfig.aiApiUrl));
             }
@@ -1388,6 +1421,8 @@ public class GuiTerminal extends GuiScreen {
             out.add(new CmdLine(MessageTerminalCommand.C_OUT, "  API 地址: " + RbmkConfig.aiApiUrl));
             out.add(new CmdLine(MessageTerminalCommand.C_DIM,
                     "  配置文件: " + RbmkConfig.aiConfigPath()));
+            out.add(new CmdLine(MessageTerminalCommand.C_DIM,
+                    "  Key 已混淆保存（请勿分享配置文件）；地址仅允许 https 或本机 http。"));
         } else {
             out.add(new CmdLine(MessageTerminalCommand.C_ERR, "  用法: ai key <API_KEY> | ai url <API地址> | ai status"));
         }
