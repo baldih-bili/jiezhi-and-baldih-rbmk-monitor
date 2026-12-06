@@ -26,20 +26,22 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 public class GuiRbmkSiren extends GuiScreen {
 
     private static final int W = 250;
-    private static final int H = 270;
+    private static final int H = 322;
     private static final int M = 8;
-    private static final int BH = 14;
+    private static final int BH = 16;
 
+    // 每组「标签 → 按钮」至少留 14px：字体行高约 10px，留够空隙才不会让
+    // 上一组的标签被下一组按钮盖住（旧布局只隔 8px，中文标签直接压在按钮上）。
     private static final int Y_STATUS = 18;
-    private static final int Y_PALETTE = 34;
-    private static final int Y_SOUND_L = 78, Y_SOUND = 86;
-    private static final int Y_VOL_L = 106, Y_VOL = 114;
-    private static final int Y_PITCH = 134;
-    private static final int Y_GAP_L = 154, Y_GAP = 162;
-    private static final int Y_MODE_L = 182, Y_MODE = 190;
-    private static final int Y_CAT_L = 210, Y_CAT = 218;
-    private static final int Y_NOTE = 238;
-    private static final int Y_SAVE = 248;
+    private static final int Y_PALETTE = 36;
+    private static final int Y_SOUND_L = 82, Y_SOUND = 96;
+    private static final int Y_VOL_L = 118, Y_VOL = 132;
+    private static final int Y_PITCH_L = 154, Y_PITCH = 168;
+    private static final int Y_GAP_L = 190, Y_GAP = 204;
+    private static final int Y_MODE_L = 226, Y_MODE = 240;
+    private static final int Y_CAT_L = 262, Y_CAT = 276;
+    private static final int Y_NOTE = 300;
+    private static final int Y_SAVE = 304;
 
     private static final int ID_SOUND = 200;      // +0..COUNT-1
     private static final int ID_VOLUME = 300;     // +0..3
@@ -281,12 +283,14 @@ public class GuiRbmkSiren extends GuiScreen {
                 + "  一次周期约 " + SirenPresets.repeatSeconds(this.preset, this.gap()) + " 秒");
         this.label(px + M, py + Y_VOL_L, "音量");
         this.label(px + M + 148, py + Y_VOL_L, SirenPresets.approxRadius(this.volume()));
-        this.label(px + M, py + Y_PITCH + 4, "音调");
-        this.label(px + M + 58, py + Y_PITCH + 4, fmt(this.pitch));
+        this.label(px + M, py + Y_PITCH_L, "音调");
+        this.label(px + M + 58, py + Y_PITCH_L, fmt(this.pitch));
         this.label(px + M, py + Y_GAP_L, "停顿");
-        this.label(px + M, py + Y_MODE_L, "模式：循环=不间歇重拉 / 响一次=只来一遍 / 慢拍=至少隔 2 秒");
-        this.label(px + M, py + Y_CAT_L, "声道：方块声近、环境声最远、总音量不吃音效滑条");
-        this.label(px + M, py + Y_NOTE, "拿染料右键方块=直接换色；信号来自任意一面");
+        this.label(px + M, py + Y_MODE_L, "模式");
+        this.label(px + M + 34, py + Y_MODE_L, "循环=连响 / 单次=一遍 / 慢拍≥2秒");
+        this.label(px + M, py + Y_CAT_L, "声道");
+        this.label(px + M + 34, py + Y_CAT_L, "方块近 / 环境远 / 总音量不吃滑条");
+        this.label(px + M, py + Y_NOTE, "染料右键换色；信号来自任意一面");
         this.highlightSelections();
         this.drawPalettePick(px, py);
     }

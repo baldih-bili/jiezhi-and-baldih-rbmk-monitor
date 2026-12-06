@@ -1,6 +1,18 @@
 RBMK Monitor - Changelog
 ========================
 
+18.7.1
+- Fixed purple/black "missing model" icons for rbmk_router, rbmk_patrol and
+  rbmk_issuer. Their item models now use item/generated with their own items/
+  textures instead of inheriting a block model; the client proxy binds the
+  registered ItemBlock constants directly instead of relying on
+  Item.getItemFromBlock() null-guards that could silently skip the binding.
+- Fixed the RBMK siren GUI: labels and buttons were only 8px apart and the
+  long mode/channel hints overflowed, so the text overlapped. The panel is
+  taller now with 14px gaps, and the long hints are shortened.
+- Added ItemModelBindingTest sentinel so the three bindings cannot regress.
+- Version bumped 18.7.0 -> 18.7.1.
+
 18.8.0
 - Duty timeline: audits, alert transitions, SCRAM, guard-chain and alarm-link
   actions are collected into one JSONL stream (rbmk_timeline.jsonl, last 500

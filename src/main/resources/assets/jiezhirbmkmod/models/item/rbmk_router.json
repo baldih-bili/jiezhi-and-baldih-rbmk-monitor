@@ -1,3 +1,6 @@
 {
-  "parent": "jiezhirbmkmod:block/rbmk_router"
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "jiezhirbmkmod:items/rbmk_router"
+  }
 }

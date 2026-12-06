@@ -168,7 +168,6 @@ extends CommonProxy {
         Item customItem;
         Item graphItem;
         Item monitorItem;
-        Item routerItem;
         Item screenItem = Item.getItemFromBlock((Block)ModBlocks.RBMK_SCREEN);
         if (screenItem != null) {
             this.bindItemModel(screenItem, "jiezhirbmkmod:rbmk_screen");
@@ -188,9 +187,9 @@ extends CommonProxy {
         if (Item.getItemFromBlock((Block)ModBlocks.RBMK_TERMINAL) != null) {
             this.bindItemModel(Item.getItemFromBlock((Block)ModBlocks.RBMK_TERMINAL), "jiezhirbmkmod:rbmk_terminal");
         }
-        if ((routerItem = Item.getItemFromBlock((Block)ModBlocks.RBMK_ROUTER)) != null) {
-            this.bindItemModel(routerItem, "jiezhirbmkmod:rbmk_router");
-        }
+        // 路由器物品模型：直接用已注册的 ItemBlock，别再靠 Item.getItemFromBlock()
+        // 的判空 —— 那一步取不到时会静默跳过绑定，掉落物与手里拿的都是紫黑 missing model。
+        this.bindItemModel(ModBlocks.ITEM_RBMK_ROUTER, "jiezhirbmkmod:rbmk_router");
         if (Item.getItemFromBlock((Block)ModBlocks.RBMK_PPT_SCREEN) != null) {
             this.bindItemModel(Item.getItemFromBlock((Block)ModBlocks.RBMK_PPT_SCREEN), "jiezhirbmkmod:rbmk_ppt_screen");
         }
@@ -215,9 +214,10 @@ extends CommonProxy {
         // v17.8 配方模板卡（金色系新贴图）+ 手册卷三（沿用原版成书纹理）
         this.bindItemModel(ModItems.RBMK_RECIPE_CARD, "jiezhirbmkmod:rbmk_recipe_card");
         this.bindItemModel(ModItems.RBMK_MANUAL_VOL3, "jiezhirbmkmod:rbmk_manual_vol3");
-        // v17.6 签发器（方块物品）
-        this.bindItemModel(Item.getItemFromBlock((Block)ModBlocks.RBMK_ISSUER), "jiezhirbmkmod:rbmk_issuer");
-        this.bindItemModel(Item.getItemFromBlock((Block)ModBlocks.RBMK_PATROL), "jiezhirbmkmod:rbmk_patrol");
+        // 签发器 / 巡屏中控（方块物品）：同样直接绑定已注册的 ItemBlock，
+        // 避免取不到 ItemBlock 时静默跳过导致紫黑。
+        this.bindItemModel(ModBlocks.ITEM_RBMK_ISSUER, "jiezhirbmkmod:rbmk_issuer");
+        this.bindItemModel(ModBlocks.ITEM_RBMK_PATROL, "jiezhirbmkmod:rbmk_patrol");
         // v17.9 多堆芯聚合中控（方块物品）—— 单独一行，不与任何 if 牵连
         this.bindItemModel(Item.getItemFromBlock((Block)ModBlocks.RBMK_AGGREGATE), "jiezhirbmkmod:rbmk_aggregate");
         // v18.0 画面轮播显示屏（普通/真实）
