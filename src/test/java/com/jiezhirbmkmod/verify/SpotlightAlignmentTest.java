@@ -6,8 +6,6 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -15,18 +13,15 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 /**
- * SSS 32 路光源的"三者对齐"自测哨兵（对齐上游 DFC 5.8.0 的自检）。
+ * 屏幕空间光照的"三方对齐"自测：Java 槽位数、着色器 uniform 声明、片元循环上限
+ * 必须完全一致；本模组自己的光源形态枚举与接入 API 也必须齐全。
  *
- * <p>屏幕空间聚光灯的 Java 侧数组长度、着色器 {@code uniform ... [N]} 声明、
- * 片元循环上限 {@code for (int i = 0; i < N; i++)} 必须严格一致：对不上不会报错，
- * 只会静默截断光源或让着色器越界读到垃圾。改错任何一个都必须让本测试变红。</p>
- *
- * <p>纯源码级检查，不加载 Forge / OpenGL 类，可在普通 JVM 下跑。</p>
+ * <p>纯源码级检查，不加载 Forge / OpenGL 类。</p>
  */
 public class SpotlightAlignmentTest {
 
     private static final int EXPECTED = 32;
-    private static final File SPOTLIGHTS =
+    private static final File COLLECTOR =
             new File("src/main/java/com/jiezhirbmkmod/client/render/AlarmSpotlights.java");
     private static final File DEPTH_PASS =
             new File("src/main/java/com/jiezhirbmkmod/client/render/DepthDebugPass.java");
@@ -42,8 +37,8 @@ public class SpotlightAlignmentTest {
     }
 
     @Test
-    public void javaConstantIs32() throws IOException {
-        Matcher m = Pattern.compile("MAX_LIGHTS\\s*=\\s*(\\d+)").matcher(read(SPOTLIGHTS));
+    public void javaCapacityIs32() throws IOException {
+        Matcher m = Pattern.compile("MAX_LIGHTS\\s*=\\s*(\\d+)").matcher(read(COLLECTOR));
         assertTrue("AlarmSpotlights.MAX_LIGHTS not found", m.find());
         assertEquals("MAX_LIGHTS must be 32", EXPECTED, Integer.parseInt(m.group(1)));
     }
@@ -61,38 +56,65 @@ public class SpotlightAlignmentTest {
 
     @Test
     public void shaderLoopBoundIs32() throws IOException {
-        Matcher m = Pattern.compile("for\\s*\\(\\s*int\\s+i\\s*=\\s*0\\s*;\\s*i\\s*<\\s*(\\d+)\\s*;").matcher(read(DEPTH_PASS));
+        Matcher m = Pattern.compile("for\\s*\\(\\s*int\\s+i\\s*=\\s*0\\s*;\\s*i\\s*<\\s*(\\d+)\\s*;")
+                .matcher(read(DEPTH_PASS));
         assertTrue("fragment light loop not found", m.find());
         assertEquals("light loop bound must be 32", EXPECTED, Integer.parseInt(m.group(1)));
     }
 
     @Test
-    public void omniIsPackedIntoLightConeZ() throws IOException {
+    public void omniFlagIsPackedIntoLightConeZ() throws IOException {
         String src = read(DEPTH_PASS);
-        // GLSL 侧必须 mix(..., uLightCone[i].z) 做全向判定
         assertTrue("shader must read uLightCone[i].z for omni flag",
                 src.contains("uLightCone[i].z"));
         assertTrue("shader must use mix() for spot (not plain smoothstep)",
                 Pattern.compile("spot\\s*=\\s*mix\\(").matcher(src).find());
-        // Java 侧必须把 spotlights.omni[i] 上传到 uLightCone 的第三个分量
-        // Java 侧：glUniform4f(uniformLightCone...) 这次调用里必须出现 omni[i]
         Matcher up = Pattern.compile(
                 "glUniform4f\\(\\s*uniformLightCone[^;]*?omni\\[i\\]", Pattern.DOTALL).matcher(src);
         assertTrue("Java must upload omni[i] into uLightCone", up.find());
     }
 
     @Test
-    public void signTypeAndApiPresent() throws IOException {
+    public void lightModesAndApiPresent() throws IOException {
         String lt = read(LIGHT_TYPE);
-        assertTrue("LightType.SIGN missing", Pattern.compile("\\bSIGN\\s*\\(").matcher(lt).find());
+        for (String mode : new String[]{"POST", "BRACKET", "PENDANT", "POINT"}) {
+            assertTrue("LightType." + mode + " missing",
+                    Pattern.compile("\\b" + mode + "\\s*\\(").matcher(lt).find());
+        }
         assertTrue("LightType.omni() missing", Pattern.compile("boolean\\s+omni\\s*\\(").matcher(lt).find());
 
         String api = read(API);
         for (String method : new String[]{"getLightPos", "getLightColor", "getLightRange", "getLightType"}) {
             assertTrue("ISpotLightSource." + method + " missing", api.contains(method));
         }
-        // TileAlarmLight 必须实现该接口
         assertTrue("TileAlarmLight must implement ISpotLightSource",
                 read(TILE).contains("ISpotLightSource"));
+    }
+
+    /** 独立实现特征：分片登记 + 有序槽位表 + 感知亮度归一化。 */
+    @Test
+    public void independentCollectorDesign() throws IOException {
+        String src = read(COLLECTOR);
+        assertTrue("must use slice-based incremental scan",
+                Pattern.compile("SCAN_SLICES\\s*=\\s*\\d+").matcher(src).find());
+        assertTrue("must keep an ordered slot table",
+                Pattern.compile("insertOrdered\\s*\\(").matcher(src).find());
+        assertTrue("must use perceptual luma normalisation",
+                src.contains("LUMA_R") && src.contains("TARGET_LUMA"));
+    }
+
+    /** 源码里不得再出现外部模组的名字或版本号。 */
+    @Test
+    public void noPortedStamp() throws IOException {
+        File[] files = {COLLECTOR,
+                new File("src/main/java/com/jiezhirbmkmod/client/render/RenderAlarmLight.java"),
+                new File("src/main/java/com/jiezhirbmkmod/client/render/AlarmBeam.java"), API};
+        for (File f : files) {
+            String s = read(f).toLowerCase();
+            assertTrue(f.getName() + " still mentions DFC", !s.contains("dfc"));
+            assertTrue(f.getName() + " still mentions jeizhi", !s.contains("jeizhi"));
+            assertTrue(f.getName() + " still mentions 5.8.0", !s.contains("5.8.0"));
+            assertTrue(f.getName() + " still mentions 5.7", !s.contains("5.7"));
+        }
     }
 }

@@ -4,36 +4,30 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 
 /**
- * Beam geometry shared by the TESR and the screen-space spotlight pass.
+ * 光束几何的唯一计算入口。灯壳渲染、体积光、屏幕空间光照三处都从这里取方向，
+ * 免得同一盏灯在三个地方算出三条不一致的光斑。
  *
- * <p>This is the same maths the reference mod settled on after several rounds
- * of "the light patch is on the left but the beam is on the right": one place
- * computes the direction, everybody else reads it. The three mounting postures
- * get their own branch instead of one generic formula with patches.</p>
- *
- * <ul>
- *   <li><b>FLOOR</b>: radial sweep in the horizontal plane, tilted down a little;</li>
- *   <li><b>CEILING</b>: straight down along the lens axis, no sweep;</li>
- *   <li><b>WALL</b>: a single full circle hugging the wall, centre on the lens mouth.</li>
- * </ul>
+ * <p>三种安装姿态各走一支：立杆在水平面里旋转并略微下压；吊顶沿灯轴笔直向下；
+ * 挂壁在墙面上画一个完整的圆。没有把这些塞进一个通用公式再加补丁——
+ * 那样每次调一个姿态都会把另外两个带歪。</p>
  */
 public final class AlarmBeam {
 
-    /** World-space offset of the beam origin along the lens axis (blocks). */
+    /** 光束起点沿灯轴推出方块中心的距离 */
     static final double BEAM_ORIGIN_Y = 0.5D;
-    /** Tilt of the floor beam away from the radial plane: -5 deg, i.e. slightly down. */
+    /** 立杆光束相对水平面的下倾角 */
     private static final double BEAM_PITCH = -5.0D;
-    /** Extra downward bias so a floor lamp reaches the ground within a few blocks. */
+    /** 立杆光束额外下压，让光几格内落到地面 */
     static final double BEAM_DROP = 0.20D;
-    /** Must stay 0: a ceiling lamp shines straight down, no radial term. */
+    /** 吊顶灯不做径向扫动 */
     static final double CEILING_RADIAL = 0.0D;
-    /** In-wall "down" tangent, used as the falling base of the wall circle. */
+    /** 墙面圆用的"向下"切线 */
     private static final Vec3d WALL_DOWN = new Vec3d(0.0D, -1.0D, 0.0D);
 
     private AlarmBeam() {
     }
 
-    /** A unit vector perpendicular to {@code axis}. */
+    /** 返回一个与 axis 垂直的单位向量。 */
     public static Vec3d perpendicular(Vec3d axis) {
         Vec3d ref = Math.abs(axis.y) < 0.9D ? new Vec3d(0, 1, 0) : new Vec3d(1, 0, 0);
         Vec3d p = axis.crossProduct(ref);
@@ -41,13 +35,13 @@ public final class AlarmBeam {
         return len < 1.0E-6D ? new Vec3d(1, 0, 0) : p.scale(1.0D / len);
     }
 
-    /** Unit radial direction inside the radial plane: {@code u*cos + v*sin}. */
+    /** 径向平面里的单位方向：{@code u*cos + v*sin}。 */
     public static Vec3d radialUnit(Vec3d u, Vec3d v, double angleDeg) {
         double spin = Math.toRadians(angleDeg);
         return u.scale(Math.cos(spin)).add(v.scale(Math.sin(spin)));
     }
 
-    /** Horizontal component of a vector, normalised; falls back to (0,0,1). */
+    /** 取水平分量并归一化；退化时回退到 (0,0,1)。 */
     public static Vec3d horizontal(Vec3d v) {
         Vec3d flat = new Vec3d(v.x, 0.0D, v.z);
         double len = flat.length();
@@ -57,44 +51,33 @@ public final class AlarmBeam {
         return flat.scale(1.0D / len);
     }
 
-    /** Beam origin in world space: block centre pushed out along the lens axis. */
+    /** 世界坐标下的光束起点：方块中心沿灯轴推出一点。 */
     public static Vec3d beamMouth(BlockPos pos, Vec3d axis) {
         return new Vec3d(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D)
                 .add(axis.scale(BEAM_ORIGIN_Y));
     }
 
-    /**
-     * World-space, normalised beam direction - the only source of truth for the
-     * spotlights. Getting this wrong is what makes a light patch disagree with
-     * the lit geometry, so do not duplicate it anywhere else.
-     */
+    /** 世界坐标下的单位光束方向。 */
     public static Vec3d beamWorldDir(Vec3d axis, Vec3d u, Vec3d v, double angleDeg) {
         LightType type = LightType.classify(axis);
         Vec3d radial = radialUnit(u, v, angleDeg);
-        switch (type) {
-            case WALL: {
-                // One complete circle on the wall: the centre sits on the lens
-                // mouth plane and sin sweeps the spot up and down, so dir.y can
-                // be positive. A downward offset here would pin the spot to the
-                // lower half of the circle.
-                Vec3d n = horizontal(axis);
-                Vec3d t = horizontal(u);
-                double ang = Math.toRadians(angleDeg);
-                double radius = 0.5D;
-                double seep = 0.2D;
-                Vec3d targetOnWall = t.scale(radius * Math.cos(ang))
-                        .add(WALL_DOWN.scale(radius * Math.sin(ang)));
-                return targetOnWall.subtract(n.scale(seep)).normalize();
-            }
-            case CEILING: {
-                return axis.add(radial.scale(CEILING_RADIAL)).normalize();
-            }
-            case FLOOR:
-            default: {
-                double pitch = Math.toRadians(BEAM_PITCH);
-                Vec3d dir = radial.scale(Math.cos(pitch)).add(axis.scale(Math.sin(pitch)));
-                return new Vec3d(dir.x, dir.y - BEAM_DROP, dir.z).normalize();
-            }
+        if (type == LightType.BRACKET) {
+            // 贴墙整圆：圆心落在灯口平面，sin 让光斑上下扫。
+            // 这里不能加向下偏移，否则光斑只会在圆的下半圈跑。
+            Vec3d n = horizontal(axis);
+            Vec3d t = horizontal(u);
+            double ang = Math.toRadians(angleDeg);
+            double radius = 0.5D;
+            double seep = 0.2D;
+            Vec3d targetOnWall = t.scale(radius * Math.cos(ang))
+                    .add(WALL_DOWN.scale(radius * Math.sin(ang)));
+            return targetOnWall.subtract(n.scale(seep)).normalize();
         }
+        if (type == LightType.PENDANT) {
+            return axis.add(radial.scale(CEILING_RADIAL)).normalize();
+        }
+        double pitch = Math.toRadians(BEAM_PITCH);
+        Vec3d dir = radial.scale(Math.cos(pitch)).add(axis.scale(Math.sin(pitch)));
+        return new Vec3d(dir.x, dir.y - BEAM_DROP, dir.z).normalize();
     }
 }

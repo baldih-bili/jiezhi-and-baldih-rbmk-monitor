@@ -33,14 +33,10 @@ import javax.annotation.Nullable;
  * <p>这里改用 {@code hash(x, y, z)} 当固定相位偏移：不占存档、不用同步、
  * 重进世界也完全一致，而且天然让相邻的灯错开（不会整排同步闪成一条线）。</p>
  *
- * <h3>v17.7：实现换回原版 jiezhimod 5.6</h3>
- * 配置类、联动轮询、同步方式全部沿用原版；差异只有三处，都在方法注释里标了：
- * <ul>
- *   <li>数据源从原版的 {@code TileDfcScreen}（DFC 熔点 / 激光）换成
- *       {@link TileRbmkMonitorScreen} + {@link AlertRules} 的 RBMK 四级判定；</li>
- *   <li>多一个 {@code powered}（红石）与手动开关，因为本模组没有报警控制台；</li>
- *   <li>NBT 兼容 17.6 及更早的 {@code Color/Speed/ManualEnabled} 旧键。</li>
- * </ul>
+ * <h3>数据来源与联动</h3>
+ * 告警级别取自 {@link TileRbmkMonitorScreen} + {@link AlertRules} 的 RBMK 四级判定；
+ * 另外支持红石 {@code powered} 与手动开关；NBT 兼容 17.6 及更早的
+ * {@code Color/Speed/ManualEnabled} 旧键。
  */
 public class TileAlarmLight extends TileEntity implements ITickable,
         com.jiezhirbmkmod.api.ISpotLightSource {
@@ -623,11 +619,11 @@ public class TileAlarmLight extends TileEntity implements ITickable,
 
     private LightType lightType() {
         if (this.world == null || this.pos == null) {
-            return LightType.FLOOR;
+            return LightType.POST;
         }
         IBlockState st = this.world.getBlockState(this.pos);
         if (!(st.getBlock() instanceof BlockAlarmLight)) {
-            return LightType.FLOOR;
+            return LightType.POST;
         }
         Vec3i n = st.getValue(BlockAlarmLight.FACING).getDirectionVec();
         return LightType.classify(new Vec3d(n.getX(), n.getY(), n.getZ()));

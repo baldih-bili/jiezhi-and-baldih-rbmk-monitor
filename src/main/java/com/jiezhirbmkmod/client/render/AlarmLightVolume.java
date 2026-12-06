@@ -505,7 +505,7 @@ public final class AlarmLightVolume {
      * 另两种沿法线。两处必须一起改，否则可见灯罩和光斑会分家。</p>
      */
     private static Vec3d coneAxis(Vec3d n, LightType type, boolean back) {
-        if (type == LightType.FLOOR) {
+        if (type == LightType.POST) {
             Vec3d u = AlarmLightVolume.perpOf(n);
             return back ? u.scale(-1.0D) : u;
         }

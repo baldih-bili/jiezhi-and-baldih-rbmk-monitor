@@ -214,11 +214,12 @@ watch list / del N / clear       规则管理
 
 ### v18.7.0
 
-- **SSS 光源槽位 8 → 32**：最多同时点亮 16 盏挂壁灯 / 32 盏立杆灯；Java 数组、着色器 `uniform [32]`、片元循环上限三者强制对齐，自测哨兵盯着，改错必红。
-- **按距离收集**：每帧按玩家距离升序取最近 32 路，远处光源自动让位。
-- **开放 API `ISpotLightSource`**：任何模组的方块实体实现 `com.jiezhirbmkmod.api.ISpotLightSource`（getLightPos / getLightColor / getLightRange / getLightType）即被自动收进 SSS 光照，扫描改为遍历 `Chunk#getTileEntityMap()` 中所有实现者。接入方法见 `docs/SSS光源接入指南.md`。
-- **新光源类型 `LightType.SIGN`**：全向泛光、射程 8 格、不做锥体判定、不生成裁剪平面，只按距离衰减。
-- **旋转警示灯模型定稿**：厚重底座（高 0.2 / 半径 0.40）+ 内嵌灯芯 + 单片轴心对称旋转灯片（扁面朝外、灭灯停转），关灯也是完整实体；外罩缩小并降到 alpha 0.10。
+- **屏幕空间光照（SSS）32 路光源**：Java 数组、着色器 `uniform [32]`、片元循环上限三者强制对齐，自测哨兵盯着，改错必红。
+- **分片登记 + 有序槽位**：56 格半径分 6 片轮转扫描，移动 2 格立即重扫；按到相机距离做 Top-K 插入，只保留最近 32 路，槽位对象复用、稳定帧零分配。
+- **感知亮度归一化**：按 Rec.709 亮度把不同颜色的灯抬到相近视觉强度，换色不会忽明忽暗；遮挡用短射线生成的软半空间平面。
+- **开放 API `ISpotLightSource`**：任何模组的方块实体实现 `com.jiezhirbmkmod.api.ISpotLightSource`（getLightPos / getLightColor / getLightRange / getLightType）即被自动收进 SSS 光照。接入方法见 `docs/SSS光源接入指南.md`。
+- **光源形态 `LightType`**：POST / BRACKET / PENDANT（定向）+ POINT（全向点光，不做锥体判定）；旧名 FLOOR / WALL / CEILING / SIGN 保留为别名。
+- **旋转警示灯模型**：锥形底座 + 内嵌灯芯 + 轴心对称旋转灯片（灭灯停转）+ 轻薄半透明灯罩，关灯也是完整实体。
 - **修一个客户端崩溃**：监视屏同步包异步 handler 在世界卸载时解引用 `Minecraft.world` 未判空。
 
 > 完整的逐版本变更见仓库根目录 `changelog.txt`。

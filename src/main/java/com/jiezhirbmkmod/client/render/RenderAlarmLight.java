@@ -16,12 +16,12 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import org.lwjgl.opengl.GL11;
 
 /**
- * 旋转警示灯的渲染器（v17.7：整段换回原版 jiezhimod 5.6）——
- * 底座 + 旋转灯芯 + 圆灯罩，<b>全部现画几何，零贴图</b>。
+ * 旋转警示灯的模型渲染器：底座 + 内嵌灯芯 + 旋转灯片 + 半透明灯罩，
+ * <b>全部现画几何，零贴图</b>。
  *
  * <h3>为什么不给方块贴图</h3>
  * 16×16 的像素材质画圆只能得到锯齿圈，而需求是「完美的圆」。所以这里<b>全部现画几何</b>：
- * 圆柱按 {@link #SIDES} 边形细分，{@link #SIDES}=48 时一格宽度上是 48 段，
+ * 圆柱按 {@link #SIDES} 边形细分，{@link #SIDES}=40 时一格宽度上是 40 段，
  * 肉眼已经完全看不出折线。
  *
  * <h3>光效去哪儿了</h3>
@@ -40,8 +40,8 @@ import org.lwjgl.opengl.GL11;
 @SideOnly(Side.CLIENT)
 public class RenderAlarmLight extends TileEntitySpecialRenderer<TileAlarmLight> {
 
-    /** 圆周细分段数。32 已经看不出多边形，48 更稳（一格 48 段） */
-    private static final int SIDES = 48;
+    /** 圆周细分段数：40 段在一格宽度上已经看不出折线。 */
+    private static final int SIDES = 40;
 
     private static final int BASE_RGB = 0x2E3338;
     private static final int RIM_RGB = 0x4A525A;
@@ -62,8 +62,7 @@ public class RenderAlarmLight extends TileEntitySpecialRenderer<TileAlarmLight> 
         }
         EnumFacing facing = state.getValue(BlockAlarmLight.FACING);
         boolean on = state.getValue(BlockAlarmLight.ON).booleanValue();
-        // ★ v18.7.0（对齐 DFC 5.7.1）：灭灯停转 —— 关灯时灯片固定在 0°，
-        //   不再空转（旧版无论开关都算角度，罩子里有东西慢慢转，很滑稽）。
+        // 灭灯停转：关灯时灯片固定在 0°，罩子里不再有东西空转。
         float angle = on ? te.angleDeg(partialTicks) : 0.0F;
         int rgb = te.getColor() & 0xFFFFFF;
 
@@ -104,41 +103,36 @@ public class RenderAlarmLight extends TileEntitySpecialRenderer<TileAlarmLight> 
                     GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
             GlStateManager.disableCull();
 
-            // ★ v18.7.0（对齐 DFC 5.7.x 定稿）：厚重底座 + 内嵌灯芯 + 单片对称旋转灯片。
-            //   灯片关于轴心对称、扁面朝外、灭灯停转；外罩缩小并降到 alpha 0.10，
-            //   不再是一层糊满颜色的玻璃桶。关灯时所有实体照画，是完整的一台机器。
-
-            // ---------- 1) 厚重底座（高 0.2 / 半径 0.40，关灯也画） ----------
-            // 局部 y=-0.5 是方块底面，0.2 高的底座占 -0.50..-0.30
+            // ---------- 1) 底座：下宽上窄的圆台（关灯也画） ----------
+            // 局部 y=-0.5 是方块底面；底座占 -0.50..-0.28，半径由 0.42 收到 0.36
             buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-            cylinder(buf, axis, u, v, -0.50D, -0.30D, 0.40D, 0.40D, BASE_RGB, 1.0F, true, false);
-            // 顶沿一圈略亮的倒角（只画侧壁、不封盖，比顶面低 0.01 避免 z-fighting）
-            cylinder(buf, axis, u, v, -0.34D, -0.31D, 0.415D, 0.415D, RIM_RGB, 1.0F, false, false);
+            cylinder(buf, axis, u, v, -0.50D, -0.28D, 0.42D, 0.36D, BASE_RGB, 1.0F, true, false);
+            // 底座顶沿压一圈亮边，只画侧壁不封盖
+            cylinder(buf, axis, u, v, -0.31D, -0.28D, 0.375D, 0.375D, RIM_RGB, 1.0F, false, false);
             tess.draw();
 
-            // ---------- 2) 灯芯（半径 0.16 / 高 0.12，坐在底座上） ----------
-            // 满亮度直接体现为颜色（TESR 走 disableLighting + POSITION_COLOR，
-            // lightmap 不参与调制）：开灯 = 灯色冲白 25%，关灯 = 0x333333。
+            // ---------- 2) 灯芯：坐在底座上的短圆柱 ----------
+            // TESR 走 disableLighting + POSITION_COLOR，lightmap 不参与调制，
+            // 所以开灯直接把颜色冲白一截最直观；关灯是暗灰。
             int core = on ? mix(rgb, 0xFFFFFF, 0.25F) : 0x333333;
             buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-            cylinder(buf, axis, u, v, -0.30D, -0.18D, 0.16D, 0.16D, core, 1.0F, true, false);
+            cylinder(buf, axis, u, v, -0.28D, -0.16D, 0.17D, 0.17D, core, 1.0F, true, false);
             tess.draw();
 
-            // ---------- 3) 单片旋转灯片（厚 0.05、关于轴心对称、扁面朝外） ----------
-            // +90° 让灯片的扁面正对光射出的方向（径向），长边横在切向 ——
-            // 转起来是"一片挡板在扫"，不是"一根棍在晃"。关灯也画（深灰实体）。
+            // ---------- 3) 旋转灯片：关于轴心对称的厚长条 ----------
+            // +90° 让扁面朝径向，转起来像一片挡板在扫，而不是一根棍在晃。
             buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
             blade(buf, axis, u, v, Math.toRadians(angle + 90.0D), on ? rgb : 0x5A6068, on);
             tess.draw();
 
-            // ---------- 4) 灯罩（缩小 + alpha 0.10，只有罩子不写深度） ----------
+            // ---------- 4) 灯罩：轻薄半透明，不写深度 ----------
             GlStateManager.depthMask(false);
-            float glassAlpha = 0.10F;
+            float glassAlpha = 0.12F;
             int glass = on ? mix(rgb, 0xFFFFFF, 0.62F) : 0xB8C2CC;
             buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-            cylinder(buf, axis, u, v, -0.32D, 0.02D, 0.30D, 0.27D, glass, glassAlpha, true, false);
-            // 顶盖：一圈略亮的边，让"圆"的轮廓在亮处也看得见
-            cylinder(buf, axis, u, v, 0.02D, 0.045D, 0.27D, 0.22D, mix(glass, 0xFFFFFF, 0.35F),
+            cylinder(buf, axis, u, v, -0.30D, 0.03D, 0.32D, 0.26D, glass, glassAlpha, true, false);
+            // 顶盖亮边，让圆的轮廓在亮处也看得见
+            cylinder(buf, axis, u, v, 0.03D, 0.05D, 0.26D, 0.20D, mix(glass, 0xFFFFFF, 0.35F),
                     glassAlpha + 0.05F, true, false);
             tess.draw();
 
@@ -263,27 +257,25 @@ public class RenderAlarmLight extends TileEntitySpecialRenderer<TileAlarmLight> 
     }
 
     /**
-     * 灯罩里唯一的旋转灯片（v18.7.0 对齐 DFC 5.7.1）：关于轴心对称的厚长条。
+     * 灯罩里的旋转灯片：关于轴心对称的厚长条。
      *
-     * <p>单臂版本会让整盏灯的视觉重心偏到一边，看着像"模型偏移了"；
-     * 对称长条的几何中心严格落在灯轴上 ⇒ 无论转到哪个角度都居中。
-     * 轴向 {@code -0.19..-0.03}（高 0.16，底边埋进灯芯 0.01）、厚 0.05、切向 ±0.245。</p>
+     * <p>对称长条的几何中心严格落在灯轴上，转到任何角度都不会显得偏心。
+     * 轴向 {@code -0.17..-0.02}（底边埋进灯芯 0.01 避免 z-fighting）、厚 0.06、切向 ±0.25。</p>
      *
      * @param rad 当前转角（弧度），绕灯轴；渲染时额外 +90° 让扁面朝外
-     * @param lit 开灯时亮面冲白、边缘压暗；关灯时整体压暗 —— 灭灯也看得见罩里有东西
+     * @param lit 开灯时亮面冲白、边缘压暗；关灯时整体压暗
      */
     private static void blade(BufferBuilder buf, Vec3d axis, Vec3d u, Vec3d v,
                               double rad, int rgb, boolean lit) {
         double cs = Math.cos(rad);
         double sn = Math.sin(rad);
-        // 关于轴心对称：长边（切向）两端 ±0.245，顶边 ±0.205
-        double rInBot = -0.245D;
-        double rOutBot = 0.245D;
-        double rInTop = -0.205D;
-        double rOutTop = 0.205D;
-        double yLow = -0.19D;   // 埋 0.01 进灯芯，避免与灯芯顶面共面 z-fighting
-        double yHigh = -0.03D;
-        double ht = 0.025D;     // 半厚 → 整片厚 0.05
+        double rInBot = -0.25D;
+        double rOutBot = 0.25D;
+        double rInTop = -0.21D;
+        double rOutTop = 0.21D;
+        double yLow = -0.17D;
+        double yHigh = -0.02D;
+        double ht = 0.030D;     // 半厚 → 整片厚 0.06
 
         int face = lit ? mix(rgb, 0xFFFFFF, 0.30F) : mix(rgb, 0x000000, 0.10F);
         int edge = lit ? mix(rgb, 0x000000, 0.25F) : mix(rgb, 0x000000, 0.35F);
