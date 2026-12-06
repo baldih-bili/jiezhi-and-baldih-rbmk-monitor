@@ -14,7 +14,7 @@ apply plugin: 'net.minecraftforge.gradle'
 apply plugin: 'wtf.gofancy.fancygradle'
 // Single source of truth for the mod version. Tags.java and mcmod.info are
 // checked/injected against this value by verifyModMetadata below.
-version = '18.6.4'
+version = '18.7.0'
 group = 'com.jiezhirbmkmod'
 archivesBaseName = 'RBMK-Monitor'
 java.toolchain.languageVersion = JavaLanguageVersion.of(8)
@@ -34,6 +34,19 @@ dependencies {
     // crash with NoClassDefFoundError when the natives are absent.
     // Uncomment for a dev setup that ships JavaCV + natives on the classpath:
     // implementation 'org.bytedeco:javacv-platform:1.5.9'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+test {
+    useJUnit()
+    testLogging {
+        events 'passed', 'failed', 'skipped'
+        exceptionFormat = 'short'
+    }
+    // Regression tests scan source/resources from disk; make them run even
+    // though the main source set is wired to ForgeGradle's Minecraft classpath.
+    dependsOn tasks.named('processResources')
 }
 jar {
     manifest {

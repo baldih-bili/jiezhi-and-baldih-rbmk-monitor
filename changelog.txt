@@ -1,6 +1,29 @@
 RBMK Monitor - Changelog
 ========================
 
+18.7.0
+- SSS (screen-space spotlight) light slots 8 -> 32: up to 16 wall lamps / 32
+  floor lamps. Java arrays, shader uniform [32] and the fragment loop bound
+  are force-aligned; SpotlightAlignmentTest sentinel fails the build if any
+  of the three drifts.
+- Light collection now sorts by player distance ascending and keeps the
+  nearest 32; distant lamps automatically yield their slots.
+- New open API com.jiezhirbmkmod.api.ISpotLightSource (getLightPos /
+  getLightColor / getLightRange / getLightType). Any mod's TileEntity that
+  implements it is collected automatically - scanning now walks every
+  ISpotLightSource in Chunk#getTileEntityMap() instead of alarm lights only.
+- New LightType.SIGN: omnidirectional point light, 8-block range, no cone
+  test, no clipping plane, distance attenuation only. The omni flag is
+  packed into uLightCone[i].z and mixed into the shader spot term.
+- Rotating alarm light model (DFC 5.7.x final): heavy base (height 0.2 /
+  radius 0.40) + embedded core + single axis-symmetric blade, flat face
+  outward, stops when off; the whole lamp stays a solid model when dark.
+  Cover shrunk to alpha 0.10 instead of a color-smeared glass barrel.
+- Docs: docs/SSS光源接入指南.md with "how to plug your mod's blocks into SSS".
+- Fixed a client crash: the monitor-screen sync packet's async handler
+  dereferenced Minecraft.world without a null check when the world unloaded.
+- Version bumped 18.6.4 -> 18.7.0.
+
 18.6.4
 - Fixed placed PPT/custom/cycle screens being invisible while still having a
   collision box. Forge 1.12.2 looks up TileEntitySpecialRenderers by the exact

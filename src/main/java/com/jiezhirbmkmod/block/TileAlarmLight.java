@@ -42,7 +42,8 @@ import javax.annotation.Nullable;
  *   <li>NBT 兼容 17.6 及更早的 {@code Color/Speed/ManualEnabled} 旧键。</li>
  * </ul>
  */
-public class TileAlarmLight extends TileEntity implements ITickable {
+public class TileAlarmLight extends TileEntity implements ITickable,
+        com.jiezhirbmkmod.api.ISpotLightSource {
 
     private final AlarmConfig cfg = new AlarmConfig();
 
@@ -630,6 +631,32 @@ public class TileAlarmLight extends TileEntity implements ITickable {
         }
         Vec3i n = st.getValue(BlockAlarmLight.FACING).getDirectionVec();
         return LightType.classify(new Vec3d(n.getX(), n.getY(), n.getZ()));
+    }
+
+    // ==================== ISpotLightSource（v18.7.0 开放 API） ====================
+
+    /** 光源中心 = 方块几何中心。真正的光束起点由 {@code AlarmBeam.beamMouth} 另行内缩 */
+    @Override
+    public Vec3d getLightPos() {
+        return new Vec3d(this.pos.getX() + 0.5D, this.pos.getY() + 0.5D, this.pos.getZ() + 0.5D);
+    }
+
+    /** 灯色（RGB；全 0 = 无可见光，收集器会跳过） */
+    @Override
+    public int getLightColor() {
+        return this.getColor();
+    }
+
+    /** 射程按安装方式分档（立杆 8 / 挂壁 10 / 吊顶 10 格） */
+    @Override
+    public float getLightRange() {
+        return this.lightType().range();
+    }
+
+    /** 安装方式（FLOOR / WALL / CEILING），由灯轴朝向判 */
+    @Override
+    public LightType getLightType() {
+        return this.lightType();
     }
 
     // ==================== 告警轮询 ====================

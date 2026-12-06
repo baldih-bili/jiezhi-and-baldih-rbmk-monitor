@@ -61,8 +61,10 @@ public class RenderAlarmLight extends TileEntitySpecialRenderer<TileAlarmLight> 
             return;
         }
         EnumFacing facing = state.getValue(BlockAlarmLight.FACING);
-        float angle = te.angleDeg(partialTicks);
         boolean on = state.getValue(BlockAlarmLight.ON).booleanValue();
+        // ★ v18.7.0（对齐 DFC 5.7.1）：灭灯停转 —— 关灯时灯片固定在 0°，
+        //   不再空转（旧版无论开关都算角度，罩子里有东西慢慢转，很滑稽）。
+        float angle = on ? te.angleDeg(partialTicks) : 0.0F;
         int rgb = te.getColor() & 0xFFFFFF;
 
         // 正交基：axis = 灯口朝外；u / v 是垂直于轴的两个径向
@@ -102,43 +104,45 @@ public class RenderAlarmLight extends TileEntitySpecialRenderer<TileAlarmLight> 
                     GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
             GlStateManager.disableCull();
 
-            // ---------- 1) 底座（不透明，写深度） ----------
+            // ★ v18.7.0（对齐 DFC 5.7.x 定稿）：厚重底座 + 内嵌灯芯 + 单片对称旋转灯片。
+            //   灯片关于轴心对称、扁面朝外、灭灯停转；外罩缩小并降到 alpha 0.10，
+            //   不再是一层糊满颜色的玻璃桶。关灯时所有实体照画，是完整的一台机器。
+
+            // ---------- 1) 厚重底座（高 0.2 / 半径 0.40，关灯也画） ----------
+            // 局部 y=-0.5 是方块底面，0.2 高的底座占 -0.50..-0.30
             buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-            cylinder(buf, axis, u, v, -0.5D, -0.36D, 0.42D, 0.42D, BASE_RGB, 1.0F, true, false);
-            cylinder(buf, axis, u, v, -0.38D, -0.34D, 0.45D, 0.45D, RIM_RGB, 1.0F, false, false);
+            cylinder(buf, axis, u, v, -0.50D, -0.30D, 0.40D, 0.40D, BASE_RGB, 1.0F, true, false);
+            // 顶沿一圈略亮的倒角（只画侧壁、不封盖，比顶面低 0.01 避免 z-fighting）
+            cylinder(buf, axis, u, v, -0.34D, -0.31D, 0.415D, 0.415D, RIM_RGB, 1.0F, false, false);
             tess.draw();
 
-            // ---------- 2a) 灯泡内胆 ----------
-            // 颜色压暗（往 0x14181C 混 55%），看起来是实体灯泡而不是一层粉色滤镜；
-            // 不写深度 —— 否则反光板转到背面时会被整片挡掉，扫起来像卡帧
-            GlStateManager.depthMask(false);
+            // ---------- 2) 灯芯（半径 0.16 / 高 0.12，坐在底座上） ----------
+            // 满亮度直接体现为颜色（TESR 走 disableLighting + POSITION_COLOR，
+            // lightmap 不参与调制）：开灯 = 灯色冲白 25%，关灯 = 0x333333。
+            int core = on ? mix(rgb, 0xFFFFFF, 0.25F) : 0x333333;
             buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-            int core = on ? mix(rgb, 0x14181C, 0.55F) : 0x33383D;
-            cylinder(buf, axis, u, v, -0.34D, 0.04D, 0.22D, 0.19D, core, 0.85F, true, true);
+            cylinder(buf, axis, u, v, -0.30D, -0.18D, 0.16D, 0.16D, core, 1.0F, true, false);
             tess.draw();
 
-            // ---------- 2) 灯芯：两块反光板绕轴旋转 ----------
-            if (on) {
-                buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-                reflector(buf, axis, u, v, Math.toRadians(angle), rgb);
-                reflector(buf, axis, u, v, Math.toRadians(angle + 180.0D), rgb);
-                tess.draw();
-            }
-
-            // ---------- 3) 灯罩（半透明，不写深度，双面） ----------
-            GlStateManager.depthMask(false);
-            // 白混 0.28、alpha 0.16：之前"整个灯泡是一层粉光"就是这两个数太高，
-            // 白混把红色冲成粉，alpha 太厚把内胆糊掉。
-            float glassAlpha = on ? 0.16F : 0.10F;
-            int glass = on ? mix(rgb, 0xFFFFFF, 0.28F) : 0xB8C2CC;
+            // ---------- 3) 单片旋转灯片（厚 0.05、关于轴心对称、扁面朝外） ----------
+            // +90° 让灯片的扁面正对光射出的方向（径向），长边横在切向 ——
+            // 转起来是"一片挡板在扫"，不是"一根棍在晃"。关灯也画（深灰实体）。
             buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
-            cylinder(buf, axis, u, v, -0.36D, 0.10D, 0.36D, 0.34D, glass, glassAlpha, true, false);
+            blade(buf, axis, u, v, Math.toRadians(angle + 90.0D), on ? rgb : 0x5A6068, on);
+            tess.draw();
+
+            // ---------- 4) 灯罩（缩小 + alpha 0.10，只有罩子不写深度） ----------
+            GlStateManager.depthMask(false);
+            float glassAlpha = 0.10F;
+            int glass = on ? mix(rgb, 0xFFFFFF, 0.62F) : 0xB8C2CC;
+            buf.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_COLOR);
+            cylinder(buf, axis, u, v, -0.32D, 0.02D, 0.30D, 0.27D, glass, glassAlpha, true, false);
             // 顶盖：一圈略亮的边，让"圆"的轮廓在亮处也看得见
-            cylinder(buf, axis, u, v, 0.10D, 0.125D, 0.34D, 0.30D, mix(glass, 0xFFFFFF, 0.35F),
-                    glassAlpha + 0.06F, true, false);
+            cylinder(buf, axis, u, v, 0.02D, 0.045D, 0.27D, 0.22D, mix(glass, 0xFFFFFF, 0.35F),
+                    glassAlpha + 0.05F, true, false);
             tess.draw();
 
-            // ---------- 4) 3D 体积光柱：已废弃 ----------
+            // ---------- 5) 3D 体积光柱：已废弃 ----------
             // 真实警示灯在空气里看不到光束（没开光影体积雾时），光只出现在被打亮的表面上。
 
         }
@@ -259,34 +263,64 @@ public class RenderAlarmLight extends TileEntitySpecialRenderer<TileAlarmLight> 
     }
 
     /**
-     * 一块反光板：从轴心斜着立起来的小平板。
-     * 两块对置（角度差 180°）就形成了旋转警示灯里那个"双面反光碗"的样子 ——
-     * 转到正面时亮、转到侧面时几乎看不见，从而产生"一闪一闪扫过去"的观感。
+     * 灯罩里唯一的旋转灯片（v18.7.0 对齐 DFC 5.7.1）：关于轴心对称的厚长条。
+     *
+     * <p>单臂版本会让整盏灯的视觉重心偏到一边，看着像"模型偏移了"；
+     * 对称长条的几何中心严格落在灯轴上 ⇒ 无论转到哪个角度都居中。
+     * 轴向 {@code -0.19..-0.03}（高 0.16，底边埋进灯芯 0.01）、厚 0.05、切向 ±0.245。</p>
+     *
+     * @param rad 当前转角（弧度），绕灯轴；渲染时额外 +90° 让扁面朝外
+     * @param lit 开灯时亮面冲白、边缘压暗；关灯时整体压暗 —— 灭灯也看得见罩里有东西
      */
-    private static void reflector(BufferBuilder buf, Vec3d axis, Vec3d u, Vec3d v,
-                                  double rad, int rgb) {
+    private static void blade(BufferBuilder buf, Vec3d axis, Vec3d u, Vec3d v,
+                              double rad, int rgb, boolean lit) {
         double cs = Math.cos(rad);
         double sn = Math.sin(rad);
-        // 板在"径向 cs/sn"方向上，从半径 0.03 到 0.30，沿轴向 -0.16..0.12 倾斜
-        double rIn = 0.03D;
-        double rOut = 0.30D;
-        double yLow = -0.16D;
-        double yHigh = 0.02D;
-        double w = 0.14D;   // 板宽（垂直于径向）
-        // 四个角：内下、外下、外上、内上（径向 × 轴向）
-        double[] rs = {rIn, rOut, rOut, rIn};
-        double[] ys = {yLow, yLow + 0.10D, yHigh + 0.10D, yHigh};
-        for (int i = 0; i < 4; i++) {
-            double rr = rs[i];
-            double yy = ys[i];
-            // 局部坐标：径向 = (cs, 0, sn)，法向 = 垂直于径向的水平方向 (-sn, 0, cs)
-            double cx = cs * rr;
-            double cz = sn * rr;
-            double side = (i % 2 == 0) ? -w : w;
-            double px = cx - sn * side;
-            double pz = cz + cs * side;
-            vertex(buf, axis, u, v, px, yy, pz, mix(rgb, 0xFFFFFF, 0.55F), 1.0F);
-        }
+        // 关于轴心对称：长边（切向）两端 ±0.245，顶边 ±0.205
+        double rInBot = -0.245D;
+        double rOutBot = 0.245D;
+        double rInTop = -0.205D;
+        double rOutTop = 0.205D;
+        double yLow = -0.19D;   // 埋 0.01 进灯芯，避免与灯芯顶面共面 z-fighting
+        double yHigh = -0.03D;
+        double ht = 0.025D;     // 半厚 → 整片厚 0.05
+
+        int face = lit ? mix(rgb, 0xFFFFFF, 0.30F) : mix(rgb, 0x000000, 0.10F);
+        int edge = lit ? mix(rgb, 0x000000, 0.25F) : mix(rgb, 0x000000, 0.35F);
+
+        // 8 个角：(径向, 轴向, 厚度)
+        double[][] p = {
+                {rInBot, yLow, -ht}, {rOutBot, yLow, -ht}, {rOutTop, yHigh, -ht}, {rInTop, yHigh, -ht},
+                {rInBot, yLow, ht}, {rOutBot, yLow, ht}, {rOutTop, yHigh, ht}, {rInTop, yHigh, ht}
+        };
+        quad(buf, axis, u, v, cs, sn, p[0], p[1], p[2], p[3], face);  // 正面
+        quad(buf, axis, u, v, cs, sn, p[4], p[5], p[6], p[7], face);  // 背面
+        quad(buf, axis, u, v, cs, sn, p[0], p[1], p[5], p[4], edge);  // 底边
+        quad(buf, axis, u, v, cs, sn, p[3], p[2], p[6], p[7], edge);  // 顶边
+        quad(buf, axis, u, v, cs, sn, p[0], p[3], p[7], p[4], edge);  // 内侧
+        quad(buf, axis, u, v, cs, sn, p[1], p[2], p[6], p[5], edge);  // 外缘
+    }
+
+    /** 灯片上的一个面（四个角按顺序给，双面渲染所以绕序无所谓） */
+    private static void quad(BufferBuilder buf, Vec3d axis, Vec3d u, Vec3d v,
+                             double cs, double sn, double[] a, double[] b, double[] c, double[] d,
+                             int rgb) {
+        bladeVertex(buf, axis, u, v, cs, sn, a[0], a[1], a[2], rgb);
+        bladeVertex(buf, axis, u, v, cs, sn, b[0], b[1], b[2], rgb);
+        bladeVertex(buf, axis, u, v, cs, sn, c[0], c[1], c[2], rgb);
+        bladeVertex(buf, axis, u, v, cs, sn, d[0], d[1], d[2], rgb);
+    }
+
+    /**
+     * 灯片的局部坐标换算：径向 = {@code (cos, 0, sin)}、厚度 = {@code (-sin, 0, cos)}，
+     * 都落在灯轴的两个径向基 {@code u/v} 张成的平面里。
+     */
+    private static void bladeVertex(BufferBuilder buf, Vec3d axis, Vec3d u, Vec3d v,
+                                    double cs, double sn, double rr, double yy, double tt,
+                                    int rgb) {
+        double lx = rr * cs - tt * sn;
+        double lz = rr * sn + tt * cs;
+        vertex(buf, axis, u, v, lx, yy, lz, rgb, 1.0F);
     }
 
     /** 两个颜色按 t 混合（t=0 全 a，t=1 全 b） */

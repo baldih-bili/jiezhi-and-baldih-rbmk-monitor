@@ -105,7 +105,17 @@ implements IMessage {
 
                 @Override
                 public void run() {
-                    TileEntity te = Minecraft.getMinecraft().world.getTileEntity(msg.pos);
+                    // 屏幕同步包是高频下发（每次 TileEntity 刷新都会发）：切维度、
+                    // 退出世界或重进集成服时，包可能晚于世界卸载抵达。此时
+                    // Minecraft.world 为 null，旧代码直接 .getTileEntity() 会 NPE，
+                    // 而外层 try/catch 只包住 addScheduledTask 的提交、拦不住
+                    // 稍后在客户端主线程执行的 run()，结果是客户端崩溃。
+                    net.minecraft.client.multiplayer.WorldClient world =
+                            Minecraft.getMinecraft().world;
+                    if (world == null) {
+                        return;
+                    }
+                    TileEntity te = world.getTileEntity(msg.pos);
                     if (te instanceof TileRbmkMonitorScreen) {
                         TileRbmkMonitorScreen t = (TileRbmkMonitorScreen) te;
                         // v17.4: the tuner item changes the server-side interval; the

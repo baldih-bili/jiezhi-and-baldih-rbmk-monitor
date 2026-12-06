@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
+          cache: gradle
+
+      - name: Build with Gradle
+        run: bash ./gradlew --no-daemon build
+
+      - name: Build source archive
+        run: |
+          VERSION="${GITHUB_REF#refs/tags/}"
+          mkdir -p build/srcpkg
+          git archive --format=zip --prefix="RBMK-Monitor-${VERSION}/" \
+            -o "build/srcpkg/RBMK-Monitor-${VERSION}-src.zip" HEAD \
+            . ':(exclude).github' ':(exclude).gitee' ':(exclude).gradle' \
+            ':(exclude)build' ':(exclude)media-deps-all' ':(exclude)run' ':(exclude).workbuddy'
+
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: v${{ github.ref_name }}
+          files: |
+            build/libs/*.jar
+            build/srcpkg/*.zip
+          generate_release_notes: true
+          fail_on_unmatched_files: true

@@ -1,0 +1,63 @@
+version: '1.0'
+name: rbmk-release
+displayName: RBMK Monitor 发版
+
+triggers:
+  push:
+    tags:
+      prefix:
+        - 18.
+
+stages:
+  - name: build_and_release
+    displayName: 构建并发版
+    steps:
+      - step: build@gradle
+        name: gradle_build
+        displayName: Gradle 构建
+        jdkVersion: 8
+        gradleVersion: 4.4
+        commands:
+          - chmod +x ./gradlew
+          - ./gradlew --no-daemon build
+          - |
+            set -e
+            VERSION=$(git describe --tags --exact-match HEAD 2>/dev/null || echo unknown)
+            COMMIT=$(git rev-parse HEAD)
+            echo "Release version: $VERSION @ $COMMIT"
+
+            # GITEE_TOKEN is a private variable configured in Gitee Go > 项目设置 > 变量.
+            if [ -z "$GITEE_TOKEN" ]; then
+              echo "GITEE_TOKEN is not set; skip release upload."
+              exit 0
+            fi
+
+            API="https://gitee.com/api/v5/repos/baldih/jiezhi-and-baldih-rbmk-monitor"
+
+            # Source archive (exclude build/CI caches)
+            mkdir -p build/srcpkg
+            git archive --format=zip \
+              --prefix="RBMK-Monitor-${VERSION}/" \
+              -o "build/srcpkg/RBMK-Monitor-${VERSION}-src.zip" HEAD \
+              . ':(exclude).github' ':(exclude).workflow' ':(exclude).gitee' \
+              ':(exclude).gradle' ':(exclude)build' ':(exclude)media-deps-all' \
+              ':(exclude)run' ':(exclude).workbuddy'
+
+            # Create release (ignore 409 if the tag release already exists)
+            BODY=$(printf 'RBMK Monitor %s\\n\\n自动发版，详见 changelog.txt。' "$VERSION")
+            curl -sS -X POST -H "Content-Type: application/json;charset=UTF-8" \
+              -d "{\"access_token\":\"$GITEE_TOKEN\",\"tag_name\":\"$VERSION\",\"name\":\"v$VERSION\",\"body\":\"$BODY\",\"target_commitish\":\"$COMMIT\",\"prerelease\":false,\"draft\":false}" \
+              "$API/releases" || true
+
+            # Upload assets
+            for F in build/libs/*.jar build/srcpkg/*.zip; do
+              [ -f "$F" ] || continue
+              echo "Uploading $F"
+              curl -sS -X POST -F "access_token=$GITEE_TOKEN" -F "file=@$F" \
+                "$API/releases/tags/$VERSION/attach_files" || true
+            done
+        artifacts:
+          - name: RBMK_RELEASE
+            path:
+              - ./build/libs
+              - ./build/srcpkg
