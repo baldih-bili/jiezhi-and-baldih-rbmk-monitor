@@ -5,9 +5,17 @@
     "count": 1
   },
   "ingredients": [
-    "minecraft:feather",
-    "minecraft:slime_ball",
-    "minecraft:redstone",
-    "minecraft:iron_ingot"
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
   ]
 }

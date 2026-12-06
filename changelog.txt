@@ -1,6 +1,18 @@
 RBMK Monitor - Changelog
 ========================
 
+18.8.4
+- Fixed all crafting recipes: 36 recipe JSON files used bare strings for
+  ingredients (e.g. "minecraft:sugar"), which Forge 1.12 rejects — every one
+  of them failed to parse with "Expcted ingredient to be a object or array of
+  objects" and the whole crafting book was effectively empty. Ingredients are
+  now proper objects ({"item": "minecraft:sugar"}), 163 conversions. A
+  source-level sentinel locks the format against regressions.
+- Also carries the 18.8.3 GUI fixes that were built locally after 18.8.3
+  shipped (siren renderer buttons, vanilla alarm-light sliders, issuer name,
+  and the blockstate model-path fix for the purple/black unclickable blocks).
+- Version bumped 18.8.3 -> 18.8.4.
+
 18.8.3
 - Siren renderer buttons: the single toggle button (which showed one label and
   faded to "Baldih (no JiezhiMod)" when the API was missing) is now two separate
@@ -15,6 +27,21 @@ RBMK Monitor - Changelog
   vanilla widget only responds while its own isMouseDown is set, so each bar
   moves independently. Value changes also commit immediately (no "Save" click
   needed), and the linked-to-alarm mode still greys the sliders out as before.
+- CRITICAL: purple/black missing-model blocks (siren, patrol, issuer and most
+  other RBMK blocks) that could not be interacted with. The game log showed
+  FileNotFoundException for jiezhirbmkmod:models/block/block/<name>.json — the
+  blockstates pointed models at "jiezhirbmkmod:block/<name>" and Forge expanded
+  that to a doubled "block/block/" path. All 25 blockstates (176 references)
+  now use the correct Forge form "jiezhirbmkmod:<name>" (same as vanilla and
+  HBM), resolving to models/block/<name>.json. Fallback copies under
+  models/block/block/ are included so either resolution path works.
+- Alarm light / badge issuer hotbar name: the issuer was the only block whose
+  translation key had no tile.<key>.name entry (only the domain-scoped
+  tile.jiezhirbmkmod.rbmk_issuer.name existed), so hovering it showed the raw
+  "tile.rbmk_issuer.name" instead of the localized name. Added the missing
+  tile.rbmk_issuer.name in both languages. The translation-key sentinel test
+  now checks Block* classes against tile.* keys specifically instead of
+  accepting either tile.* or item.*, which is what let this bug through.
 - Added source-level sentinel tests locking both fixes; version bumped to 18.8.3.
 
 18.8.2

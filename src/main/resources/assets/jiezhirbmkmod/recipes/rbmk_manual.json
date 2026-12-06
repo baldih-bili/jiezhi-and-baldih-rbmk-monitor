@@ -5,8 +5,14 @@
     "count": 1
   },
   "ingredients": [
-    "minecraft:book",
-    "minecraft:paper",
-    "minecraft:redstone"
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
   ]
 }

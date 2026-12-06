@@ -8,8 +8,14 @@
     {
       "item": "jiezhirbmkmod:rbmk_config_card"
     },
-    "minecraft:paper",
-    "minecraft:paper",
-    "minecraft:gold_ingot"
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
   ]
 }

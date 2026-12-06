@@ -5,10 +5,20 @@
     "count": 1
   },
   "ingredients": [
-    "minecraft:iron_ingot",
-    "minecraft:iron_ingot",
-    "minecraft:redstone",
-    "minecraft:glass_pane",
-    "minecraft:redstone_torch"
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:redstone_torch"
+    }
   ]
 }

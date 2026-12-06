@@ -5,9 +5,17 @@
     "count": 1
   },
   "ingredients": [
-    "jiezhirbmkmod:rbmk_probe",
-    "minecraft:compass",
-    "minecraft:iron_ingot",
-    "minecraft:redstone_lamp"
+    {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    {
+      "item": "minecraft:compass"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:redstone_lamp"
+    }
   ]
 }

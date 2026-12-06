@@ -303,6 +303,10 @@ msg.jiezhirbmkmod.opcard.revoked=Badge revoked and reset to blank
 msg.jiezhirbmkmod.opcard.denied=Issuing / revoking badges requires operator permission (level 2)
 
 # ---- v17.6 issuer ----
+# BlockRbmkIssuer.setTranslationKey("rbmk_issuer") makes MC look up
+# tile.rbmk_issuer.name; only the domain-scoped key existed, so the raw key
+# leaked into the hotbar name overlay.
+tile.rbmk_issuer.name=Operator Badge Issuer
 tile.jiezhirbmkmod.rbmk_issuer.name=Operator Badge Issuer
 item.rbmk_issuer.name=Operator Badge Issuer
 container.jiezhirbmkmod.rbmk_issuer=Operator Badge Issuer

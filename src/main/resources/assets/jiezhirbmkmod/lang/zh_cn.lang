@@ -303,6 +303,9 @@ msg.jiezhirbmkmod.opcard.revoked=工牌已作废，恢复为空白卡
 msg.jiezhirbmkmod.opcard.denied=签发 / 作废工牌需要管理员权限（等级 2）
 
 # ---- v17.6 签发器 ----
+# BlockRbmkIssuer.setTranslationKey("rbmk_issuer") 让 MC 查 tile.rbmk_issuer.name，
+# 原来只有带域的 tile.jiezhirbmkmod.rbmk_issuer.name，导致物品栏上方显示未翻译的键。
+tile.rbmk_issuer.name=操作员工牌签发器
 tile.jiezhirbmkmod.rbmk_issuer.name=操作员工牌签发器
 item.rbmk_issuer.name=操作员工牌签发器
 container.jiezhirbmkmod.rbmk_issuer=操作员工牌签发器

@@ -5,9 +5,17 @@
     "count": 1
   },
   "ingredients": [
-    "minecraft:sugar",
-    "minecraft:sugar",
-    "minecraft:redstone",
-    "minecraft:iron_ingot"
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
   ]
 }

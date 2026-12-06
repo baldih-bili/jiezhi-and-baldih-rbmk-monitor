@@ -1,5 +1,5 @@
 {
   "variants": {
-    "normal": { "model": "jiezhirbmkmod:block/rbmk_router" }
+    "normal": { "model": "jiezhirbmkmod:rbmk_router" }
   }
 }

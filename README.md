@@ -1,6 +1,6 @@
 # RBK-Monitor（RBMK 显示屏）
 
-Minecraft 1.12.2 Forge 模组 —— 为 HBM 核技术（Nuclear Tech Mod）的 RBMK 反应堆提供一整套**监控、报警、审计与中控室**解决方案。当前版本：**18.8.3**。
+Minecraft 1.12.2 Forge 模组 —— 为 HBM 核技术（Nuclear Tech Mod）的 RBMK 反应堆提供一整套**监控、报警、审计与中控室**解决方案。当前版本：**18.8.4**。
 
 > **官网 / 下载中心**：<https://baldih-bili.github.io/>  
 > 收录两个版本线（原版线 RBMK 显示屏 / 重置版 RBMK 显示屏（重置版））的发行版、百科与署名说明。
@@ -35,7 +35,7 @@ dependencies {
 ```bash
 # 自行构建（需要 JDK 8）
 ./gradlew build
-# 产物在 build/libs/RBMK-Monitor-18.8.3.jar
+# 产物在 build/libs/RBMK-Monitor-18.8.4.jar
 ```
 
 > **版本号只维护两处，且漏改会构建失败**：`build.gradle` 的 `version` 是唯一权威值；`Tags.VERSION`（供 `@Mod` 与握手使用）由 `verifyModMetadata` 任务校验，`mcmod.info` 里的 `@VERSION@` 占位符在打包时注入。两处与 `project.version` 不一致时构建直接报错，不会静默漂移。
@@ -58,7 +58,7 @@ dependencies {
 .minecraft/mods/
 ```
 
-（和 `RBMK-Monitor-18.8.3.jar` 放在同一个文件夹，重启游戏即可生效。）
+（和 `RBMK-Monitor-18.8.4.jar` 放在同一个文件夹，重启游戏即可生效。）
 
 如果服务端/整合包不允许往 `mods/` 里放非模组 jar，可改用回退目录：
 
@@ -203,8 +203,15 @@ watch list / del N / clear       规则管理
 - **v18.6.3**：修复四条管理命令误用 `@SubscribeEvent` 订阅 `FMLServerStartingEvent` 导致的启动崩溃，改由主类 `@Mod.EventHandler` 统一注册。
 - **v18.6.4**：修复 PPT/自定义/轮播屏放置后只有碰撞箱不渲染；修正聚合中控等 4 个方块的模型路径；重画媒体屏/路由器/聚合中控图标；补齐未翻译名称键与 PDA 物品模型；新增「RBMK设备」创意 tab。
 
+### v18.8.4
+
+- **修复全部合成配方**：36 个配方 JSON 把 `ingredients` 写成了裸字符串（如 `"minecraft:sugar"`），Forge 1.12 不接受，导致这些配方全部解析失败、合成表基本不可用。现已统一改为对象格式（`{"item": "minecraft:sugar"}`），共 163 处；并加了哨兵测试防止回退。
+- 同时带入 18.8.3 发布后本地补齐的几项修复：警报器双渲染按钮、报警灯原版滑条、签发器名称翻译、以及修复方块紫黑格子且无法交互的 blockstate 模型路径问题。
+- 版本由 18.8.3 升至 18.8.4。
+
 ### v18.8.3
 
+- **修复方块紫黑格子且无法交互**：25 个 blockstate 的 176 处模型引用写成了 `jiezhirbmkmod:block/xxx`，Forge 会补成双重 `models/block/block/xxx.json`，模型加载失败导致方块变成紫黑格子、右键无反应。已改为 Forge 标准写法 `jiezhirbmkmod:xxx`（与原版和 HBM 一致），并附双重路径兜底副本。
 - **警报器渲染按钮改为两个独立按钮**：原来只有一个切换按钮，文案会在 jeizhi/baldih 间变化，节枝 API 不可用时还会变成灰色的「Baldih（未装节枝）」，看起来就像"两个按钮都没了"。现在「节枝」「Baldih」两个按钮始终并排显示，当前生效的那个带绿框；没有节枝 5.8+ API 时只把「节枝」置灰标注不可用，Baldih 永远可选。
 - **报警灯 R/G/B/转速滑条改用原版 MC 滑条**：自写滑条没有 `isMouseDown` 闸，进入设置界面后拖动时四根会一起跟着鼠标跑、数值全变成同一个，无法单独调节。改成原版 `GuiSlider` 后只有被按住的那根响应，四根完全独立；拖动时值变化立即发包生效，不必再点「保存」（联动中的灯仍按告警等级锁定，滑条保持置灰）。
 - 版本由 18.8.2 升至 18.8.3。
@@ -298,12 +305,12 @@ watch list / del N / clear       规则管理
 
 ## 安装与升级
 
-**安装**：Forge 1.12.2（推荐 14.23.5.2860）+ HBM 核技术 → 把 `RBMK-Monitor-18.8.3.jar` 放进 `mods/`。
+**安装**：Forge 1.12.2（推荐 14.23.5.2860）+ HBM 核技术 → 把 `RBMK-Monitor-18.8.4.jar` 放进 `mods/`。
 
-**更新到此 18.8.3 构建**：
+**更新到此 18.8.4 构建**：
 
 1. 备份存档
-2. `mods/` 里删光所有旧版 RBK-Monitor jar，**只留本次 18.8.3 构建一份**（残留两份会 `DuplicateModsFoundException` 崩启动）
+2. `mods/` 里删光所有旧版 RBK-Monitor jar，**只留本次 18.8.4 构建一份**（残留两份会 `DuplicateModsFoundException` 崩启动）
 3. 旧配置文件**不用删**，存档**不用动**，`rbmk_export/`、`rbmk_history/` 跨版本通用
 4. 进世界跑 `/rbmkcompat` 确认
 
@@ -321,4 +328,4 @@ watch list / del N / clear       规则管理
 
 ---
 
-*v18.8.3 · RBMK 显示屏 · 仅供 Minecraft 游戏娱乐，与任何现实核设施无关。*
+*v18.8.4 · RBMK 显示屏 · 仅供 Minecraft 游戏娱乐，与任何现实核设施无关。*

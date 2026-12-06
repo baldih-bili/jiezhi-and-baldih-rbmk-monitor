@@ -5,7 +5,11 @@
     "count": 1
   },
   "ingredients": [
-    "jiezhirbmkmod:rbmk_term_screen",
-    "minecraft:redstone_block"
+    {
+      "item": "jiezhirbmkmod:rbmk_term_screen"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    }
   ]
 }

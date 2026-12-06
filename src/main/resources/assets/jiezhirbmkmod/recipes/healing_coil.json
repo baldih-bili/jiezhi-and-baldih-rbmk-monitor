@@ -5,9 +5,17 @@
     "count": 1
   },
   "ingredients": [
-    "minecraft:apple",
-    "minecraft:gold_ingot",
-    "minecraft:redstone",
-    "minecraft:iron_ingot"
+    {
+      "item": "minecraft:apple"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
   ]
 }

@@ -12,7 +12,11 @@
       "item": "minecraft:dye",
       "data": 0
     },
-    "minecraft:paper",
-    "minecraft:paper"
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    }
   ]
 }

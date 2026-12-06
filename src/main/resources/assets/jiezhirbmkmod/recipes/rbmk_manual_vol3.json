@@ -12,7 +12,9 @@
       "item": "minecraft:dye",
       "data": 0
     },
-    "minecraft:paper",
+    {
+      "item": "minecraft:paper"
+    },
     {
       "item": "minecraft:iron_ingot"
     }

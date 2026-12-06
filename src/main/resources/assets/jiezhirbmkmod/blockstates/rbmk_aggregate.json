@@ -1,7 +1,7 @@
 {
   "variants": {
     "normal": {
-      "model": "jiezhirbmkmod:block/rbmk_aggregate"
+      "model": "jiezhirbmkmod:rbmk_aggregate"
     }
   }
 }

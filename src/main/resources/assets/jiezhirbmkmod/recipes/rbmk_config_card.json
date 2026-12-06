@@ -5,10 +5,20 @@
     "count": 1
   },
   "ingredients": [
-    "minecraft:paper",
-    "minecraft:paper",
-    "minecraft:iron_ingot",
-    "minecraft:redstone",
-    "minecraft:repeater"
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:repeater"
+    }
   ]
 }

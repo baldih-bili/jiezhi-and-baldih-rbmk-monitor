@@ -5,8 +5,14 @@
     "count": 1
   },
   "ingredients": [
-    "minecraft:lever",
-    "minecraft:iron_ingot",
-    "minecraft:redstone"
+    {
+      "item": "minecraft:lever"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
   ]
 }

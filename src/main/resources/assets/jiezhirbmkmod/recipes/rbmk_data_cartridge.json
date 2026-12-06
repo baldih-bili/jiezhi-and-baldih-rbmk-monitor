@@ -5,9 +5,17 @@
     "count": 1
   },
   "ingredients": [
-    "minecraft:paper",
-    "minecraft:iron_ingot",
-    "minecraft:redstone",
-    "minecraft:comparator"
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:comparator"
+    }
   ]
 }

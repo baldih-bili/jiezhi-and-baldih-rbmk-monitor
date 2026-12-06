@@ -5,13 +5,29 @@
     "count": 1
   },
   "ingredients": [
-    "minecraft:glass_pane",
-    "minecraft:glass_pane",
-    "minecraft:glass_pane",
-    "minecraft:iron_ingot",
-    "minecraft:iron_ingot",
-    "minecraft:redstone",
-    "minecraft:redstone",
-    "minecraft:redstone"
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:redstone"
+    }
   ]
 }

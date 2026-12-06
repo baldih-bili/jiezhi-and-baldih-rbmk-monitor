@@ -51,9 +51,20 @@ public class ResourceConsistencyTest {
                 String model = m.group(1);
                 if (model.startsWith("minecraft:")) continue;
                 String path = stripNamespace(model);
-                File target = new File(ASSETS, "models/" + path + ".json");
+                // Forge 1.12 resolves a blockstate model name relative to the
+                // block model folder: <name> -> models/block/<name>.json.
+                // The 18.8.3 blockstates used "block/<name>" here, which Forge
+                // expanded to models/block/block/<name>.json and produced the
+                // purple/black missing-model blocks. Keep this assertion on the
+                // correct models/block/ path so that regression is caught.
+                String blockPath = path.startsWith("block/") ? path.substring("block/".length()) : path;
+                File target = new File(ASSETS, "models/block/" + blockPath + ".json");
                 if (!target.isFile()) {
                     errors.add(f.getName() + " -> " + model + " missing " + target.getPath());
+                }
+                if (path.startsWith("block/")) {
+                    errors.add(f.getName() + " -> " + model
+                            + " uses redundant 'block/' prefix (Forge will double it)");
                 }
             }
         }
@@ -132,13 +143,63 @@ public class ResourceConsistencyTest {
             Matcher m = SET_TRANSLATION_KEY.matcher(text);
             while (m.find()) {
                 String key = m.group(1);
-                // Forge prefixes blocks with tile. and items with item.
-                boolean inZh = zhKeys.contains("tile." + key + ".name")
-                        || zhKeys.contains("item." + key + ".name");
-                boolean inEn = enKeys.contains("tile." + key + ".name")
-                        || enKeys.contains("item." + key + ".name");
-                if (!inZh) errors.add(f.getName() + " -> " + key + " missing zh_cn name");
-                if (!inEn) errors.add(f.getName() + " -> " + key + " missing en_us name");
+                // Forge prefixes blocks with tile. and items with item. The two
+                // must not be interchangeable: 18.8.3 shipped an issuer whose
+                // only name key was item.rbmk_issuer.name while the Block looked
+                // up tile.rbmk_issuer.name, so the hotbar showed the raw key.
+                // Pick the prefix from the class name (Block* / Item*).
+                String prefix = f.getName().startsWith("Block") ? "tile."
+                        : f.getName().startsWith("Item") ? "item." : null;
+                String wanted = prefix == null ? null : prefix + key + ".name";
+                if (wanted != null) {
+                    if (!zhKeys.contains(wanted)) {
+                        errors.add(f.getName() + " -> " + wanted + " missing zh_cn name");
+                    }
+                    if (!enKeys.contains(wanted)) {
+                        errors.add(f.getName() + " -> " + wanted + " missing en_us name");
+                    }
+                } else {
+                    boolean inZh = zhKeys.contains("tile." + key + ".name")
+                            || zhKeys.contains("item." + key + ".name");
+                    boolean inEn = enKeys.contains("tile." + key + ".name")
+                            || enKeys.contains("item." + key + ".name");
+                    if (!inZh) errors.add(f.getName() + " -> " + key + " missing zh_cn name");
+                    if (!inEn) errors.add(f.getName() + " -> " + key + " missing en_us name");
+                }
+            }
+        }
+        assertTrue(errors.toString(), errors.isEmpty());
+    }
+
+    /**
+     * 18.8.4：1.12.2 Forge 只接受对象型 ingredient（{"item": "..."}），
+     * 36 个配方曾写成裸字符串（"minecraft:sugar"），导致全部解析失败、
+     * 合成表整体失效（日志里 30+ 条 "Expcted ingredient to be a object"）。
+     * 源码级锁住：ingredients 数组里不得出现引号包裹的纯字符串元素。
+     */
+    @Test
+    public void recipeIngredientsAreObjects() throws IOException {
+        File dir = new File(ASSETS, "recipes");
+        assertTrue("recipes directory missing: " + dir, dir.isDirectory());
+        List<String> errors = new ArrayList<>();
+        // 匹配 ingredients 数组到其结束方括号，再找数组元素里的裸字符串
+        Pattern INGREDIENTS = Pattern.compile(
+                "\"ingredients\"\\s*:\\s*\\[(.*?)\\]", Pattern.DOTALL);
+        // A bare ingredient is a string sitting directly at an array slot:
+        // preceded by '[' or ',' (and whitespace) and followed by ',' or ']'.
+        // The object form {"item": "mod:name"} has ':' before the string, so
+        // it does not match.
+        Pattern BARE_STRING = Pattern.compile(
+                "(?:^|[\\[,])\\s*\"([a-z0-9_.-]+:[a-z0-9_./-]+)\"\\s*(?=[,\\]]|$)",
+                Pattern.MULTILINE);
+        for (File f : jsonFiles(dir)) {
+            String text = read(f);
+            Matcher m = INGREDIENTS.matcher(text);
+            while (m.find()) {
+                Matcher s = BARE_STRING.matcher(m.group(1));
+                while (s.find()) {
+                    errors.add(f.getName() + " -> bare string ingredient: " + s.group(1));
+                }
             }
         }
         assertTrue(errors.toString(), errors.isEmpty());
