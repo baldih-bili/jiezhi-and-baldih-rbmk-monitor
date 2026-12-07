@@ -27,7 +27,6 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL13;
 
 @SideOnly(value=Side.CLIENT)
 public final class RbmkScreenCanvas {
@@ -351,7 +350,12 @@ public final class RbmkScreenCanvas {
             this.uploadBuf.clear();
             this.uploadBuf.asIntBuffer().put(this.pixels);
             this.uploadBuf.position(0).limit(this.pixels.length * 4);
-            GL13.glActiveTexture((int)33984);
+            // 必须走 GlStateManager.setActiveTexture：它同时更新内部 activeTextureUnit
+            // 缓存和真实 GL 状态。裸 GL13.glActiveTexture(33984) 只改真实状态，
+            // 缓存还停在 lightmap unit(1) 时，下面 bindTexture 会查 textureState[1]
+            // 并可能直接跳过 glBindTexture —— 面板采到旧纹理，屏幕全黑。
+            GlStateManager.setActiveTexture(
+                    net.minecraft.client.renderer.OpenGlHelper.defaultTexUnit);
             GlStateManager.bindTexture((int)this.texId);
             GL11.glTexSubImage2D((int)3553, (int)0, (int)0, (int)0, (int)this.texW, (int)this.texH, (int)32993, (int)5121, (ByteBuffer)this.uploadBuf);
             this.applyTextureParams();
@@ -366,7 +370,8 @@ public final class RbmkScreenCanvas {
         }
         this.texture = new DynamicTexture(this.texW, this.texH);
         this.texId = this.texture.getGlTextureId();
-        GL13.glActiveTexture((int)33984);
+        GlStateManager.setActiveTexture(
+                net.minecraft.client.renderer.OpenGlHelper.defaultTexUnit);
         GlStateManager.bindTexture((int)this.texId);
         // 这里原来有一行 glTexImage2D(..., (ByteBuffer)null)，把
         // DynamicTexture 构造函数刚分配好的纹理存储又清成未定义（实测是全黑）。
@@ -387,6 +392,8 @@ public final class RbmkScreenCanvas {
         if (this.texture == null) {
             return;
         }
+        GlStateManager.setActiveTexture(
+                net.minecraft.client.renderer.OpenGlHelper.defaultTexUnit);
         GlStateManager.bindTexture((int)this.texture.getGlTextureId());
         GlStateManager.glTexParameteri((int)3553, (int)10241, (int)9729);
         GlStateManager.glTexParameteri((int)3553, (int)10240, (int)9729);

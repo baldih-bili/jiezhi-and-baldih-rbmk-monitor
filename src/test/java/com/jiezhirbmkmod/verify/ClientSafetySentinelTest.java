@@ -126,6 +126,70 @@ public class ClientSafetySentinelTest {
         assertTrue("待机画面不得用近黑底", text.contains("this.rect(0, 0, 256, 192, 0xFF1B2733)"));
     }
 
+    /**
+     * 屏幕黑屏根因：裸 GL13.glActiveTexture 只改真实 GL 状态，不改
+     * GlStateManager 的 activeTextureUnit 缓存。之后 bindTexture 会用缓存
+     * 索引查 textureState，可能直接跳过 glBindTexture，面板采到旧纹理（黑）。
+     * SSS 把缓存切到 lightmap unit 后尤其容易触发。锁住：client 下不得
+     * 直接调 glActiveTexture，必须走 GlStateManager.setActiveTexture。
+     */
+    @Test
+    public void noRawGlActiveTextureInClient() throws IOException {
+        File clientDir = new File("src/main/java/com/jiezhirbmkmod/client");
+        List<String> offenders = new ArrayList<String>();
+        for (File f : javaFiles(clientDir)) {
+            for (String line : read(f).split("\\n")) {
+                String t = line.trim();
+                if (t.startsWith("//") || t.startsWith("*")) {
+                    continue;
+                }
+                if (t.contains("glActiveTexture(")) {
+                    offenders.add(f.getName() + ": " + t);
+                }
+            }
+        }
+        assertTrue("client 里发现裸 glActiveTexture（会绕过 GlStateManager 缓存导致黑屏）: "
+                + offenders.toString(), offenders.isEmpty());
+    }
+
+    /**
+     * 任何 GlStateManager.bindTexture 之前，活动纹理单元必须显式切回默认单元。
+     * 否则 SSS 把 GlStateManager.activeTextureUnit 缓存切到 lightmap 后，
+     * bindTexture 会查 textureState[1] 并跳过真正的 glBindTexture，屏幕全黑。
+     */
+    @Test
+    public void bindTextureSwitchesToDefaultUnitFirst() throws IOException {
+        // 只看屏幕渲染器：DepthCapture/DepthDebugPass 用的是自管 GL 管线，
+        // 它们刻意裸调 glActiveTexture + glBindTexture，不走 GlStateManager 缓存。
+        File dfcDir = new File("src/main/java/com/jiezhirbmkmod/client/dfc");
+        List<String> offenders = new ArrayList<String>();
+        for (File f : javaFiles(dfcDir)) {
+            String[] lines = read(f).split("\\n");
+            for (int i = 0; i < lines.length; ++i) {
+                String t = lines[i].trim();
+                if (t.startsWith("//") || t.startsWith("*")) {
+                    continue;
+                }
+                if (!t.contains("GlStateManager.bindTexture(")) {
+                    continue;
+                }
+                // 往上 6 行内必须同时出现 setActiveTexture 和 defaultTexUnit
+                //（源码里这两个 token 跨两行：setActiveTexture(\n ...defaultTexUnit)）
+                boolean sawSet = false;
+                boolean sawDefault = false;
+                for (int j = Math.max(0, i - 6); j <= i; ++j) {
+                    if (lines[j].contains("setActiveTexture")) sawSet = true;
+                    if (lines[j].contains("defaultTexUnit")) sawDefault = true;
+                }
+                if (!sawSet || !sawDefault) {
+                    offenders.add(f.getName() + ":" + (i + 1) + " " + t);
+                }
+            }
+        }
+        assertTrue("dfc 渲染器 bindTexture 前未切回默认纹理单元（屏幕可能黑屏）: "
+                + offenders.toString(), offenders.isEmpty());
+    }
+
     private static String read(File f) throws IOException {
         return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
     }

@@ -18,7 +18,6 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.util.EnumFacing;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import org.lwjgl.opengl.GL13;
 
 @SideOnly(value=Side.CLIENT)
 public class RenderRbmkMonitorScreen
@@ -198,7 +197,11 @@ extends TileEntitySpecialRenderer<TileRbmkMonitorScreen> {
         GlStateManager.enableBlend();
         GlStateManager.tryBlendFuncSeparate((int)770, (int)771, (int)1, (int)0);
         GlStateManager.color((float)1.0f, (float)1.0f, (float)1.0f, (float)1.0f);
-        GL13.glActiveTexture((int)33984);
+        // 用 GlStateManager 切活动纹理单元，不能用裸 GL13.glActiveTexture：
+        // 后者不改 GlStateManager 的 activeTextureUnit 缓存，bindTexture 会查错
+        // textureState 槽位而跳过绑定，面板采到旧纹理 → 屏幕纯黑。
+        GlStateManager.setActiveTexture(
+                net.minecraft.client.renderer.OpenGlHelper.defaultTexUnit);
         GlStateManager.bindTexture((int)canvas.texture().getGlTextureId());
         buf.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
         float ux0 = 0.0f, ux1 = 1.0f, vy0 = 0.0f, vy1 = 1.0f;

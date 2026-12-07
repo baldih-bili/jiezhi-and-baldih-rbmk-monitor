@@ -253,6 +253,10 @@ extends TileEntitySpecialRenderer<TileRbmkMediaScreen> {
         GlStateManager.enableBlend();
         GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
         GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
+        // 先切回默认纹理单元：GlStateManager.bindTexture 按内部 activeTextureUnit
+        // 缓存绑定，SSS 若把它切到 lightmap unit，这里就会绑错单元（屏全黑）。
+        GlStateManager.setActiveTexture(
+                net.minecraft.client.renderer.OpenGlHelper.defaultTexUnit);
         GlStateManager.bindTexture(tex);
         buf.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
         RenderRbmkMediaScreen.uv(buf, x1, y0, 1.0f, 1.0f);
@@ -324,6 +328,10 @@ extends TileEntitySpecialRenderer<TileRbmkMediaScreen> {
         GlStateManager.enableBlend();
         GlStateManager.tryBlendFuncSeparate(770, 771, 1, 0);
         GlStateManager.color(1.0f, 1.0f, 1.0f, 1.0f);
+        // 先切回默认纹理单元：GlStateManager.bindTexture 按内部 activeTextureUnit
+        // 缓存绑定，SSS 若把它切到 lightmap unit，这里就会绑错单元（屏全黑）。
+        GlStateManager.setActiveTexture(
+                net.minecraft.client.renderer.OpenGlHelper.defaultTexUnit);
         GlStateManager.bindTexture(tex);
         buf.begin(7, DefaultVertexFormats.POSITION_TEX_COLOR);
         for (int row = 0; row < ROWS; ++row) {
@@ -372,6 +380,10 @@ extends TileEntitySpecialRenderer<TileRbmkMediaScreen> {
             buffer.put((byte) (p >>> 24));
         }
         buffer.flip();
+        // 先切回默认纹理单元：GlStateManager.bindTexture 按内部 activeTextureUnit
+        // 缓存绑定，SSS 若把它切到 lightmap unit，这里就会绑错单元（屏全黑）。
+        GlStateManager.setActiveTexture(
+                net.minecraft.client.renderer.OpenGlHelper.defaultTexUnit);
         GlStateManager.bindTexture(tex);
         GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
         GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);

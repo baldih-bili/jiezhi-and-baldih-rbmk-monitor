@@ -1,6 +1,6 @@
 # RBK-Monitor（RBMK 显示屏）
 
-Minecraft 1.12.2 Forge 模组 —— 为 HBM 核技术（Nuclear Tech Mod）的 RBMK 反应堆提供一整套**监控、报警、审计与中控室**解决方案。当前版本：**18.8.5**。
+Minecraft 1.12.2 Forge 模组 —— 为 HBM 核技术（Nuclear Tech Mod）的 RBMK 反应堆提供一整套**监控、报警、审计与中控室**解决方案。当前版本：**18.8.6**。
 
 > **官网 / 下载中心**：<https://baldih-bili.github.io/>  
 > 收录两个版本线（原版线 RBMK 显示屏 / 重置版 RBMK 显示屏（重置版））的发行版、百科与署名说明。
@@ -35,7 +35,7 @@ dependencies {
 ```bash
 # 自行构建（需要 JDK 8）
 ./gradlew build
-# 产物在 build/libs/RBMK-Monitor-18.8.5.jar
+# 产物在 build/libs/RBMK-Monitor-18.8.6.jar
 ```
 
 > **版本号只维护两处，且漏改会构建失败**：`build.gradle` 的 `version` 是唯一权威值；`Tags.VERSION`（供 `@Mod` 与握手使用）由 `verifyModMetadata` 任务校验，`mcmod.info` 里的 `@VERSION@` 占位符在打包时注入。两处与 `project.version` 不一致时构建直接报错，不会静默漂移。
@@ -58,7 +58,7 @@ dependencies {
 .minecraft/mods/
 ```
 
-（和 `RBMK-Monitor-18.8.5.jar` 放在同一个文件夹，重启游戏即可生效。）
+（和 `RBMK-Monitor-18.8.6.jar` 放在同一个文件夹，重启游戏即可生效。）
 
 如果服务端/整合包不允许往 `mods/` 里放非模组 jar，可改用回退目录：
 
@@ -203,6 +203,11 @@ watch list / del N / clear       规则管理
 - **v18.6.3**：修复四条管理命令误用 `@SubscribeEvent` 订阅 `FMLServerStartingEvent` 导致的启动崩溃，改由主类 `@Mod.EventHandler` 统一注册。
 - **v18.6.4**：修复 PPT/自定义/轮播屏放置后只有碰撞箱不渲染；修正聚合中控等 4 个方块的模型路径；重画媒体屏/路由器/聚合中控图标；补齐未翻译名称键与 PDA 物品模型；新增「RBMK设备」创意 tab。
 
+### v18.8.6
+
+- **找到并修复屏幕黑屏的真正根因**：屏幕/PPT/媒体屏渲染时用裸 `GL13.glActiveTexture` 切纹理单元，只改了真实 GL 状态、没更新 `GlStateManager` 的内部缓存。SSS 渲染把缓存切到 lightmap unit 后，后续 `bindTexture` 会查错缓存槽位而跳过真正的绑定，面板采到旧纹理 → 纯黑。现已全部改用 `GlStateManager.setActiveTexture(defaultTexUnit)`，并加哨兵锁住。
+- 版本由 18.8.5 升至 18.8.6。
+
 ### v18.8.5
 
 - **深度排查与断电屏幕修复**：对网络包读写、NBT 兼容、除零/越界、配置边界、客户端类泄漏、命令参数、资源引用做了系统性排查，未发现其它确定性问题。修复了显示屏断电时显示纯黑、看不到「待机 / POWER / 右键开机」提示的问题：纹理初始化不再用空缓冲覆盖刚分配的存储，待机画面改成明显的深蓝灰底 + 亮青字，一眼就能分辨「没通电」和「屏幕坏了」。
@@ -310,12 +315,12 @@ watch list / del N / clear       规则管理
 
 ## 安装与升级
 
-**安装**：Forge 1.12.2（推荐 14.23.5.2860）+ HBM 核技术 → 把 `RBMK-Monitor-18.8.5.jar` 放进 `mods/`。
+**安装**：Forge 1.12.2（推荐 14.23.5.2860）+ HBM 核技术 → 把 `RBMK-Monitor-18.8.6.jar` 放进 `mods/`。
 
-**更新到此 18.8.5 构建**：
+**更新到此 18.8.6 构建**：
 
 1. 备份存档
-2. `mods/` 里删光所有旧版 RBK-Monitor jar，**只留本次 18.8.5 构建一份**（残留两份会 `DuplicateModsFoundException` 崩启动）
+2. `mods/` 里删光所有旧版 RBK-Monitor jar，**只留本次 18.8.6 构建一份**（残留两份会 `DuplicateModsFoundException` 崩启动）
 3. 旧配置文件**不用删**，存档**不用动**，`rbmk_export/`、`rbmk_history/` 跨版本通用
 4. 进世界跑 `/rbmkcompat` 确认
 
@@ -333,4 +338,4 @@ watch list / del N / clear       规则管理
 
 ---
 
-*v18.8.5 · RBMK 显示屏 · 仅供 Minecraft 游戏娱乐，与任何现实核设施无关。*
+*v18.8.6 · RBMK 显示屏 · 仅供 Minecraft 游戏娱乐，与任何现实核设施无关。*

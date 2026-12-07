@@ -1,6 +1,18 @@
 RBMK Monitor - Changelog
 ========================
 
+18.8.6
+- Found the real root cause of the black screens (regular / PPT / media).
+  The screen renderers switched texture units with a raw GL13.glActiveTexture
+  call, which changes the real GL state but NOT GlStateManager's internal
+  activeTextureUnit cache. After the SSS pass leaves that cache on the
+  lightmap unit, GlStateManager.bindTexture consults textureState[1] and can
+  skip the actual glBindTexture, so the panel samples a stale/black texture.
+  All such calls now go through GlStateManager.setActiveTexture(defaultTexUnit);
+  sentinel tests forbid raw glActiveTexture in client code and require every
+  dfc renderer bindTexture to switch to the default unit first.
+- Version bumped 18.8.5 -> 18.8.6.
+
 18.8.5
 - Deep audit across all subsystems (network packet read/write symmetry,
   NBT backwards compatibility, divide-by-zero, index bounds, config ranges,
