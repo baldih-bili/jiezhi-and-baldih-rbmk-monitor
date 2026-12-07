@@ -368,10 +368,17 @@ public final class RbmkScreenCanvas {
         this.texId = this.texture.getGlTextureId();
         GL13.glActiveTexture((int)33984);
         GlStateManager.bindTexture((int)this.texId);
-        GL11.glTexImage2D((int)3553, (int)0, (int)32856, (int)this.texW, (int)this.texH, (int)0, (int)32993, (int)5121, (ByteBuffer)null);
+        // 这里原来有一行 glTexImage2D(..., (ByteBuffer)null)，把
+        // DynamicTexture 构造函数刚分配好的纹理存储又清成未定义（实测是全黑）。
+        // 若这一帧 render() 因 lastBucket 缓存早退、或 drawPanel 先调 texture()
+        // 触发了 ensureTexture()，黑纹理就贴到屏幕上 —— 表现为断电屏幕纯黑、
+        // 看不到「待机/POWER」文字。DynamicTexture(int,int) 自己会
+        // TextureUtil.allocateTexture，不需要再手动分配，直接删掉这行。
         this.applyTextureParams();
         this.uploadBuf = ByteBuffer.allocateDirect(this.texW * this.texH * 4).order(ByteOrder.nativeOrder());
         Minecraft.getMinecraft().getTextureManager().loadTexture(this.location, (ITextureObject)this.texture);
+        // 保持 pixelDirty=true：pixels 此刻可能还没被 render() 填过（全 0），
+        // 必须让紧随其后的 uploadIfDirty() 把真正画好的一帧传上去。
         this.pixelDirty = true;
         this.lastUploadMs = 0L;
     }
@@ -449,11 +456,15 @@ public final class RbmkScreenCanvas {
     }
 
     private void drawOff() {
-        this.rect(0, 0, 256, 192, -15657444);
-        this.glowFrame(256, 192, -13734260);
-        this.textCenter("\u5f85\u673a", 72, -8480856, RbmkScreenCanvas.fCjk(12));
-        this.textCenter("POWER", 90, -12957096, RbmkScreenCanvas.fMono(10));
-        this.textCenter("\u53f3\u952e\u5f00\u673a \u00b7 \u8e72\u4e0b\u53f3\u952e\u8bbe\u7f6e\u544a\u8b66/\u7ea2\u77f3", 108, -14273474, RbmkScreenCanvas.fCjk(8));
+        // 待机画面原来用近黑底（0xff11161c）+ 深灰字，远处/低亮度下与黑屏几乎
+        // 分不出来，玩家会以为屏幕坏了。改成明显的深蓝灰底 + 亮青字，一眼能看出
+        // "屏没通电"而不是"屏不工作"；语义不变，仍是待机提示。
+        this.rect(0, 0, 256, 192, 0xFF1B2733);
+        this.glowFrame(256, 192, 0xFF3D7EA6);
+        this.textCenter("\u5f85\u673a", 72, 0xFF8FD3F4, RbmkScreenCanvas.fCjk(12));
+        this.textCenter("POWER", 90, 0xFF6EA8C8, RbmkScreenCanvas.fMono(10));
+        this.textCenter("\u53f3\u952e\u5f00\u673a \u00b7 \u8e72\u4e0b\u53f3\u952e\u8bbe\u7f6e\u544a\u8b66/\u7ea2\u77f3", 108,
+                0xFF9FC4D8, RbmkScreenCanvas.fCjk(8));
     }
 
     /**

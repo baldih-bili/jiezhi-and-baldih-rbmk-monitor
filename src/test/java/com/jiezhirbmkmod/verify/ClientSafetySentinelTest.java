@@ -95,6 +95,37 @@ public class ClientSafetySentinelTest {
                 + offenders.toString(), offenders.isEmpty());
     }
 
+    /**
+     * 断电/待机屏幕必须显示得出来：RbmkScreenCanvas.ensureTexture() 不得再用
+     * glTexImage2D(..., null) 把 DynamicTexture 构造时分配的存储清空 —— 那会让
+     * 纹理变成未定义（全黑），渲染出来就是一块看不到「待机/POWER」的黑屏。
+     */
+    @Test
+    public void screenCanvasTextureIsNotClearedAfterAllocation() throws IOException {
+        File canvas = new File(
+                "src/main/java/com/jiezhirbmkmod/client/dfc/RbmkScreenCanvas.java");
+        String text = read(canvas);
+        int start = text.indexOf("private void ensureTexture()");
+        assertTrue("找不到 RbmkScreenCanvas.ensureTexture", start >= 0);
+        int end = text.indexOf("\n    }", start);
+        assertTrue("ensureTexture 方法体不完整", end > start);
+        String body = text.substring(start, end);
+        // 注释里解释历史 bug 时会提到 glTexImage2D，只检查真实代码行
+        boolean clears = false;
+        for (String line : body.split("\\n")) {
+            String t = line.trim();
+            if (t.startsWith("//") || t.startsWith("*")) {
+                continue;
+            }
+            if (t.contains("glTexImage2D")) {
+                clears = true;
+            }
+        }
+        assertTrue("ensureTexture 不得用 glTexImage2D 清空刚分配的纹理（断电屏幕会变全黑）",
+                !clears);
+        assertTrue("待机画面不得用近黑底", text.contains("this.rect(0, 0, 256, 192, 0xFF1B2733)"));
+    }
+
     private static String read(File f) throws IOException {
         return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
     }
