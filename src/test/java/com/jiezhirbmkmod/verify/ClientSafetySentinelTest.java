@@ -190,6 +190,28 @@ public class ClientSafetySentinelTest {
                 + offenders.toString(), offenders.isEmpty());
     }
 
+    /**
+     * 屏幕永久黑屏根因：clientBootElapsedMs() 在开机时间未同步时返回
+     * Long.MAX_VALUE，RbmkScreenCanvas.render() 用它算 bucket=phase/step，
+     * 恒定不变 → 一旦 pixelDirty 被清，渲染永久早退，画布再不重绘。
+     * 锁住：不得返回 Long.MAX_VALUE，且必须有随时间推进的兜底。
+     */
+    @Test
+    public void bootElapsedNeverPinnedAtMaxValue() throws IOException {
+        File tile = new File(
+                "src/main/java/com/jiezhirbmkmod/block/TileRbmkMonitorScreen.java");
+        String text = read(tile);
+        int start = text.indexOf("public long clientBootElapsedMs()");
+        assertTrue("找不到 clientBootElapsedMs", start >= 0);
+        int end = text.indexOf("\n    }", start);
+        assertTrue("方法体不完整", end > start);
+        String body = text.substring(start, end);
+        assertTrue("clientBootElapsedMs 不得返回 Long.MAX_VALUE（会让屏幕渲染永久早退黑屏）",
+                !body.contains("return Long.MAX_VALUE"));
+        assertTrue("开机时间未同步时必须有时钟推进兜底",
+                body.contains("System.currentTimeMillis()"));
+    }
+
     private static String read(File f) throws IOException {
         return new String(Files.readAllBytes(f.toPath()), StandardCharsets.UTF_8);
     }

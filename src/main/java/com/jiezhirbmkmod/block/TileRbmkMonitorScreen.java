@@ -1675,7 +1675,15 @@ implements ITickable, IRealPowerTile {
 
     public long clientBootElapsedMs() {
         if (this.clientBootMs <= 0L) {
-            return Long.MAX_VALUE;
+            // 客户端还没收到开机时间包（丢包 / 从存档读回来就是开的）。
+            // 绝不能返回 Long.MAX_VALUE：RbmkScreenCanvas.render() 拿它算
+            // bucket = phase / step，Long.MAX_VALUE/50 恒定不变，于是
+            // "bucket==lastBucket && !pixelDirty" 永久早退，画布再也不重绘，
+            // 一旦 resize 清空 pixels 就是永久黑屏。返回一个远大于启动阈值
+            // (1300ms) 但随时间推进的值，让 phaseAt()=2(主画面) 且 bucket 正常前进。
+            // 也顺手把开机时间补上，后续就是正常墙钟差。
+            this.clientBootMs = System.currentTimeMillis() - 10_000L;
+            return 10_000L;
         }
         return System.currentTimeMillis() - this.clientBootMs;
     }

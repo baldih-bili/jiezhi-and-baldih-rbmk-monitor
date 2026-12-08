@@ -69,6 +69,9 @@ extends CommonProxy {
         // v18.2 黑匣子管理（客户端聊天命令 /rbmkhistory list|merge）
         net.minecraftforge.client.ClientCommandHandler.instance.registerCommand(
                 new com.jiezhirbmkmod.client.RbmkHistoryCommand());
+        // 屏幕黑屏诊断：/rbmkdebugscreen 对准屏幕打印 canvas/TE 内部状态
+        net.minecraftforge.client.ClientCommandHandler.instance.registerCommand(
+                new com.jiezhirbmkmod.client.RbmkDebugScreenCommand());
         // 1.12 的 TESR 绑定按 TileEntity 的“精确类”查找，父类绑定不会自动覆盖子类。
         // 这几个屏幕方块创建的是各自的 TE 子类，必须单独绑定，否则放置后只剩碰撞箱、
         // 画面完全不渲染（PPT/自定义/轮播都踩过这个坑）。

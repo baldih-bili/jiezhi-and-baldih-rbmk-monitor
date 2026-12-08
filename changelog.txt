@@ -1,6 +1,20 @@
 RBMK Monitor - Changelog
 ========================
 
+18.8.7
+- Fixed the permanently black screen (root cause confirmed via in-game
+  diagnostics: pixels all zero while pixelDirty=true). TileRbmkMonitorScreen
+  .clientBootElapsedMs() returned Long.MAX_VALUE when the client boot-time
+  packet had not arrived (e.g. screen loaded already-on from the save).
+  RbmkScreenCanvas.render() computes bucket = phase / step from that value;
+  Long.MAX_VALUE/step is constant, so once uploadIfDirty cleared pixelDirty
+  the render path early-returned forever and the canvas was never repainted.
+  Now returns a monotonically advancing value and backfills the boot time.
+  Sentinel test forbids returning Long.MAX_VALUE there.
+- Added read-only /rbmkdebugscreen client command that prints a screen's TE /
+  canvas state to chat for future diagnosis.
+- Version bumped 18.8.6 -> 18.8.7.
+
 18.8.6
 - Found the real root cause of the black screens (regular / PPT / media).
   The screen renderers switched texture units with a raw GL13.glActiveTexture
