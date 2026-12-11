@@ -1,6 +1,6 @@
 # RBK-Monitor（RBMK 显示屏）
 
-Minecraft 1.12.2 Forge 模组 —— 为 HBM 核技术（Nuclear Tech Mod）的 RBMK 反应堆提供一整套**监控、报警、审计与中控室**解决方案。当前版本：**18.8.7**。
+Minecraft 1.12.2 Forge 模组 —— 为 HBM 核技术（Nuclear Tech Mod）的 RBMK 反应堆提供一整套**监控、报警、审计与中控室**解决方案。当前版本：**18.8.8**。
 
 > **官网 / 下载中心**：<https://baldih-bili.github.io/>  
 > 收录两个版本线（原版线 RBMK 显示屏 / 重置版 RBMK 显示屏（重置版））的发行版、百科与署名说明。
@@ -35,7 +35,7 @@ dependencies {
 ```bash
 # 自行构建（需要 JDK 8）
 ./gradlew build
-# 产物在 build/libs/RBMK-Monitor-18.8.7.jar
+# 产物在 build/libs/RBMK-Monitor-18.8.8.jar
 ```
 
 > **版本号只维护两处，且漏改会构建失败**：`build.gradle` 的 `version` 是唯一权威值；`Tags.VERSION`（供 `@Mod` 与握手使用）由 `verifyModMetadata` 任务校验，`mcmod.info` 里的 `@VERSION@` 占位符在打包时注入。两处与 `project.version` 不一致时构建直接报错，不会静默漂移。
@@ -58,7 +58,7 @@ dependencies {
 .minecraft/mods/
 ```
 
-（和 `RBMK-Monitor-18.8.7.jar` 放在同一个文件夹，重启游戏即可生效。）
+（和 `RBMK-Monitor-18.8.8.jar` 放在同一个文件夹，重启游戏即可生效。）
 
 如果服务端/整合包不允许往 `mods/` 里放非模组 jar，可改用回退目录：
 
@@ -203,6 +203,10 @@ watch list / del N / clear       规则管理
 - **v18.6.3**：修复四条管理命令误用 `@SubscribeEvent` 订阅 `FMLServerStartingEvent` 导致的启动崩溃，改由主类 `@Mod.EventHandler` 统一注册。
 - **v18.6.4**：修复 PPT/自定义/轮播屏放置后只有碰撞箱不渲染；修正聚合中控等 4 个方块的模型路径；重画媒体屏/路由器/聚合中控图标；补齐未翻译名称键与 PDA 物品模型；新增「RBMK设备」创意 tab。
 
+### v18.8.8
+
+- **稳定性维护**：事件订阅改为实例注册，与项目其余处理器保持一致，降低不同运行环境下的注册差异风险；补充 5 项源码级哨兵测试。版本由 18.8.7 升至 18.8.8。
+
 ### v18.8.7
 
 - **修复屏幕永久黑屏（根因确认）**：客户端开机时间未同步时 `clientBootElapsedMs()` 返回 `Long.MAX_VALUE`，画布渲染用它算出的 bucket 恒定不变，导致渲染永久早退、画面再也不重绘（诊断显示像素全 0）。现改为返回随时间推进的值并补齐开机时间。新增哨兵测试。
@@ -321,12 +325,12 @@ watch list / del N / clear       规则管理
 
 ## 安装与升级
 
-**安装**：Forge 1.12.2（推荐 14.23.5.2860）+ HBM 核技术 → 把 `RBMK-Monitor-18.8.7.jar` 放进 `mods/`。
+**安装**：Forge 1.12.2（推荐 14.23.5.2860）+ HBM 核技术 → 把 `RBMK-Monitor-18.8.8.jar` 放进 `mods/`。
 
-**更新到此 18.8.7 构建**：
+**更新到此 18.8.8 构建**：
 
 1. 备份存档
-2. `mods/` 里删光所有旧版 RBK-Monitor jar，**只留本次 18.8.7 构建一份**（残留两份会 `DuplicateModsFoundException` 崩启动）
+2. `mods/` 里删光所有旧版 RBK-Monitor jar，**只留本次 18.8.8 构建一份**（残留两份会 `DuplicateModsFoundException` 崩启动）
 3. 旧配置文件**不用删**，存档**不用动**，`rbmk_export/`、`rbmk_history/` 跨版本通用
 4. 进世界跑 `/rbmkcompat` 确认
 
@@ -344,4 +348,4 @@ watch list / del N / clear       规则管理
 
 ---
 
-*v18.8.7 · RBMK 显示屏 · 仅供 Minecraft 游戏娱乐，与任何现实核设施无关。*
+*v18.8.8 · RBMK 显示屏 · 仅供 Minecraft 游戏娱乐，与任何现实核设施无关。*

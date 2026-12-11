@@ -19,12 +19,25 @@ public class ModBlocks {
         public ItemStack createIcon() {
             return new ItemStack(RBMK_SCREEN);
         }
+
+        @Override
+        public void displayAllRelevantItems(net.minecraft.util.NonNullList<ItemStack> list) {
+            super.displayAllRelevantItems(list);
+            // 4/1 彩蛋：本模组 tab 里的东西全部藏起来（/give 不受影响）
+            com.jiezhirbmkmod.dfc.AprilFoolsEasterEgg.filterCreativeList(list);
+        }
     };
     /** v18.6.4: 控制/网络设备单独成 tab，避免和十几种显示屏混在一起 */
     public static final CreativeTabs TAB_DEVICE = new CreativeTabs("jiezhirbmkmod_device"){
 
         public ItemStack createIcon() {
             return new ItemStack(RBMK_ROUTER);
+        }
+
+        @Override
+        public void displayAllRelevantItems(net.minecraft.util.NonNullList<ItemStack> list) {
+            super.displayAllRelevantItems(list);
+            com.jiezhirbmkmod.dfc.AprilFoolsEasterEgg.filterCreativeList(list);
         }
     };
     public static final Block RBMK_SCREEN = new BlockRbmkScreen();

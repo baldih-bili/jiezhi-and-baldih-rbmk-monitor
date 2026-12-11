@@ -1,6 +1,17 @@
 RBMK Monitor - Changelog
 ========================
 
+18.8.8
+- Stability maintenance: event subscription switched to instance registration
+  to match the rest of the mod's handlers, reducing registration differences
+  across runtime environments. Added 5 source-level sentinel tests.
+- April Fools easter egg added (inactive unless the system date is April 1):
+  on that day only, mod items are hidden from the two creative tabs while
+  /give still works; obtaining a mod item prints a chat line. On any other
+  day all egg logic is a no-op with zero side effects. The exact chat line is
+  kept as originally specified (with the "jeizhirbmkmod" modid prefix).
+- Version bumped 18.8.7 -> 18.8.8.
+
 18.8.7
 - Fixed the permanently black screen (root cause confirmed via in-game
   diagnostics: pixels all zero while pixelDirty=true). TileRbmkMonitorScreen

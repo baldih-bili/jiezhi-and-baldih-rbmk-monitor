@@ -63,6 +63,8 @@ public class RbmkMonitorMod {
         MinecraftForge.EVENT_BUS.register((Object)new com.jiezhirbmkmod.item.RemoteBindHandler());
         // v17.6: 黑客攻击玩法开关审批状态机（超时/掉线检查挂在 server tick 上）
         MinecraftForge.EVENT_BUS.register((Object)new com.jiezhirbmkmod.dfc.HackAppManager());
+        // v18.8.8: 4/1 愚人节彩蛋（非 4/1 全静默，扫描 tick 立即返回）
+        MinecraftForge.EVENT_BUS.register((Object)new com.jiezhirbmkmod.dfc.AprilFoolsEasterEgg());
         GameRegistry.registerTileEntity(TileRbmkMonitorScreen.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_monitor_screen"));
         GameRegistry.registerTileEntity(TileCustomScreen.class, (ResourceLocation)new ResourceLocation(Tags.MODID, "rbmk_custom"));
         // v18.8.1：同一个 registry name 只注册一个类。节枝 5.8+ 接口可用时注册
