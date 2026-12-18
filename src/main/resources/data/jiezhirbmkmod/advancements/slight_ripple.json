@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_chronicle",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.slight_ripple.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.slight_ripple.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
