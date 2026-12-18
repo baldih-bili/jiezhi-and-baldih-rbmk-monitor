@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:snapshot_matrix",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.snapshot_legend.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.snapshot_legend.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
