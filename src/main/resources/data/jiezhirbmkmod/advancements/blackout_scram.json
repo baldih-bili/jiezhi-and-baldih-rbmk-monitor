@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:scram_station",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.blackout_scram.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.blackout_scram.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
