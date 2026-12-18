@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rods_to_zero",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_scale.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_scale.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
