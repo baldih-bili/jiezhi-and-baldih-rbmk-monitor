@@ -98,6 +98,13 @@ extends CommandBase {
         if (traces.isEmpty()) {
             send(sender, TextFormatting.GRAY, "msg.jiezhirbmkmod.trace.none",
                     Integer.valueOf(TraceCommand.TRACE_RADIUS));
+        } else {
+            // v18.9 成就"无声之眼"：命中至少一处入侵痕迹
+            try {
+                AchievementTracker.onTraceHit(player);
+            } catch (Throwable ignore) {
+                // 成就不影响命令
+            }
         }
         for (TileRbmkMonitorScreen s : traces) {
             send(sender, s.isHacked ? TextFormatting.RED : TextFormatting.YELLOW,
@@ -135,6 +142,13 @@ extends CommandBase {
                 target, Integer.valueOf(world.provider.getDimension()));
         if (traces.isEmpty()) {
             send(sender, TextFormatting.GRAY, "msg.jiezhirbmkmod.trace.player_none", target);
+        } else {
+            // v18.9 成就"无声之眼"
+            try {
+                AchievementTracker.awardByName(sender.getName(), "silent_eye");
+            } catch (Throwable ignore) {
+                // 成就不影响命令
+            }
         }
         for (TileRbmkMonitorScreen s : traces) {
             send(sender, s.isHacked ? TextFormatting.RED : TextFormatting.YELLOW,
