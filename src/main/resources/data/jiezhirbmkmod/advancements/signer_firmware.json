@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signer_warden",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_firmware.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_firmware.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
