@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:scale_back",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.duty_clock.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.duty_clock.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
