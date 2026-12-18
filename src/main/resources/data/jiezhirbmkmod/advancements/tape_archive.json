@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:snapshot_recorded",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.tape_archive.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.tape_archive.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
