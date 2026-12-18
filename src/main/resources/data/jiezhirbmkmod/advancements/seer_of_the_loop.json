@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_whisperer",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.seer_of_the_loop.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.seer_of_the_loop.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
