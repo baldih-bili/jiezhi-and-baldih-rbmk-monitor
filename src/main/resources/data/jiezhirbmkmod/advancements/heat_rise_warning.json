@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:one_step_from_melting",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.heat_rise_warning.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.heat_rise_warning.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
