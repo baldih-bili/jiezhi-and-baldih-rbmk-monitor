@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:intrusion_forensics",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.grief_buster.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.grief_buster.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
