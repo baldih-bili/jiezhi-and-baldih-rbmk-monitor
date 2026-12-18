@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:stuck_rod",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_control_touch.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_control_touch.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
