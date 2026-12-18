@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:scram_echo",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.scram_drill.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.scram_drill.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
