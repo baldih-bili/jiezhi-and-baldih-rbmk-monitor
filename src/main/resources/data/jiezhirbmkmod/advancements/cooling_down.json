@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:thermal_boundary",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.cooling_down.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.cooling_down.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
