@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:pilot_authorization",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_key_grant.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_key_grant.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
