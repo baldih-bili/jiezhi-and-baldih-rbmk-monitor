@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:observation_notes",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.god_of_flux.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.god_of_flux.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
