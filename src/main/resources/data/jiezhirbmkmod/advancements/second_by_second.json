@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:bell_of_duty",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.second_by_second.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.second_by_second.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
