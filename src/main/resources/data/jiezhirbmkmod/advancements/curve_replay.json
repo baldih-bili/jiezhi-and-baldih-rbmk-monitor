@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:patrol_master",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.curve_replay.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.curve_replay.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
