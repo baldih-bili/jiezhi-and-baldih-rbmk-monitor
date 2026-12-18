@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_alarm",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_siren.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_siren.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
