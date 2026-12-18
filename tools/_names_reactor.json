@@ -1,0 +1,1682 @@
+[
+  {
+    "zh": "初次停堆",
+    "en": "First Scram",
+    "desc_zh": "第一次按下紧急停堆按钮。",
+    "desc_en": "The first time you press the emergency shutdown button."
+  },
+  {
+    "zh": "红色开关",
+    "en": "Red Switch",
+    "desc_zh": "第一次扳下那枚红色开关。",
+    "desc_en": "You flip the red switch for the very first time."
+  },
+  {
+    "zh": "急停瞬间",
+    "en": "Emergency Halt",
+    "desc_zh": "在警报响起时果断停堆。",
+    "desc_en": "You halt the reactor the moment the alarm sounds."
+  },
+  {
+    "zh": "一键归零",
+    "en": "One-Button Shutdown",
+    "desc_zh": "将反应堆功率瞬间降至零。",
+    "desc_en": "You bring reactor power to zero with a single press."
+  },
+  {
+    "zh": "停堆之位",
+    "en": "Scram Station",
+    "desc_zh": "记住停堆按钮的确切位置。",
+    "desc_en": "You memorize the exact location of the scram button."
+  },
+  {
+    "zh": "紧急落棒",
+    "en": "Emergency Rod Drop",
+    "desc_zh": "触发全棒快速下落程序。",
+    "desc_en": "You trigger the rapid drop sequence for all control rods."
+  },
+  {
+    "zh": "熔断之前",
+    "en": "Before Meltdown",
+    "desc_zh": "在临界失控前完成停堆。",
+    "desc_en": "You shut down before criticality spirals out of control."
+  },
+  {
+    "zh": "最后防线",
+    "en": "Last Line of Defense",
+    "desc_zh": "用停堆守住安全边界。",
+    "desc_en": "You use the scram to hold the safety boundary."
+  },
+  {
+    "zh": "断电停堆",
+    "en": "Blackout Scram",
+    "desc_zh": "在外电丧失时自动停堆。",
+    "desc_en": "The reactor scrams automatically when external power is lost."
+  },
+  {
+    "zh": "手动夺堆",
+    "en": "Manual Seizure",
+    "desc_zh": "抢在自动系统前手动停堆。",
+    "desc_en": "You seize manual control and scram before the auto system."
+  },
+  {
+    "zh": "停堆回声",
+    "en": "Scram Echo",
+    "desc_zh": "让警报声在控制室回荡。",
+    "desc_en": "You let the alarm echo through the control room."
+  },
+  {
+    "zh": "红色脉冲",
+    "en": "Red Pulse",
+    "desc_zh": "观察停堆信号的红色闪烁。",
+    "desc_en": "You watch the red scram signal pulse on the panel."
+  },
+  {
+    "zh": "全棒到底",
+    "en": "All Rods Home",
+    "desc_zh": "确认每根控制棒完全插入。",
+    "desc_en": "You confirm every control rod is fully inserted."
+  },
+  {
+    "zh": "半秒决断",
+    "en": "Half-Second Verdict",
+    "desc_zh": "在半秒内做出停堆决定。",
+    "desc_en": "You make the shutdown decision within half a second."
+  },
+  {
+    "zh": "停堆演练",
+    "en": "Scram Drill",
+    "desc_zh": "完成一次无预警停堆演练。",
+    "desc_en": "You complete a surprise shutdown drill without warning."
+  },
+  {
+    "zh": "冷静之手",
+    "en": "Steady Hand",
+    "desc_zh": "手不抖地按下停堆开关。",
+    "desc_en": "You press the scram switch with a perfectly steady hand."
+  },
+  {
+    "zh": "停机之美",
+    "en": "Art of Shutdown",
+    "desc_zh": "将停堆做得干净利落。",
+    "desc_en": "You perform the shutdown cleanly and without hesitation."
+  },
+  {
+    "zh": "断链反应",
+    "en": "Broken Chain",
+    "desc_zh": "让链式反应戛然而止。",
+    "desc_en": "You bring the chain reaction to an abrupt halt."
+  },
+  {
+    "zh": "中子寂灭",
+    "en": "Neutron Silence",
+    "desc_zh": "停堆后中子通量归零。",
+    "desc_en": "Neutron flux falls to zero after the shutdown."
+  },
+  {
+    "zh": "停堆守望",
+    "en": "Scram Vigil",
+    "desc_zh": "值守到停堆程序完全结束。",
+    "desc_en": "You keep watch until the shutdown sequence fully ends."
+  },
+  {
+    "zh": "双重确认",
+    "en": "Double Confirm",
+    "desc_zh": "两人确认后执行停堆。",
+    "desc_en": "You execute the scram only after a second operator confirms."
+  },
+  {
+    "zh": "急停回路",
+    "en": "Scram Circuit",
+    "desc_zh": "了解急停回路的每一环。",
+    "desc_en": "You learn every link of the emergency scram circuit."
+  },
+  {
+    "zh": "安全活塞",
+    "en": "Safety Piston",
+    "desc_zh": "让停堆机构可靠动作。",
+    "desc_en": "You ensure the shutdown mechanism actuates reliably."
+  },
+  {
+    "zh": "群棒骤落",
+    "en": "Sudden Rod Drop",
+    "desc_zh": "用单一指令落下全部控制棒。",
+    "desc_en": "You drop every control rod with one single command."
+  },
+  {
+    "zh": "停机誓言",
+    "en": "Shutdown Oath",
+    "desc_zh": "恪守随时可停堆的纪律。",
+    "desc_en": "You swear to keep the reactor always ready to scram."
+  },
+  {
+    "zh": "警报即停",
+    "en": "Alarm Means Stop",
+    "desc_zh": "每逢警报即执行停堆。",
+    "desc_en": "You scram every time an alarm is raised."
+  },
+  {
+    "zh": "停堆余晖",
+    "en": "Scram Afterglow",
+    "desc_zh": "观察停堆后的余热衰减。",
+    "desc_en": "You observe the decay heat fading after the scram."
+  },
+  {
+    "zh": "临界刹车",
+    "en": "Critical Brake",
+    "desc_zh": "在临界点及时踩下刹车。",
+    "desc_en": "You hit the brake just as the core reaches criticality."
+  },
+  {
+    "zh": "条件反射",
+    "en": "Trained Reflex",
+    "desc_zh": "危险信号响起即刻停堆。",
+    "desc_en": "Scramming becomes a reflex at the first danger signal."
+  },
+  {
+    "zh": "果断停堆",
+    "en": "Decisive Scram",
+    "desc_zh": "毫不犹豫地执行停堆。",
+    "desc_en": "You carry out the shutdown without a moment of doubt."
+  },
+  {
+    "zh": "终末开关",
+    "en": "Terminal Switch",
+    "desc_zh": "触及那枚终结反应的开关。",
+    "desc_en": "You touch the switch that ends the reaction."
+  },
+  {
+    "zh": "停堆之夜",
+    "en": "Night of Shutdown",
+    "desc_zh": "在深夜完成一次停堆。",
+    "desc_en": "You complete a shutdown in the middle of the night."
+  },
+  {
+    "zh": "紧急制动",
+    "en": "Emergency Brake",
+    "desc_zh": "像刹车一样让堆芯停下。",
+    "desc_en": "You stop the core as surely as a brake stops a car."
+  },
+  {
+    "zh": "归寂",
+    "en": "Going Quiet",
+    "desc_zh": "让喧闹的反应堆归于寂静。",
+    "desc_en": "You let the noisy reactor fall completely silent."
+  },
+  {
+    "zh": "停机哨兵",
+    "en": "Shutdown Sentinel",
+    "desc_zh": "守着停堆后的堆芯不放。",
+    "desc_en": "You stand guard over the core after the shutdown."
+  },
+  {
+    "zh": "封存堆芯",
+    "en": "Core Sealed",
+    "desc_zh": "用一次操作封存反应堆。",
+    "desc_en": "You seal the reactor away with a single operation."
+  },
+  {
+    "zh": "停堆教科书",
+    "en": "Textbook Scram",
+    "desc_zh": "完美执行标准停堆流程。",
+    "desc_en": "You execute the standard shutdown procedure flawlessly."
+  },
+  {
+    "zh": "值班终结",
+    "en": "End of Shift",
+    "desc_zh": "以一次干净停堆结束值班。",
+    "desc_en": "You end your shift with a clean, textbook shutdown."
+  },
+  {
+    "zh": "提棒",
+    "en": "Rod Withdrawal",
+    "desc_zh": "缓缓拔出控制棒提升反应性。",
+    "desc_en": "You slowly withdraw rods to raise reactor reactivity."
+  },
+  {
+    "zh": "插棒",
+    "en": "Rod Insertion",
+    "desc_zh": "将控制棒推入堆芯抑制反应。",
+    "desc_en": "You push rods into the core to suppress the reaction."
+  },
+  {
+    "zh": "棒位",
+    "en": "Rod Position",
+    "desc_zh": "读取控制棒的当前刻度。",
+    "desc_en": "You read the current position marking of the control rods."
+  },
+  {
+    "zh": "棒束",
+    "en": "Rod Bundle",
+    "desc_zh": "认识成组的控制棒束。",
+    "desc_en": "You learn how control rods are grouped into bundles."
+  },
+  {
+    "zh": "提棒半格",
+    "en": "Half-Step Withdrawal",
+    "desc_zh": "只拔出半格控制棒微调。",
+    "desc_en": "You withdraw rods by only half a step for fine tuning."
+  },
+  {
+    "zh": "棒位归零",
+    "en": "Rods to Zero",
+    "desc_zh": "把所有控制棒降到底位。",
+    "desc_en": "You lower every control rod down to the zero position."
+  },
+  {
+    "zh": "控制棒之舞",
+    "en": "Dance of Rods",
+    "desc_zh": "熟练地来回调节控制棒。",
+    "desc_en": "You move the control rods back and forth with practiced skill."
+  },
+  {
+    "zh": "提棒有序",
+    "en": "Orderly Withdrawal",
+    "desc_zh": "按顺序逐组拔出控制棒。",
+    "desc_en": "You withdraw rod banks one after another in proper order."
+  },
+  {
+    "zh": "插棒到位",
+    "en": "Rods Seated",
+    "desc_zh": "确认控制棒完全就位。",
+    "desc_en": "You confirm the control rods are fully seated in place."
+  },
+  {
+    "zh": "棒影",
+    "en": "Rod Shadow",
+    "desc_zh": "观察控制棒在堆芯中的影子。",
+    "desc_en": "You watch the shadow of rods falling across the core."
+  },
+  {
+    "zh": "微调棒位",
+    "en": "Fine Rod Tuning",
+    "desc_zh": "用极小步距调整棒位。",
+    "desc_en": "You adjust rod position in extremely small increments."
+  },
+  {
+    "zh": "棒位刻度",
+    "en": "Rod Scale",
+    "desc_zh": "读懂棒位指示器的刻度。",
+    "desc_en": "You learn to read the markings on the rod position indicator."
+  },
+  {
+    "zh": "群棒联动",
+    "en": "Gang Rod Motion",
+    "desc_zh": "让一组控制棒同步移动。",
+    "desc_en": "You make a whole bank of rods move in perfect sync."
+  },
+  {
+    "zh": "单棒精调",
+    "en": "Single Rod Trim",
+    "desc_zh": "只调一根控制棒做精细补偿。",
+    "desc_en": "You trim just one rod for a delicate compensation."
+  },
+  {
+    "zh": "提棒禁令",
+    "en": "Withdrawal Ban",
+    "desc_zh": "在禁区拒绝继续提棒。",
+    "desc_en": "You refuse to withdraw rods inside the forbidden zone."
+  },
+  {
+    "zh": "棒落如雨",
+    "en": "Rods Like Rain",
+    "desc_zh": "多根控制棒接连落下。",
+    "desc_en": "Several control rods drop in quick succession like rain."
+  },
+  {
+    "zh": "棒位回读",
+    "en": "Rod Readback",
+    "desc_zh": "核对棒位反馈信号。",
+    "desc_en": "You cross-check the rod position feedback signal."
+  },
+  {
+    "zh": "卡棒",
+    "en": "Stuck Rod",
+    "desc_zh": "面对一根卡住的控制棒。",
+    "desc_en": "You face a control rod that refuses to move."
+  },
+  {
+    "zh": "棒位漂移",
+    "en": "Rod Drift",
+    "desc_zh": "发现棒位缓慢偏离设定。",
+    "desc_en": "You notice rod position slowly drifting from its setpoint."
+  },
+  {
+    "zh": "谨慎提棒",
+    "en": "Cautious Withdrawal",
+    "desc_zh": "一小格一小格地试探提棒。",
+    "desc_en": "You withdraw rods cautiously, one tiny step at a time."
+  },
+  {
+    "zh": "落棒到底",
+    "en": "Full Insertion",
+    "desc_zh": "让控制棒一路插到堆芯底部。",
+    "desc_en": "You drive the rods all the way down to the core bottom."
+  },
+  {
+    "zh": "棒控手感",
+    "en": "Rod Control Touch",
+    "desc_zh": "凭手感掌握提棒节奏。",
+    "desc_en": "You learn the rhythm of rod work by pure feel."
+  },
+  {
+    "zh": "棒序",
+    "en": "Rod Sequence",
+    "desc_zh": "记住控制棒的移动顺序。",
+    "desc_en": "You memorize the precise order in which rods move."
+  },
+  {
+    "zh": "提棒反应性",
+    "en": "Withdrawal Reactivity",
+    "desc_zh": "观察提棒带来的反应性上升。",
+    "desc_en": "You watch reactivity climb as the rods are withdrawn."
+  },
+  {
+    "zh": "插棒抑反",
+    "en": "Insertion Suppresses",
+    "desc_zh": "用插棒压住上升的功率。",
+    "desc_en": "You use rod insertion to hold down rising power."
+  },
+  {
+    "zh": "棒位锁定",
+    "en": "Rod Lock",
+    "desc_zh": "将控制棒锁定在当前位置。",
+    "desc_en": "You lock the control rods at their current position."
+  },
+  {
+    "zh": "棒组齐落",
+    "en": "All Banks Down",
+    "desc_zh": "让所有棒组一起落下。",
+    "desc_en": "You send every rod bank dropping at the same instant."
+  },
+  {
+    "zh": "慢提慢插",
+    "en": "Slow In Slow Out",
+    "desc_zh": "以极慢速度操作控制棒。",
+    "desc_en": "You operate the rods at an extremely gentle pace."
+  },
+  {
+    "zh": "棒端余量",
+    "en": "Rod Margin",
+    "desc_zh": "为控制棒留出安全余量。",
+    "desc_en": "You keep a safe margin of travel for the rods."
+  },
+  {
+    "zh": "提棒红线",
+    "en": "Withdrawal Redline",
+    "desc_zh": "提棒触及预设红线。",
+    "desc_en": "Rod withdrawal reaches the preset redline."
+  },
+  {
+    "zh": "棒位同步",
+    "en": "Rod Sync",
+    "desc_zh": "让指示棒位与实际一致。",
+    "desc_en": "You make indicated rod position match the real position."
+  },
+  {
+    "zh": "一根之差",
+    "en": "One Rod Apart",
+    "desc_zh": "只差一根棒就能稳住堆芯。",
+    "desc_en": "You are just one rod away from a stable core."
+  },
+  {
+    "zh": "棒影掠过",
+    "en": "Rod Shadow Pass",
+    "desc_zh": "看棒影扫过通量曲线。",
+    "desc_en": "You watch a rod's shadow sweep across the flux curve."
+  },
+  {
+    "zh": "提棒延时",
+    "en": "Delayed Withdrawal",
+    "desc_zh": "等待中子密度跟上再提棒。",
+    "desc_en": "You wait for neutron density to catch up before withdrawing."
+  },
+  {
+    "zh": "插棒稳压",
+    "en": "Insertion Stabilizes",
+    "desc_zh": "靠插棒稳住波动的功率。",
+    "desc_en": "You steady fluctuating power by inserting rods."
+  },
+  {
+    "zh": "棒控老手",
+    "en": "Rod Veteran",
+    "desc_zh": "闭着眼也能找到棒位。",
+    "desc_en": "You could find any rod position with your eyes closed."
+  },
+  {
+    "zh": "棒位守望",
+    "en": "Watching Rods",
+    "desc_zh": "盯着棒位度过整整一班。",
+    "desc_en": "You watch the rod positions through an entire shift."
+  },
+  {
+    "zh": "极限棒位",
+    "en": "Extreme Position",
+    "desc_zh": "把控制棒推到极限刻度。",
+    "desc_en": "You push a control rod to its extreme limit mark."
+  },
+  {
+    "zh": "提棒有度",
+    "en": "Measured Withdrawal",
+    "desc_zh": "提棒始终留有余地。",
+    "desc_en": "You always withdraw rods with room to spare."
+  },
+  {
+    "zh": "落棒如钟",
+    "en": "Rods Drop True",
+    "desc_zh": "控制棒像钟摆一样准确落下。",
+    "desc_en": "The rods drop as accurately as a swinging pendulum."
+  },
+  {
+    "zh": "棒之呼吸",
+    "en": "Breathing Rods",
+    "desc_zh": "让提插像呼吸一样平稳。",
+    "desc_en": "You make rod motion as smooth as breathing."
+  },
+  {
+    "zh": "控棒如琴",
+    "en": "Rods Like Strings",
+    "desc_zh": "像弹琴一样操控控制棒。",
+    "desc_en": "You play the control rods like strings of an instrument."
+  },
+  {
+    "zh": "温升",
+    "en": "Temperature Rise",
+    "desc_zh": "看到堆芯温度开始爬升。",
+    "desc_en": "You watch the core temperature begin to climb."
+  },
+  {
+    "zh": "熔点",
+    "en": "Melting Point",
+    "desc_zh": "了解燃料熔化的临界温度。",
+    "desc_en": "You learn the critical temperature at which fuel melts."
+  },
+  {
+    "zh": "热峰",
+    "en": "Heat Peak",
+    "desc_zh": "捕捉堆芯温度的峰值时刻。",
+    "desc_en": "You capture the moment of peak core temperature."
+  },
+  {
+    "zh": "余热",
+    "en": "Decay Heat",
+    "desc_zh": "停堆后仍有余温未散。",
+    "desc_en": "Residual warmth remains even after the reactor shuts down."
+  },
+  {
+    "zh": "冷却剂",
+    "en": "Coolant Flow",
+    "desc_zh": "确认冷却剂循环正常。",
+    "desc_en": "You confirm the coolant is circulating properly."
+  },
+  {
+    "zh": "堆芯发烫",
+    "en": "Core Running Hot",
+    "desc_zh": "感受堆芯逼近烫手边缘。",
+    "desc_en": "You feel the core approaching a dangerously hot edge."
+  },
+  {
+    "zh": "热电偶",
+    "en": "Thermocouple Readout",
+    "desc_zh": "读懂热电偶传来的读数。",
+    "desc_en": "You learn to read signals from the thermocouples."
+  },
+  {
+    "zh": "温度红线",
+    "en": "Temperature Redline",
+    "desc_zh": "温度触及不可逾越的红线。",
+    "desc_en": "The temperature touches an uncrossable redline."
+  },
+  {
+    "zh": "炽芯",
+    "en": "Glowing Core",
+    "desc_zh": "堆芯热到微微发亮。",
+    "desc_en": "The core grows hot enough to glow faintly."
+  },
+  {
+    "zh": "热惯性",
+    "en": "Thermal Inertia",
+    "desc_zh": "体会温度变化滞后于功率。",
+    "desc_en": "You feel temperature lag behind changes in power."
+  },
+  {
+    "zh": "逼近熔点",
+    "en": "Near Melting",
+    "desc_zh": "温度离熔点只剩一步。",
+    "desc_en": "Temperature stands just one step from melting."
+  },
+  {
+    "zh": "冷热交界",
+    "en": "Thermal Boundary",
+    "desc_zh": "观察冷热流体的交界面。",
+    "desc_en": "You observe the boundary between hot and cold flows."
+  },
+  {
+    "zh": "温升抑制",
+    "en": "Curbing the Rise",
+    "desc_zh": "及时压住上窜的温度。",
+    "desc_en": "You promptly curb the rising temperature."
+  },
+  {
+    "zh": "堆芯温床",
+    "en": "Core Hotbed",
+    "desc_zh": "堆芯成为一座高温温床。",
+    "desc_en": "The core turns into a seething hotbed of heat."
+  },
+  {
+    "zh": "热点追踪",
+    "en": "Hot Spot",
+    "desc_zh": "定位堆芯局部过热的区域。",
+    "desc_en": "You locate an area of localized overheating in the core."
+  },
+  {
+    "zh": "退热",
+    "en": "Cooling Down",
+    "desc_zh": "让堆芯温度逐步回落。",
+    "desc_en": "You let the core temperature gradually fall back."
+  },
+  {
+    "zh": "热平衡",
+    "en": "Thermal Balance",
+    "desc_zh": "让产热与散热达成平衡。",
+    "desc_en": "You bring heat generation and removal into balance."
+  },
+  {
+    "zh": "灼热警报",
+    "en": "Heat Alarm",
+    "desc_zh": "高温警报在控制室响起。",
+    "desc_en": "A high-temperature alarm sounds in the control room."
+  },
+  {
+    "zh": "温度回读",
+    "en": "Temperature Readback",
+    "desc_zh": "复核每一路温度探头。",
+    "desc_en": "You double-check every temperature probe channel."
+  },
+  {
+    "zh": "芯温如炉",
+    "en": "Core Like Furnace",
+    "desc_zh": "堆芯热得像一座熔炉。",
+    "desc_en": "The core burns hot like a roaring furnace."
+  },
+  {
+    "zh": "临界高温",
+    "en": "Critical Heat",
+    "desc_zh": "逼近材料耐受的高温。",
+    "desc_en": "Heat approaches the limit materials can withstand."
+  },
+  {
+    "zh": "热浪",
+    "en": "Heat Wave",
+    "desc_zh": "一波热浪扫过堆芯通道。",
+    "desc_en": "A wave of heat sweeps through the core channels."
+  },
+  {
+    "zh": "降温有方",
+    "en": "Proper Cooling",
+    "desc_zh": "用正确方法给堆芯降温。",
+    "desc_en": "You cool the core using the proper procedure."
+  },
+  {
+    "zh": "熔前一步",
+    "en": "One Step From Melting",
+    "desc_zh": "距熔化只差最后一格温度。",
+    "desc_en": "Only one final degree stands between you and melting."
+  },
+  {
+    "zh": "温差",
+    "en": "Temperature Delta",
+    "desc_zh": "关注进出口的温差变化。",
+    "desc_en": "You watch the inlet-to-outlet temperature difference."
+  },
+  {
+    "zh": "热稳定",
+    "en": "Thermal Stability",
+    "desc_zh": "让堆芯温度稳如磐石。",
+    "desc_en": "You hold core temperature as steady as a rock."
+  },
+  {
+    "zh": "炽热边界",
+    "en": "Glowing Boundary",
+    "desc_zh": "守住燃料包壳的热边界。",
+    "desc_en": "You guard the thermal boundary of the fuel cladding."
+  },
+  {
+    "zh": "温升预警",
+    "en": "Heat Rise Warning",
+    "desc_zh": "在温升初期发出预警。",
+    "desc_en": "You raise a warning at the very start of a heat rise."
+  },
+  {
+    "zh": "冷却回路",
+    "en": "Cooling Loop",
+    "desc_zh": "让冷却回路均匀带走热量。",
+    "desc_en": "You let the cooling loop carry heat away evenly."
+  },
+  {
+    "zh": "热寂",
+    "en": "Thermal Silence",
+    "desc_zh": "让堆芯彻底冷却下来。",
+    "desc_en": "You let the core cool down completely."
+  },
+  {
+    "zh": "火中取芯",
+    "en": "Core From Fire",
+    "desc_zh": "从高温边缘保住堆芯。",
+    "desc_en": "You save the core from the very edge of overheating."
+  },
+  {
+    "zh": "温度掌控",
+    "en": "Master of Temperature",
+    "desc_zh": "把堆芯温度握在掌心。",
+    "desc_en": "You hold core temperature in the palm of your hand."
+  },
+  {
+    "zh": "中子通量",
+    "en": "Neutron Flux",
+    "desc_zh": "第一次读到中子通量曲线。",
+    "desc_en": "You read the neutron flux curve for the first time."
+  },
+  {
+    "zh": "临界",
+    "en": "Reactor Criticality",
+    "desc_zh": "让链式反应达到自持临界。",
+    "desc_en": "You bring the chain reaction to self-sustaining criticality."
+  },
+  {
+    "zh": "次临界",
+    "en": "Subcritical State",
+    "desc_zh": "堆芯维持在次临界状态。",
+    "desc_en": "You keep the core in a subcritical state."
+  },
+  {
+    "zh": "瞬发临界",
+    "en": "Prompt Critical",
+    "desc_zh": "触及危险的瞬发临界。",
+    "desc_en": "You brush against dangerous prompt criticality."
+  },
+  {
+    "zh": "通量攀升",
+    "en": "Flux Rising",
+    "desc_zh": "看着通量曲线节节攀升。",
+    "desc_en": "You watch the flux curve climb steadily upward."
+  },
+  {
+    "zh": "中子雨",
+    "en": "Neutron Rain",
+    "desc_zh": "感受密集的中子流冲刷。",
+    "desc_en": "You feel a dense rain of neutrons washing over you."
+  },
+  {
+    "zh": "通量峰",
+    "en": "Flux Peak",
+    "desc_zh": "捕捉中子通量的尖峰。",
+    "desc_en": "You capture the sharp peak of neutron flux."
+  },
+  {
+    "zh": "维持临界",
+    "en": "Holding Critical",
+    "desc_zh": "把反应堆稳在临界点。",
+    "desc_en": "You hold the reactor steady at the critical point."
+  },
+  {
+    "zh": "通量平坦",
+    "en": "Flat Flux",
+    "desc_zh": "让堆芯通量分布平坦均匀。",
+    "desc_en": "You make the flux distribution flat and even."
+  },
+  {
+    "zh": "中子计数",
+    "en": "Neutron Count",
+    "desc_zh": "盯着中子计数器的跳动。",
+    "desc_en": "You watch the neutron counter ticking away."
+  },
+  {
+    "zh": "临界边缘",
+    "en": "Edge of Critical",
+    "desc_zh": "在临界边缘小心试探。",
+    "desc_en": "You probe carefully along the edge of criticality."
+  },
+  {
+    "zh": "通量震荡",
+    "en": "Flux Oscillation",
+    "desc_zh": "发现通量出现周期震荡。",
+    "desc_en": "You notice the flux oscillating in a periodic pattern."
+  },
+  {
+    "zh": "起堆",
+    "en": "Reactor Startup",
+    "desc_zh": "从零把反应堆带到临界。",
+    "desc_en": "You bring the reactor from zero up to criticality."
+  },
+  {
+    "zh": "通量回读",
+    "en": "Flux Readback",
+    "desc_zh": "核对中子通量反馈值。",
+    "desc_en": "You verify the neutron flux feedback reading."
+  },
+  {
+    "zh": "中子平衡",
+    "en": "Neutron Balance",
+    "desc_zh": "让中子产生与损失平衡。",
+    "desc_en": "You balance neutron production against neutron loss."
+  },
+  {
+    "zh": "通量红线",
+    "en": "Flux Redline",
+    "desc_zh": "通量冲破预设红线。",
+    "desc_en": "Flux breaks through the preset redline."
+  },
+  {
+    "zh": "慢中子",
+    "en": "Thermal Neutron",
+    "desc_zh": "观察慢中子主导的反应。",
+    "desc_en": "You observe a reaction dominated by thermal neutrons."
+  },
+  {
+    "zh": "临界静默",
+    "en": "Quiet Critical",
+    "desc_zh": "让临界状态平稳无声。",
+    "desc_en": "You keep criticality smooth and utterly quiet."
+  },
+  {
+    "zh": "通量之眼",
+    "en": "Eye of Flux",
+    "desc_zh": "洞察通量分布的细微变化。",
+    "desc_en": "You see subtle changes in the flux distribution."
+  },
+  {
+    "zh": "中子聚焦",
+    "en": "Neutron Focus",
+    "desc_zh": "让中子通量在堆芯聚焦。",
+    "desc_en": "You focus the neutron flux inside the core."
+  },
+  {
+    "zh": "临界掌控",
+    "en": "Critical Mastery",
+    "desc_zh": "精准把控临界点。",
+    "desc_en": "You control the critical point with precision."
+  },
+  {
+    "zh": "通量涌动",
+    "en": "Flux Surge",
+    "desc_zh": "通量突然大幅涌动。",
+    "desc_en": "Flux suddenly surges upward in a violent swell."
+  },
+  {
+    "zh": "链式掌控",
+    "en": "Chain Mastery",
+    "desc_zh": "驾驭自持的链式反应。",
+    "desc_en": "You master the self-sustaining chain reaction."
+  },
+  {
+    "zh": "通量校准",
+    "en": "Flux Calibration",
+    "desc_zh": "校准中子通量测量通道。",
+    "desc_en": "You calibrate the neutron flux measurement channel."
+  },
+  {
+    "zh": "亚临界计数",
+    "en": "Subcritical Count",
+    "desc_zh": "在亚临界下读中子计数。",
+    "desc_en": "You read neutron counts while still subcritical."
+  },
+  {
+    "zh": "通量归一",
+    "en": "Flux Normalized",
+    "desc_zh": "将通量归一化到额定值。",
+    "desc_en": "You normalize flux to the rated value."
+  },
+  {
+    "zh": "临界守望",
+    "en": "Critical Vigil",
+    "desc_zh": "整班守着临界点不放松。",
+    "desc_en": "You guard the critical point through a whole shift."
+  },
+  {
+    "zh": "中子长者",
+    "en": "Neutron Elder",
+    "desc_zh": "凭通量就知道堆芯状态。",
+    "desc_en": "You can read core state from flux alone."
+  },
+  {
+    "zh": "氙毒",
+    "en": "Xenon Poisoning",
+    "desc_zh": "首次遭遇氙毒抑制反应。",
+    "desc_en": "You encounter xenon poisoning suppressing the reaction."
+  },
+  {
+    "zh": "氙峰",
+    "en": "Xenon Peak",
+    "desc_zh": "氙浓度达到峰值时刻。",
+    "desc_en": "Xenon concentration reaches its peak moment."
+  },
+  {
+    "zh": "碘氙链",
+    "en": "Iodine-Xenon Chain",
+    "desc_zh": "理解碘衰变成氙的链条。",
+    "desc_en": "You understand the chain of iodine decaying into xenon."
+  },
+  {
+    "zh": "氙积累",
+    "en": "Xenon Buildup",
+    "desc_zh": "氙在堆芯内逐渐积累。",
+    "desc_en": "Xenon gradually builds up inside the core."
+  },
+  {
+    "zh": "毒物抑制",
+    "en": "Poison Suppression",
+    "desc_zh": "氙毒压低了反应性。",
+    "desc_en": "Xenon poison drives reactor reactivity down."
+  },
+  {
+    "zh": "氙衰变",
+    "en": "Xenon Decay",
+    "desc_zh": "等待氙慢慢衰变消散。",
+    "desc_en": "You wait for xenon to slowly decay away."
+  },
+  {
+    "zh": "氙坑",
+    "en": "Xenon Pit",
+    "desc_zh": "陷入难以提棒的氙坑。",
+    "desc_en": "You fall into a xenon pit that traps the rods."
+  },
+  {
+    "zh": "抗氙",
+    "en": "Fighting Xenon",
+    "desc_zh": "用多余反应性对抗氙毒。",
+    "desc_en": "You use surplus reactivity to fight xenon poisoning."
+  },
+  {
+    "zh": "氙平衡",
+    "en": "Xenon Equilibrium",
+    "desc_zh": "让氙产生与衰变达到平衡。",
+    "desc_en": "You bring xenon production and decay into balance."
+  },
+  {
+    "zh": "重启之窗",
+    "en": "Restart Window",
+    "desc_zh": "抓住氙毒消退的重启窗口。",
+    "desc_en": "You seize the restart window as xenon fades away."
+  },
+  {
+    "zh": "氙影",
+    "en": "Xenon Shadow",
+    "desc_zh": "氙毒如影随形地压着功率。",
+    "desc_en": "Xenon shadows the power like an unseen weight."
+  },
+  {
+    "zh": "碘池",
+    "en": "Iodine Pool",
+    "desc_zh": "碘积累预示未来的氙峰。",
+    "desc_en": "Iodine buildup foretells a coming xenon peak."
+  },
+  {
+    "zh": "氙毒退去",
+    "en": "Xenon Clears",
+    "desc_zh": "氙毒终于退去反应回升。",
+    "desc_en": "Xenon finally clears and reactivity rises again."
+  },
+  {
+    "zh": "毒物红线",
+    "en": "Poison Redline",
+    "desc_zh": "氙毒逼近不可控水平。",
+    "desc_en": "Xenon poisoning nears an uncontrollable level."
+  },
+  {
+    "zh": "氙循环",
+    "en": "Xenon Cycle",
+    "desc_zh": "读懂氙浓度的日夜起伏。",
+    "desc_en": "You learn the daily rise and fall of xenon."
+  },
+  {
+    "zh": "压氙提棒",
+    "en": "Withdraw Past Xenon",
+    "desc_zh": "靠提棒顶住氙毒。",
+    "desc_en": "You withdraw rods to push past the xenon."
+  },
+  {
+    "zh": "氙眠",
+    "en": "Xenon Slumber",
+    "desc_zh": "停堆后氙毒悄然增长。",
+    "desc_en": "Xenon quietly grows after the reactor shuts down."
+  },
+  {
+    "zh": "破氙",
+    "en": "Breaking Xenon",
+    "desc_zh": "成功从氙坑中恢复功率。",
+    "desc_en": "You successfully restore power out of the xenon pit."
+  },
+  {
+    "zh": "氙值回读",
+    "en": "Xenon Readback",
+    "desc_zh": "复核氙毒浓度读数。",
+    "desc_en": "You double-check the xenon concentration reading."
+  },
+  {
+    "zh": "氙毒老手",
+    "en": "Xenon Veteran",
+    "desc_zh": "能预判氙毒的每一步变化。",
+    "desc_en": "You can predict every move of xenon poisoning."
+  },
+  {
+    "zh": "反应性债",
+    "en": "Reactivity Debt",
+    "desc_zh": "氙毒欠下的反应性债。",
+    "desc_en": "Xenon leaves you a debt of reactivity to repay."
+  },
+  {
+    "zh": "氙尽重启",
+    "en": "Xenon-Free Restart",
+    "desc_zh": "氙毒散尽后顺利重启。",
+    "desc_en": "You restart smoothly once the xenon is gone."
+  },
+  {
+    "zh": "产汽",
+    "en": "Steam Production",
+    "desc_zh": "第一股蒸汽从通道涌出。",
+    "desc_en": "The first plume of steam pours from the channels."
+  },
+  {
+    "zh": "锅炉",
+    "en": "Steam Boiler",
+    "desc_zh": "让锅炉稳定产出蒸汽。",
+    "desc_en": "You keep the boiler producing steam steadily."
+  },
+  {
+    "zh": "汽包水位",
+    "en": "Drum Level",
+    "desc_zh": "盯住汽包的水位变化。",
+    "desc_en": "You keep a close eye on the steam drum level."
+  },
+  {
+    "zh": "蒸汽压力",
+    "en": "Steam Pressure",
+    "desc_zh": "蒸汽压力稳步上升。",
+    "desc_en": "The steam pressure climbs slowly and steadily upward."
+  },
+  {
+    "zh": "沸腾",
+    "en": "Core Boiling",
+    "desc_zh": "冷却剂在通道中沸腾。",
+    "desc_en": "Coolant comes to a boil inside the channels."
+  },
+  {
+    "zh": "汽水共腾",
+    "en": "Steam Foaming",
+    "desc_zh": "汽水界面剧烈翻腾。",
+    "desc_en": "The steam and water interface churns violently."
+  },
+  {
+    "zh": "蒸汽产量",
+    "en": "Steam Output",
+    "desc_zh": "蒸汽产量达到额定值。",
+    "desc_en": "Steam output reaches its rated value."
+  },
+  {
+    "zh": "干度",
+    "en": "Steam Dryness",
+    "desc_zh": "关注蒸汽的干度品质。",
+    "desc_en": "You watch the dryness quality of the steam."
+  },
+  {
+    "zh": "汽蚀",
+    "en": "Steam Cavitation",
+    "desc_zh": "听见汽蚀在管道中作响。",
+    "desc_en": "You hear cavitation rattling inside the pipes."
+  },
+  {
+    "zh": "沸腾危机",
+    "en": "Boiling Crisis",
+    "desc_zh": "触及沸腾传热的危机点。",
+    "desc_en": "You touch the crisis point of boiling heat transfer."
+  },
+  {
+    "zh": "蒸汽阀门",
+    "en": "Steam Valve",
+    "desc_zh": "缓慢开启蒸汽阀门。",
+    "desc_en": "You open the steam valve slowly and carefully."
+  },
+  {
+    "zh": "汽压红线",
+    "en": "Pressure Redline",
+    "desc_zh": "汽压已逼近危险红线。",
+    "desc_en": "Steam pressure edges dangerously toward the redline."
+  },
+  {
+    "zh": "通道沸腾",
+    "en": "Channel Boiling",
+    "desc_zh": "单根通道率先沸腾。",
+    "desc_en": "A single channel is the first to boil."
+  },
+  {
+    "zh": "汽轮",
+    "en": "Steam Turbine",
+    "desc_zh": "蒸汽推动汽轮机转动。",
+    "desc_en": "Steam drives the turbine into rotation."
+  },
+  {
+    "zh": "冷凝",
+    "en": "Steam Condensation",
+    "desc_zh": "蒸汽冷凝回归液态。",
+    "desc_en": "Steam condenses back into liquid form."
+  },
+  {
+    "zh": "给水",
+    "en": "Feedwater Supply",
+    "desc_zh": "稳定向锅炉补给给水。",
+    "desc_en": "You feed water steadily into the boiler."
+  },
+  {
+    "zh": "蒸汽脉动",
+    "en": "Steam Pulsation",
+    "desc_zh": "蒸汽流量出现周期脉动。",
+    "desc_en": "Steam flow begins a periodic pulsation."
+  },
+  {
+    "zh": "满水位",
+    "en": "High Water Level",
+    "desc_zh": "汽包水位涨到高位。",
+    "desc_en": "The drum level rises to a dangerously high mark."
+  },
+  {
+    "zh": "缺水",
+    "en": "Low Water Level",
+    "desc_zh": "汽包水位跌到低位。",
+    "desc_en": "The drum level drops to a dangerously low mark."
+  },
+  {
+    "zh": "汽压稳定",
+    "en": "Steady Pressure",
+    "desc_zh": "把蒸汽压力稳在额定。",
+    "desc_en": "You hold steam pressure steady at its rating."
+  },
+  {
+    "zh": "热管",
+    "en": "Heat Pipe",
+    "desc_zh": "热量沿通道被蒸汽带走。",
+    "desc_en": "Heat is carried away along channels by steam."
+  },
+  {
+    "zh": "蒸汽洪流",
+    "en": "Steam Flood",
+    "desc_zh": "蒸汽汹涌冲出通道。",
+    "desc_en": "A flood of steam rushes violently from the channels."
+  },
+  {
+    "zh": "汽水分离",
+    "en": "Steam Separation",
+    "desc_zh": "分离器把汽水分开。",
+    "desc_en": "The separator divides steam from the water."
+  },
+  {
+    "zh": "产汽有度",
+    "en": "Measured Steam",
+    "desc_zh": "让产汽速率恰到好处。",
+    "desc_en": "You keep the steam production rate just right."
+  },
+  {
+    "zh": "锅炉之心",
+    "en": "Heart of the Boiler",
+    "desc_zh": "锅炉稳定运转如心脏。",
+    "desc_en": "The boiler runs steadily like a beating heart."
+  },
+  {
+    "zh": "蒸汽守望",
+    "en": "Steam Vigil",
+    "desc_zh": "整班盯着蒸汽参数。",
+    "desc_en": "You watch the steam parameters through a whole shift."
+  },
+  {
+    "zh": "汽锁",
+    "en": "Steam Lock",
+    "desc_zh": "处理管道中的汽锁。",
+    "desc_en": "You deal with a steam lock inside the piping."
+  },
+  {
+    "zh": "汽压掌控",
+    "en": "Steam Mastery",
+    "desc_zh": "把蒸汽系统玩得炉火纯青。",
+    "desc_en": "You master the steam system with consummate skill."
+  },
+  {
+    "zh": "功率爬升",
+    "en": "Power Ascension",
+    "desc_zh": "反应堆功率稳步爬升。",
+    "desc_en": "The reactor power climbs slowly and steadily higher."
+  },
+  {
+    "zh": "满功率",
+    "en": "Full Power",
+    "desc_zh": "让反应堆达到满功率运行。",
+    "desc_en": "You bring the reactor up to full power operation."
+  },
+  {
+    "zh": "功率调峰",
+    "en": "Power Peaking",
+    "desc_zh": "跟随负荷调整功率。",
+    "desc_en": "You adjust power to follow the load."
+  },
+  {
+    "zh": "低功率",
+    "en": "Low Power",
+    "desc_zh": "在低功率下稳定运行。",
+    "desc_en": "You keep the reactor stable at low power."
+  },
+  {
+    "zh": "功率震荡",
+    "en": "Power Oscillation",
+    "desc_zh": "发现功率出现摆动。",
+    "desc_en": "You notice power beginning to oscillate."
+  },
+  {
+    "zh": "稳态运行",
+    "en": "Steady Operation",
+    "desc_zh": "把功率稳在一条直线上。",
+    "desc_en": "You hold power as flat as a straight line."
+  },
+  {
+    "zh": "功率回读",
+    "en": "Power Readback",
+    "desc_zh": "复核功率测量值。",
+    "desc_en": "You double-check the measured power value."
+  },
+  {
+    "zh": "升降功率",
+    "en": "Power Maneuver",
+    "desc_zh": "熟练地升降反应堆功率。",
+    "desc_en": "You raise and lower reactor power with skill."
+  },
+  {
+    "zh": "额定功率",
+    "en": "Rated Power",
+    "desc_zh": "达到铭牌额定功率。",
+    "desc_en": "You reach the nameplate rated power."
+  },
+  {
+    "zh": "功率红线",
+    "en": "Power Redline",
+    "desc_zh": "功率逼近上限红线。",
+    "desc_en": "Power edges toward the upper redline."
+  },
+  {
+    "zh": "负荷跟随",
+    "en": "Load Following",
+    "desc_zh": "让功率跟随电网负荷。",
+    "desc_en": "You make power follow the grid load."
+  },
+  {
+    "zh": "功率微调",
+    "en": "Power Trim",
+    "desc_zh": "对功率做小幅修正。",
+    "desc_en": "You apply a small correction to power."
+  },
+  {
+    "zh": "超功率",
+    "en": "Overpower Event",
+    "desc_zh": "功率意外超出限值。",
+    "desc_en": "The power unexpectedly exceeds its safety limit."
+  },
+  {
+    "zh": "功率平台",
+    "en": "Power Plateau",
+    "desc_zh": "把功率稳在一个平台。",
+    "desc_en": "You hold power steady on a plateau."
+  },
+  {
+    "zh": "功率之眼",
+    "en": "Eye of Power",
+    "desc_zh": "一眼看出功率变化趋势。",
+    "desc_en": "You see the trend of power at a single glance."
+  },
+  {
+    "zh": "平滑调功",
+    "en": "Smooth Regulation",
+    "desc_zh": "让功率变化平滑无波。",
+    "desc_en": "You make power changes smooth and ripple-free."
+  },
+  {
+    "zh": "功率守望",
+    "en": "Power Vigil",
+    "desc_zh": "守着功率曲线度过一班。",
+    "desc_en": "You guard the power curve through a whole shift."
+  },
+  {
+    "zh": "升功率有度",
+    "en": "Measured Rise",
+    "desc_zh": "升功率始终留有余量。",
+    "desc_en": "You always raise power with margin to spare."
+  },
+  {
+    "zh": "功率共振",
+    "en": "Power Resonance",
+    "desc_zh": "警惕功率的共振放大。",
+    "desc_en": "You guard against resonant amplification of power."
+  },
+  {
+    "zh": "降功率",
+    "en": "Power Reduction",
+    "desc_zh": "有序降低反应堆功率。",
+    "desc_en": "You lower reactor power in an orderly way."
+  },
+  {
+    "zh": "功率校准",
+    "en": "Power Calibration",
+    "desc_zh": "校准功率测量通道。",
+    "desc_en": "You calibrate the power measurement channel."
+  },
+  {
+    "zh": "功率掌控",
+    "en": "Master of Power",
+    "desc_zh": "把功率调节得得心应手。",
+    "desc_en": "You regulate power with effortless mastery."
+  },
+  {
+    "zh": "零功率",
+    "en": "Zero Power",
+    "desc_zh": "将功率降至零附近。",
+    "desc_en": "You bring power down to near zero."
+  },
+  {
+    "zh": "功率大师",
+    "en": "Power Master",
+    "desc_zh": "堆芯功率尽在掌握。",
+    "desc_en": "Core power lies entirely within your grasp."
+  },
+  {
+    "zh": "冷停堆",
+    "en": "Cold Shutdown",
+    "desc_zh": "反应堆进入冷停堆状态。",
+    "desc_en": "The reactor enters a cold shutdown state."
+  },
+  {
+    "zh": "热停堆",
+    "en": "Hot Shutdown",
+    "desc_zh": "反应堆维持在热停堆。",
+    "desc_en": "The reactor is held in hot shutdown."
+  },
+  {
+    "zh": "安全停堆",
+    "en": "Safe Shutdown",
+    "desc_zh": "完成一次安全停堆。",
+    "desc_en": "You complete a safe and sound shutdown."
+  },
+  {
+    "zh": "余热排出",
+    "en": "Decay Heat Removal",
+    "desc_zh": "余热被持续排出。",
+    "desc_en": "Decay heat is continuously removed away."
+  },
+  {
+    "zh": "冷却建立",
+    "en": "Cooling Restored",
+    "desc_zh": "冷却系统重新建立。",
+    "desc_en": "Cooling is re-established through the system."
+  },
+  {
+    "zh": "停堆冷却",
+    "en": "Shutdown Cooling",
+    "desc_zh": "停堆冷却回路投入运行。",
+    "desc_en": "The shutdown cooling loop is put into operation."
+  },
+  {
+    "zh": "长期冷却",
+    "en": "Long-Term Cooling",
+    "desc_zh": "保证堆芯长期冷却不中断。",
+    "desc_en": "You ensure long-term cooling never ceases."
+  },
+  {
+    "zh": "安全壳",
+    "en": "Containment Vessel",
+    "desc_zh": "确认安全壳完整密闭。",
+    "desc_en": "You confirm the containment remains intact and sealed."
+  },
+  {
+    "zh": "稳定停堆",
+    "en": "Stable Shutdown",
+    "desc_zh": "停堆后参数保持稳定。",
+    "desc_en": "Parameters remain stable after the shutdown."
+  },
+  {
+    "zh": "冷态",
+    "en": "Cold State",
+    "desc_zh": "堆芯降温到冷态。",
+    "desc_en": "The core cools down to a cold state."
+  },
+  {
+    "zh": "冷却冗余",
+    "en": "Cooling Redundancy",
+    "desc_zh": "冗余冷却随时可投入。",
+    "desc_en": "Redundant cooling stands ready at any moment."
+  },
+  {
+    "zh": "停堆确认",
+    "en": "Shutdown Confirmed",
+    "desc_zh": "确认反应堆确实停稳。",
+    "desc_en": "You confirm the reactor has truly settled down."
+  },
+  {
+    "zh": "余热处理",
+    "en": "Heat Management",
+    "desc_zh": "妥善处理停堆后余热。",
+    "desc_en": "You properly manage the heat after shutdown."
+  },
+  {
+    "zh": "深冷",
+    "en": "Deep Cooling",
+    "desc_zh": "把堆芯冷却到深冷状态。",
+    "desc_en": "You cool the core down to a deeply cold state."
+  },
+  {
+    "zh": "安全屏障",
+    "en": "Safety Barrier",
+    "desc_zh": "守住最后一道安全屏障。",
+    "desc_en": "You guard the very last safety barrier."
+  },
+  {
+    "zh": "冷停守望",
+    "en": "Cold Watch",
+    "desc_zh": "在冷停堆状态下值守。",
+    "desc_en": "You keep watch during cold shutdown."
+  },
+  {
+    "zh": "冷却不停",
+    "en": "Cooling Never Stops",
+    "desc_zh": "冷却一刻也不中断。",
+    "desc_en": "Cooling never stops for a single instant."
+  },
+  {
+    "zh": "停堆后事",
+    "en": "After Shutdown",
+    "desc_zh": "停堆后仍一丝不苟。",
+    "desc_en": "You stay meticulous even after the shutdown."
+  },
+  {
+    "zh": "稳妥停堆",
+    "en": "Careful Shutdown",
+    "desc_zh": "每一步停堆都稳妥有序。",
+    "desc_en": "Every step of the shutdown is careful and orderly."
+  },
+  {
+    "zh": "冷堆之心",
+    "en": "Heart of Cold Core",
+    "desc_zh": "让堆芯安静地冷却。",
+    "desc_en": "You let the core cool off quietly."
+  },
+  {
+    "zh": "备用冷却",
+    "en": "Backup Cooling",
+    "desc_zh": "备用冷却成功接管。",
+    "desc_en": "The backup cooling system successfully takes over."
+  },
+  {
+    "zh": "停堆常态",
+    "en": "Shutdown Norm",
+    "desc_zh": "把停堆当成家常便饭。",
+    "desc_en": "Shutdown becomes a routine, ordinary affair."
+  },
+  {
+    "zh": "余热无虞",
+    "en": "Heat No More",
+    "desc_zh": "余热再不构成威胁。",
+    "desc_en": "Decay heat no longer poses any threat."
+  },
+  {
+    "zh": "安眠堆芯",
+    "en": "Sleeping Core",
+    "desc_zh": "堆芯在冷却中安睡。",
+    "desc_en": "The core sleeps peacefully as it cools."
+  },
+  {
+    "zh": "熔毁边缘",
+    "en": "Edge of Meltdown",
+    "desc_zh": "堆芯逼近熔毁的边缘。",
+    "desc_en": "The core edges toward the brink of meltdown."
+  },
+  {
+    "zh": "千钧一发",
+    "en": "Hair's Breadth",
+    "desc_zh": "在最后一刻避免灾难。",
+    "desc_en": "You avert disaster at the very last moment."
+  },
+  {
+    "zh": "险境回天",
+    "en": "Turning the Tide",
+    "desc_zh": "从险境中把堆芯拉回。",
+    "desc_en": "You pull the core back from a perilous state."
+  },
+  {
+    "zh": "包壳告急",
+    "en": "Cladding Emergency",
+    "desc_zh": "燃料包壳发出告急信号。",
+    "desc_en": "The fuel cladding sends out an emergency signal."
+  },
+  {
+    "zh": "堆芯裸露",
+    "en": "Exposed Core",
+    "desc_zh": "冷却剂流失堆芯裸露。",
+    "desc_en": "Coolant is lost and the core lies exposed."
+  },
+  {
+    "zh": "灾难边缘",
+    "en": "Brink of Disaster",
+    "desc_zh": "站在灾难的门槛上。",
+    "desc_en": "You stand right on the threshold of disaster."
+  },
+  {
+    "zh": "死里逃生",
+    "en": "Narrow Escape",
+    "desc_zh": "惊险避开熔毁结局。",
+    "desc_en": "You narrowly escape a meltdown outcome."
+  },
+  {
+    "zh": "熔断临界",
+    "en": "Fusion Threshold",
+    "desc_zh": "温度触及燃料熔化阈值。",
+    "desc_en": "Temperature touches the fuel fusion threshold."
+  },
+  {
+    "zh": "险中求稳",
+    "en": "Stability From Peril",
+    "desc_zh": "在险境中稳住堆芯。",
+    "desc_en": "You stabilize the core amid great peril."
+  },
+  {
+    "zh": "石墨燃烧",
+    "en": "Graphite Fire",
+    "desc_zh": "面对石墨燃烧的险情。",
+    "desc_en": "You face the peril of burning graphite."
+  },
+  {
+    "zh": "堆芯告急",
+    "en": "Core Emergency",
+    "desc_zh": "堆芯发出最高级警报。",
+    "desc_en": "The core raises its highest level alarm."
+  },
+  {
+    "zh": "挽狂澜",
+    "en": "Stemming the Tide",
+    "desc_zh": "力挽狂澜避免堆芯熔化。",
+    "desc_en": "You stem the tide to prevent the core from melting."
+  },
+  {
+    "zh": "极限边缘",
+    "en": "The Extreme Edge",
+    "desc_zh": "把堆芯推到极限又拉回。",
+    "desc_en": "You push the core to the limit and pull it back."
+  },
+  {
+    "zh": "熔影",
+    "en": "Melting Shadow",
+    "desc_zh": "熔毁的阴影掠过控制室。",
+    "desc_en": "The shadow of meltdown sweeps the control room."
+  },
+  {
+    "zh": "险胜",
+    "en": "Perilous Victory",
+    "desc_zh": "以极小代价赢下这场险情。",
+    "desc_en": "You win this perilous battle at a tiny cost."
+  },
+  {
+    "zh": "深渊回望",
+    "en": "Looking From Abyss",
+    "desc_zh": "从熔毁深渊边缘回头。",
+    "desc_en": "You look back from the very edge of the abyss."
+  },
+  {
+    "zh": "守卫链",
+    "en": "Watch Chain",
+    "desc_zh": "保护链上的一环被触发。",
+    "desc_en": "One link of the protection chain is triggered."
+  },
+  {
+    "zh": "守护规则",
+    "en": "Watch Rule",
+    "desc_zh": "建立一条新的看守规则。",
+    "desc_en": "You establish a new watch rule."
+  },
+  {
+    "zh": "阈值触发",
+    "en": "Threshold Trigger",
+    "desc_zh": "参数越过阈值触发动作。",
+    "desc_en": "A parameter crosses the threshold and triggers an action."
+  },
+  {
+    "zh": "联动",
+    "en": "Safety Interlock",
+    "desc_zh": "让两个系统联动起来。",
+    "desc_en": "You link two systems together in an interlock."
+  },
+  {
+    "zh": "自动停堆",
+    "en": "Auto Scram",
+    "desc_zh": "保护系统自动执行停堆。",
+    "desc_en": "The protection system executes an automatic scram."
+  },
+  {
+    "zh": "哨兵",
+    "en": "Silent Sentinel",
+    "desc_zh": "布置一个不知疲倦的哨兵。",
+    "desc_en": "You place a tireless sentinel on duty."
+  },
+  {
+    "zh": "联锁保护",
+    "en": "Interlock Guard",
+    "desc_zh": "联锁阻止了危险操作。",
+    "desc_en": "An interlock prevents a dangerous operation."
+  },
+  {
+    "zh": "阈值设定",
+    "en": "Setting Threshold",
+    "desc_zh": "为参数设定安全阈值。",
+    "desc_en": "You set a safe threshold for a parameter."
+  },
+  {
+    "zh": "看门狗",
+    "en": "Watchdog Timer",
+    "desc_zh": "看门狗盯住每一个读数。",
+    "desc_en": "A watchdog keeps its eye on every reading."
+  },
+  {
+    "zh": "自动动作",
+    "en": "Auto Action",
+    "desc_zh": "让保护动作自动执行。",
+    "desc_en": "You let protective actions execute automatically."
+  },
+  {
+    "zh": "链条反应",
+    "en": "Chain of Guards",
+    "desc_zh": "一条守卫规则接连触发。",
+    "desc_en": "One watch rule triggers another in a chain."
+  },
+  {
+    "zh": "守护之眼",
+    "en": "Guardian Eye",
+    "desc_zh": "系统替你盯着堆芯。",
+    "desc_en": "The system watches the core on your behalf."
+  },
+  {
+    "zh": "规则编织",
+    "en": "Weaving Rules",
+    "desc_zh": "编织一张细密的守护网。",
+    "desc_en": "You weave a fine net of protective rules."
+  },
+  {
+    "zh": "无声守卫",
+    "en": "Silent Guard",
+    "desc_zh": "保护链在无声中运行。",
+    "desc_en": "The protection chain runs in total silence."
+  },
+  {
+    "zh": "越界即动",
+    "en": "Trigger on Breach",
+    "desc_zh": "参数一越界就动作。",
+    "desc_en": "Action fires the instant a parameter breaches."
+  },
+  {
+    "zh": "联动矩阵",
+    "en": "Interlock Matrix",
+    "desc_zh": "建立成体系的联动矩阵。",
+    "desc_en": "You build a full interlock matrix."
+  },
+  {
+    "zh": "阈值守望",
+    "en": "Threshold Watch",
+    "desc_zh": "守着阈值参数不放松。",
+    "desc_en": "You watch threshold parameters without relaxing."
+  },
+  {
+    "zh": "自动响应",
+    "en": "Auto Response",
+    "desc_zh": "系统自动响应异常。",
+    "desc_en": "The system automatically responds to an anomaly."
+  },
+  {
+    "zh": "守护网",
+    "en": "Safety Net",
+    "desc_zh": "让保护规则织成安全网。",
+    "desc_en": "You weave protective rules into a safety net."
+  },
+  {
+    "zh": "铁律",
+    "en": "Iron Rule",
+    "desc_zh": "一条不可违背的守护铁律。",
+    "desc_en": "An iron rule that cannot be broken."
+  },
+  {
+    "zh": "联锁生效",
+    "en": "Interlock Engaged",
+    "desc_zh": "联锁成功阻止误操作。",
+    "desc_en": "The interlock successfully blocks a wrong action."
+  },
+  {
+    "zh": "守卫长",
+    "en": "Chief Sentinel",
+    "desc_zh": "统领一整套保护链。",
+    "desc_en": "You command a whole chain of sentinels."
+  },
+  {
+    "zh": "预判触发",
+    "en": "Predictive Trigger",
+    "desc_zh": "在越界前提前触发动作。",
+    "desc_en": "Action triggers before the limit is even breached."
+  },
+  {
+    "zh": "规则之魂",
+    "en": "Soul of Rules",
+    "desc_zh": "保护链成为控制室的灵魂。",
+    "desc_en": "The protection chain becomes the soul of the control room."
+  },
+  {
+    "zh": "全域守护",
+    "en": "Total Guard",
+    "desc_zh": "每个关键参数都有守卫。",
+    "desc_en": "Every critical parameter has its own guard."
+  },
+  {
+    "zh": "最后守卫",
+    "en": "Last Guardian",
+    "desc_zh": "最后一道保护规则守住安全。",
+    "desc_en": "The final protective rule holds safety together."
+  }
+]
