@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flux_rising",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flat_flux.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flat_flux.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
