@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_observation",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.stroke_by_stroke.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.stroke_by_stroke.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
