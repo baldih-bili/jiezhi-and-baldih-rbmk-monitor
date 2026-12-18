@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_intrusion_alert",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.trace_analysis.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.trace_analysis.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
