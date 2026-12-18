@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:primary_backup_link",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.dimensional_bridge.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.dimensional_bridge.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
