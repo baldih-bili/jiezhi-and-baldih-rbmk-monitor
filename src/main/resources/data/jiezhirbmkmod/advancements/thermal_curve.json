@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:between_hot_and_cold",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.thermal_curve.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.thermal_curve.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
