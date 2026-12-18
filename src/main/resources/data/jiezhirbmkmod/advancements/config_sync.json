@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:copy_matrix",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.config_sync.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.config_sync.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
