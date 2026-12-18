@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:blade_of_veto",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.veto_coalition.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.veto_coalition.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
