@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_scram",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.scram_station.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.scram_station.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
