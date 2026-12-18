@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:thousand_tapes",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.time_capsule.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.time_capsule.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
