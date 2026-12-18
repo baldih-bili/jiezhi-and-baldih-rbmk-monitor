@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:temporary_pass",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.seal_bearer.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.seal_bearer.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
