@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_clairvoyance",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.thousand_lines_read.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.thousand_lines_read.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
