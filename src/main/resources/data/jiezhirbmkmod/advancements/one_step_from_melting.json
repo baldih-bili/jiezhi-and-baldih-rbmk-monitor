@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_like_furnace",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.one_step_from_melting.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.one_step_from_melting.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
