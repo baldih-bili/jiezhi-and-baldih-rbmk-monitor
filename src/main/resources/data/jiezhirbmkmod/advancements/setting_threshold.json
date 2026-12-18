@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:safety_interlock",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.setting_threshold.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.setting_threshold.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
