@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:midnight_audit",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.silent_trace.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.silent_trace.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
