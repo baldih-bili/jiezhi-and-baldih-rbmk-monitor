@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:seal_as_evidence",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.one_by_one.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.one_by_one.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
