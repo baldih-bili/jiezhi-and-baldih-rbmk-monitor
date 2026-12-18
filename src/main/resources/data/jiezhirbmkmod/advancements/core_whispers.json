@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:watch_begins",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.core_whispers.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.core_whispers.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
