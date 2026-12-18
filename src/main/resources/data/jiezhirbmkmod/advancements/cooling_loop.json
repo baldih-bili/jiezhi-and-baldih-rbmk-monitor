@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:temperature_delta",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.cooling_loop.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.cooling_loop.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
