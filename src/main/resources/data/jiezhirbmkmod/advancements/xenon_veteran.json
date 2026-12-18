@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:withdraw_past_xenon",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_veteran.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_veteran.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
