@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:poison_warning",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.law_of_xenon_decay.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.law_of_xenon_decay.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
