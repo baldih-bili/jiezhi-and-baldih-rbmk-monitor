@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_heat_in_hand",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.readout_companion.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.readout_companion.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
