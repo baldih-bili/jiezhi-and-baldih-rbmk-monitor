@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:trace_analysis",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.override_blocked.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.override_blocked.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
