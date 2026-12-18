@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:faint_room_light",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.static_subsides.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.static_subsides.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
