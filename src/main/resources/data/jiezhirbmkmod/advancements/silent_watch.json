@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:alarm_record",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.silent_watch.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.silent_watch.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
