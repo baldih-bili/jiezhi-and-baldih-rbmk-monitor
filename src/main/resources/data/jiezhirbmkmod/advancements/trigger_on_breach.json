@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:chain_of_guards",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_alarm_light"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.trigger_on_breach.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.trigger_on_breach.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
