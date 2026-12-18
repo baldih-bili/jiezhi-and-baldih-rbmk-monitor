@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:day_and_night",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.night_keeper.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.night_keeper.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
