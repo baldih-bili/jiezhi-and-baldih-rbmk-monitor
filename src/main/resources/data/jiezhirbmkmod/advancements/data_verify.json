@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:double_backup",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.data_verify.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.data_verify.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
