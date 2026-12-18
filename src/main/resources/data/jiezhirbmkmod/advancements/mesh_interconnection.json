@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:bidirectional_flow",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.mesh_interconnection.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.mesh_interconnection.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
