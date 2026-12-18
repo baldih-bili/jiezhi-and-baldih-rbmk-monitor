@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:world_in_a_card",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.replicate_all.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.replicate_all.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
