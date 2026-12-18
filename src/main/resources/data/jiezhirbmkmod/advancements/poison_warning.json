@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:full_concentration_view",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.poison_warning.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.poison_warning.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
