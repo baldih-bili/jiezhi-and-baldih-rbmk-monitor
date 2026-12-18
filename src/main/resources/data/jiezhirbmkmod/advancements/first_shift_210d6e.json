@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:evidence_of_rewind",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_shift_210d6e.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_shift_210d6e.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
