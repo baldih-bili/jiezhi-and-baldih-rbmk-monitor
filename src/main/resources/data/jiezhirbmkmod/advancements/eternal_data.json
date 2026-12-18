@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:lord_of_criticality",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.eternal_data.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.eternal_data.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
