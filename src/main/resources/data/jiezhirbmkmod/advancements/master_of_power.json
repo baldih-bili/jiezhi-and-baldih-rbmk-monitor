@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:measured_rise",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.master_of_power.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.master_of_power.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
