@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:emergency_halt",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.before_meltdown.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.before_meltdown.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
