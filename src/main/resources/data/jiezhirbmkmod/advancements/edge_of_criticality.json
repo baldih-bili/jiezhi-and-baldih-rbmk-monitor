@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flux_tide",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.edge_of_criticality.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.edge_of_criticality.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
