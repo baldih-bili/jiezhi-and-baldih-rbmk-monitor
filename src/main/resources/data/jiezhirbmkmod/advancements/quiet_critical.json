@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flux_readback",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.quiet_critical.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.quiet_critical.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
