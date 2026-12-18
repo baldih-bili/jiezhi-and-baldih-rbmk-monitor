@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:watch_chain",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.auto_scram.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.auto_scram.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
