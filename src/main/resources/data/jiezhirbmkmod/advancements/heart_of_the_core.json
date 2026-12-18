@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:point_by_point",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.heart_of_the_core.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.heart_of_the_core.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
