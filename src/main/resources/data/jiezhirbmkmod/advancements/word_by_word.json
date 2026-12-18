@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:log_backup",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.word_by_word.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.word_by_word.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
