@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:twin_signers",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_core_swap.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_core_swap.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
