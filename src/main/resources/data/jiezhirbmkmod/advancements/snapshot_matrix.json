@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:data_forged",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.snapshot_matrix.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.snapshot_matrix.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
