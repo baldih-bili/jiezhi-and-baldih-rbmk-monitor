@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:seal_guardian",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.level_two_station.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.level_two_station.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
