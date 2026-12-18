@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_xenon",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_whispers.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_whispers.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
