@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:audit_trail",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.log_integrity.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.log_integrity.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
