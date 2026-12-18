@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:permission_matrix",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.probation_rights.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.probation_rights.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
