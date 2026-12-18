@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:soul_of_control",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.eye_of_rewind.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.eye_of_rewind.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
