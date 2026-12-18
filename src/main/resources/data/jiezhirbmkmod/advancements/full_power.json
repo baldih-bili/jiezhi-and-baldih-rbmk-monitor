@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:heart_of_the_boiler",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.full_power.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.full_power.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
