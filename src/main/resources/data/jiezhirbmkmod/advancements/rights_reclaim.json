@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:level_six_hub",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rights_reclaim.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rights_reclaim.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
