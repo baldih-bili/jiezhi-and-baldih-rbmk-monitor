@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:carbon_copy",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.link_heartbeat.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.link_heartbeat.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
