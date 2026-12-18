@@ -93,6 +93,14 @@ public final class ScreenMultiblock {
         if (world == null || pos == null || player == null) {
             return false;
         }
+        // v18.9 成就：初次值班 + 告警即响应（30s 内打开告警屏）
+        try {
+            com.jiezhirbmkmod.dfc.AchievementTracker.onScreenOpen(player);
+            com.jiezhirbmkmod.dfc.AchievementTracker.onScreenOpenAfterAlarm(
+                    player, com.jiezhirbmkmod.dfc.DutyTimeline.lastAlertMs());
+        } catch (Throwable ignore) {
+            // 成就不影响交互
+        }
         ItemStack held = player.getHeldItem(hand);
         if (held != null && held.getItem() instanceof ItemRefreshTuner && player.isSneaking()) {
             // sneak + right-click tunes this screen instead of toggling its power
