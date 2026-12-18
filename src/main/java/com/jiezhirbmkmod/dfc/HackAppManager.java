@@ -194,6 +194,12 @@ public class HackAppManager {
             AuditLog.log(voter.getName(),
                     kind == KIND_WATCH ? "WATCH_VETO" : "HACK_VETO",
                     "id=" + id + " applicant=" + applicantName);
+            // v18.9 成就"否决者"
+            try {
+                AchievementTracker.onVeto(voter);
+            } catch (Throwable ignore) {
+                // 成就不影响审批
+            }
             finish(server, false, msg("veto", voter.getName()));
             return;
         }
