@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:insertion_stabilizes",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rods_drop_true.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rods_drop_true.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
