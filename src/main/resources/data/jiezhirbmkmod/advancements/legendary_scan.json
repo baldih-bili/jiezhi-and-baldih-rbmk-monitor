@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:holographic_imaging",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.legendary_scan.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.legendary_scan.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
