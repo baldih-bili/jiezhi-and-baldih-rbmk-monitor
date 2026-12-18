@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:steam_mastery",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.low_power.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.low_power.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
