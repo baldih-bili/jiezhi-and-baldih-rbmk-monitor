@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:data_vigil",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.core_pulse_chart.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.core_pulse_chart.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
