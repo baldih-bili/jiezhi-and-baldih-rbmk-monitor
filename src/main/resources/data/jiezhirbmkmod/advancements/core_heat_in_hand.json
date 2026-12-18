@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_pulse",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.core_heat_in_hand.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.core_heat_in_hand.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
