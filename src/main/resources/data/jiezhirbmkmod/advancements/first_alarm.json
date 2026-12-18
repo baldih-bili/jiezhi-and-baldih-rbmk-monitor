@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rod_vigil",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_alarm.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_alarm.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
