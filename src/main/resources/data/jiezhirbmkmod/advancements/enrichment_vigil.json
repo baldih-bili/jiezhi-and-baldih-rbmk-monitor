@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:enrichment_balance",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.enrichment_vigil.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.enrichment_vigil.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
