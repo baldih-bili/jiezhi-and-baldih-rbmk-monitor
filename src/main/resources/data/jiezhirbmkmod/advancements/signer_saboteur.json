@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:intrusion_located",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_saboteur.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_saboteur.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
