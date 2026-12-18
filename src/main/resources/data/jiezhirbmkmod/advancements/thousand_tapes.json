@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:tape_puzzle",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.thousand_tapes.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.thousand_tapes.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
