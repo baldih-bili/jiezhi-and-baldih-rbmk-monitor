@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:waveform_recurrence",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.master_of_sequence.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.master_of_sequence.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
