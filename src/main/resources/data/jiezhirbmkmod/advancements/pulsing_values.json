@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:numbers_in_core",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.pulsing_values.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.pulsing_values.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
