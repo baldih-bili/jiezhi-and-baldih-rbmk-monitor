@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:total_curfew",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.gate_reset.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.gate_reset.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
