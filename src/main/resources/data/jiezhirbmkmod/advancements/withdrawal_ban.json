@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:fine_rod_tuning",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.withdrawal_ban.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.withdrawal_ban.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
