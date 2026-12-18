@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signed_receipt",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.badge_renewal.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.badge_renewal.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
