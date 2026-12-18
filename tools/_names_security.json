@@ -1,0 +1,1682 @@
+[
+  {
+    "zh": "第一张工牌",
+    "en": "First Badge",
+    "desc_zh": "亲手签发第一张操作员工牌",
+    "desc_en": "Issued your first operator badge by hand."
+  },
+  {
+    "zh": "钢印初落",
+    "en": "First Steel Stamp",
+    "desc_zh": "首次在工牌上按下冰冷钢印",
+    "desc_en": "Pressed the cold steel seal on a badge first."
+  },
+  {
+    "zh": "门禁初开",
+    "en": "First Gate Opens",
+    "desc_zh": "为新员工开通第一道门禁",
+    "desc_en": "Opened the first access gate for a new hire."
+  },
+  {
+    "zh": "值班准入",
+    "en": "Shift Admittance",
+    "desc_zh": "准许一名新人进入值班序列",
+    "desc_en": "Admitted a newcomer into the duty rotation."
+  },
+  {
+    "zh": "名牌入册",
+    "en": "Nameplate Recorded",
+    "desc_zh": "将新工牌登记进入权限名册",
+    "desc_en": "Entered a new badge into the permission roster."
+  },
+  {
+    "zh": "临时通行证",
+    "en": "Temporary Pass",
+    "desc_zh": "签发一张短效临时通行证",
+    "desc_en": "Issued a short-lived temporary access pass."
+  },
+  {
+    "zh": "铜印签发",
+    "en": "Copper Seal Signing",
+    "desc_zh": "用铜印签发一枚初级工牌",
+    "desc_en": "Signed a junior badge with the copper seal."
+  },
+  {
+    "zh": "授权之始",
+    "en": "Dawn Of Authorization",
+    "desc_zh": "建立起第一道授权流程",
+    "desc_en": "Established the very first authorization workflow."
+  },
+  {
+    "zh": "签发学徒",
+    "en": "Issuance Apprentice",
+    "desc_zh": "累计签发十张操作工牌",
+    "desc_en": "Issued ten operator badges in total."
+  },
+  {
+    "zh": "印章持有者",
+    "en": "Seal Bearer",
+    "desc_zh": "取得签发印章的持有资格",
+    "desc_en": "Gained eligibility to hold the issuing seal."
+  },
+  {
+    "zh": "名牌工匠",
+    "en": "Nameplate Artisan",
+    "desc_zh": "精心签发满一百张工牌",
+    "desc_en": "Carefully signed a full hundred badges."
+  },
+  {
+    "zh": "领班签发",
+    "en": "Foreman Signing",
+    "desc_zh": "以领班权限签发工牌",
+    "desc_en": "Signed badges with a foreman's authority."
+  },
+  {
+    "zh": "白纸黑字",
+    "en": "Black And White",
+    "desc_zh": "完成一张毫无涂改的登记",
+    "desc_en": "Completed a registration with no alterations."
+  },
+  {
+    "zh": "试点授权",
+    "en": "Pilot Authorization",
+    "desc_zh": "为试点岗位授予操作权",
+    "desc_en": "Granted operating rights to a pilot post."
+  },
+  {
+    "zh": "首枚银章",
+    "en": "First Silver Seal",
+    "desc_zh": "签下第一枚银质高级工牌",
+    "desc_en": "Signed the first silver senior badge."
+  },
+  {
+    "zh": "通行有据",
+    "en": "Documented Passage",
+    "desc_zh": "每次放行都留有签发依据",
+    "desc_en": "Every clearance carries an issuance record."
+  },
+  {
+    "zh": "签发流水线",
+    "en": "Issuance Line",
+    "desc_zh": "连续签发五十张工牌无差错",
+    "desc_en": "Signed fifty badges straight without error."
+  },
+  {
+    "zh": "初授密钥",
+    "en": "First Key Grant",
+    "desc_zh": "第一次把通行密钥交到手",
+    "desc_en": "Handed a pass key to someone first."
+  },
+  {
+    "zh": "名牌保管人",
+    "en": "Badge Custodian",
+    "desc_zh": "负责保管整柜空白工牌",
+    "desc_en": "Responsible for a whole cabinet of blank badges."
+  },
+  {
+    "zh": "准入许可",
+    "en": "Admission Permit",
+    "desc_zh": "为访客签发一次准入许可",
+    "desc_en": "Issued a one-time admission permit for a visitor."
+  },
+  {
+    "zh": "双章核对",
+    "en": "Dual Seal Check",
+    "desc_zh": "用双章核对后才签发工牌",
+    "desc_en": "Verified with dual seals before issuing a badge."
+  },
+  {
+    "zh": "签发老手",
+    "en": "Seasoned Signer",
+    "desc_zh": "累计签发五百张工牌",
+    "desc_en": "Issued five hundred badges in total."
+  },
+  {
+    "zh": "首席签发",
+    "en": "Chief Issuer",
+    "desc_zh": "成为首席工牌签发官",
+    "desc_en": "Became the chief badge issuing officer."
+  },
+  {
+    "zh": "钢印为凭",
+    "en": "Seal As Evidence",
+    "desc_zh": "仅凭钢印确认工牌有效",
+    "desc_en": "Confirmed badge validity by seal alone."
+  },
+  {
+    "zh": "初次建档",
+    "en": "First File Opened",
+    "desc_zh": "为一名员工建立权限档案",
+    "desc_en": "Opened a permission file for an employee."
+  },
+  {
+    "zh": "名牌审批",
+    "en": "Badge Approval",
+    "desc_zh": "审批通过一张工牌申请",
+    "desc_en": "Approved a newly submitted badge application."
+  },
+  {
+    "zh": "印章交接",
+    "en": "Seal Handover",
+    "desc_zh": "完成签发印章的正式交接",
+    "desc_en": "Completed a formal handover of the issuing seal."
+  },
+  {
+    "zh": "逐人签发",
+    "en": "One By One",
+    "desc_zh": "逐一为每名值班员签发",
+    "desc_en": "Signed for every duty operator one by one."
+  },
+  {
+    "zh": "见证签发",
+    "en": "Witnessed Signing",
+    "desc_zh": "在见证人前签发工牌",
+    "desc_en": "Signed a badge before a witness."
+  },
+  {
+    "zh": "空白工牌",
+    "en": "Blank Badge",
+    "desc_zh": "保管一枚尚未签发的空白牌",
+    "desc_en": "Held a single unsigned blank badge."
+  },
+  {
+    "zh": "首日上岗",
+    "en": "First Day On Duty",
+    "desc_zh": "上岗首日完成工牌签发",
+    "desc_en": "Completed badge issuing on day one."
+  },
+  {
+    "zh": "权限下发",
+    "en": "Rights Dispatch",
+    "desc_zh": "向下级岗位下发操作权限",
+    "desc_en": "Dispatched operating rights to a junior post."
+  },
+  {
+    "zh": "签发记录员",
+    "en": "Issuance Recorder",
+    "desc_zh": "记录下每一张工牌去向",
+    "desc_en": "Logged the destination of every badge."
+  },
+  {
+    "zh": "银印权威",
+    "en": "Silver Seal Authority",
+    "desc_zh": "以银印签发高级操作证",
+    "desc_en": "Signed a senior operator cert with silver seal."
+  },
+  {
+    "zh": "工牌满柜",
+    "en": "Rack Of Badges",
+    "desc_zh": "签发工牌堆满整面卡片柜",
+    "desc_en": "Signed enough badges to fill a card rack."
+  },
+  {
+    "zh": "首张主牌",
+    "en": "First Master Badge",
+    "desc_zh": "签发出第一张主控工牌",
+    "desc_en": "Issued the first master control badge."
+  },
+  {
+    "zh": "逐级签发",
+    "en": "Tiered Signing",
+    "desc_zh": "按权限等级逐级签发工牌",
+    "desc_en": "Signed badges tier by permission level."
+  },
+  {
+    "zh": "签发誓言",
+    "en": "Issuer's Oath",
+    "desc_zh": "立下不滥发工牌的誓言",
+    "desc_en": "Swore never to issue badges abusively."
+  },
+  {
+    "zh": "名牌溯源",
+    "en": "Badge Traceability",
+    "desc_zh": "每张工牌都能追溯到签发人",
+    "desc_en": "Every badge traces back to its signer."
+  },
+  {
+    "zh": "签发大家",
+    "en": "Master Issuer",
+    "desc_zh": "签发工牌逾千张的大家",
+    "desc_en": "Signed over a thousand badges, a true master."
+  },
+  {
+    "zh": "金印落款",
+    "en": "Gold Seal Signature",
+    "desc_zh": "以金印为特殊工牌落款",
+    "desc_en": "Signed a special badge with the gold seal."
+  },
+  {
+    "zh": "授权签收",
+    "en": "Signed Receipt",
+    "desc_zh": "受益人签收了授权文件",
+    "desc_en": "The beneficiary signed for the authorization."
+  },
+  {
+    "zh": "初建名册",
+    "en": "Roster Founded",
+    "desc_zh": "建立起第一份权限名册",
+    "desc_en": "Founded the very first permission roster."
+  },
+  {
+    "zh": "门卡发放",
+    "en": "Keycard Distribution",
+    "desc_zh": "向全组发放门禁卡片",
+    "desc_en": "Distributed access keycards to the whole team."
+  },
+  {
+    "zh": "签发见证人",
+    "en": "Issuance Witness",
+    "desc_zh": "见证并副署一次签发",
+    "desc_en": "Witnessed and formally countersigned an issuance."
+  },
+  {
+    "zh": "名牌更新",
+    "en": "Badge Renewal",
+    "desc_zh": "为到期工牌办理更新",
+    "desc_en": "Renewed an expiring badge on time."
+  },
+  {
+    "zh": "一牌一人",
+    "en": "One Badge One Person",
+    "desc_zh": "坚持一牌一人从不代签",
+    "desc_en": "Kept one badge per person, never proxy-signed."
+  },
+  {
+    "zh": "签发终章",
+    "en": "Final Signature",
+    "desc_zh": "签发生涯的最后一张牌",
+    "desc_en": "Signed the final badge of a career."
+  },
+  {
+    "zh": "印章守护",
+    "en": "Seal Guardian",
+    "desc_zh": "终身守护签发印章不失",
+    "desc_en": "Guarded the issuing seal lifelong without loss."
+  },
+  {
+    "zh": "传奇签发",
+    "en": "Legendary Issuer",
+    "desc_zh": "成为厂区传颂的签发传奇",
+    "desc_en": "Became a legendary issuer sung across the plant."
+  },
+  {
+    "zh": "一级准入",
+    "en": "Level One Access",
+    "desc_zh": "获得最初级的操作权限",
+    "desc_en": "Gained the most basic operating permission."
+  },
+  {
+    "zh": "权限阶梯",
+    "en": "Permission Ladder",
+    "desc_zh": "首次晋升到更高权限级",
+    "desc_en": "Promoted to a higher permission tier first."
+  },
+  {
+    "zh": "二级上岗",
+    "en": "Level Two Station",
+    "desc_zh": "取得二级岗位操作资格",
+    "desc_en": "Qualified for level two station operation."
+  },
+  {
+    "zh": "权限窥探",
+    "en": "Permission Peek",
+    "desc_zh": "查看了自己完整的权限表",
+    "desc_en": "Viewed your own full permission table."
+  },
+  {
+    "zh": "三级调度",
+    "en": "Level Three Dispatch",
+    "desc_zh": "获得三级调度指挥权限",
+    "desc_en": "Gained full level three dispatch authority."
+  },
+  {
+    "zh": "越级申请",
+    "en": "Override Request",
+    "desc_zh": "提交一次越级权限申请",
+    "desc_en": "Submitted an above-grade permission request form."
+  },
+  {
+    "zh": "权限封顶",
+    "en": "Permission Cap",
+    "desc_zh": "达到系统允许的最高等级",
+    "desc_en": "Reached the highest tier the system allows."
+  },
+  {
+    "zh": "只读视角",
+    "en": "Read Only View",
+    "desc_zh": "仅获得只读查看的权限",
+    "desc_en": "Received a limited read-only viewing permission."
+  },
+  {
+    "zh": "四级值守",
+    "en": "Level Four Watch",
+    "desc_zh": "站上四级权限的值守岗位",
+    "desc_en": "Manned a level four permission post."
+  },
+  {
+    "zh": "权限矩阵",
+    "en": "Permission Matrix",
+    "desc_zh": "理清整张权限等级矩阵",
+    "desc_en": "Mapped out the entire permission matrix."
+  },
+  {
+    "zh": "破格提升",
+    "en": "Exceptional Raise",
+    "desc_zh": "被破格提升到高权限级",
+    "desc_en": "Exceptionally raised to a high permission tier."
+  },
+  {
+    "zh": "五级掌控",
+    "en": "Level Five Control",
+    "desc_zh": "掌握五级核心控制权",
+    "desc_en": "Held level five core control authority."
+  },
+  {
+    "zh": "权限审核",
+    "en": "Permission Audit",
+    "desc_zh": "完成一次权限等级复核",
+    "desc_en": "Completed a full permission level review."
+  },
+  {
+    "zh": "见习权限",
+    "en": "Probation Rights",
+    "desc_zh": "以见习身份获得有限权限",
+    "desc_en": "Gained limited rights as a probationer."
+  },
+  {
+    "zh": "权限叠加",
+    "en": "Stacked Rights",
+    "desc_zh": "合法叠加多项操作权限",
+    "desc_en": "Lawfully stacked multiple distinct operating rights."
+  },
+  {
+    "zh": "六级中枢",
+    "en": "Level Six Hub",
+    "desc_zh": "接入六级中枢控制层",
+    "desc_en": "Connected to the level six central layer."
+  },
+  {
+    "zh": "权限边界",
+    "en": "Permission Boundary",
+    "desc_zh": "明确自己权限的边界线",
+    "desc_en": "Understood the boundary of your own rights."
+  },
+  {
+    "zh": "临时提权",
+    "en": "Temporary Elevation",
+    "desc_zh": "获得一次临时提升的权限",
+    "desc_en": "Gained a temporary elevation of permission."
+  },
+  {
+    "zh": "资深操作员",
+    "en": "Senior Operator",
+    "desc_zh": "晋升为资深操作员等级",
+    "desc_en": "Promoted to the senior operator tier."
+  },
+  {
+    "zh": "权限回收",
+    "en": "Rights Reclaim",
+    "desc_zh": "系统回收了一项多余权限",
+    "desc_en": "The system reclaimed a redundant right."
+  },
+  {
+    "zh": "七级核心",
+    "en": "Level Seven Core",
+    "desc_zh": "进入七级核心授权圈",
+    "desc_en": "Entered the level seven inner circle."
+  },
+  {
+    "zh": "权限地图",
+    "en": "Permission Map",
+    "desc_zh": "绘制出完整的权限地图",
+    "desc_en": "Charted a complete and detailed permission map."
+  },
+  {
+    "zh": "首席权限",
+    "en": "Chief Clearance",
+    "desc_zh": "取得首席级安全许可",
+    "desc_en": "Obtained a full chief-level security clearance."
+  },
+  {
+    "zh": "权限试炼",
+    "en": "Permission Trial",
+    "desc_zh": "通过一次权限升级试炼",
+    "desc_en": "Passed a rigorous permission upgrade trial."
+  },
+  {
+    "zh": "八级密令",
+    "en": "Level Eight Decree",
+    "desc_zh": "持有八级密令的权限",
+    "desc_en": "Held the authority of a level eight decree."
+  },
+  {
+    "zh": "逐级审查",
+    "en": "Tiered Review",
+    "desc_zh": "逐层审查权限授予记录",
+    "desc_en": "Reviewed grant records tier by tier."
+  },
+  {
+    "zh": "权限之巅",
+    "en": "Peak Of Permission",
+    "desc_zh": "站上权限体系的顶点",
+    "desc_en": "Stood at the apex of the permission system."
+  },
+  {
+    "zh": "灰色权限",
+    "en": "Grey Area Rights",
+    "desc_zh": "游走在权限的灰色地带",
+    "desc_en": "Walked the grey area of permissions."
+  },
+  {
+    "zh": "权限继承",
+    "en": "Inherited Rights",
+    "desc_zh": "合法继承上级的权限级",
+    "desc_en": "Lawfully inherited a superior's permission tier."
+  },
+  {
+    "zh": "九级传奇",
+    "en": "Legendary Ninth",
+    "desc_zh": "触及传说中的九级权限",
+    "desc_en": "Touched the legendary ninth permission tier."
+  },
+  {
+    "zh": "权限重构",
+    "en": "Permission Refactor",
+    "desc_zh": "重构了整个权限等级表",
+    "desc_en": "Refactored the entire permission hierarchy table."
+  },
+  {
+    "zh": "终级密钥",
+    "en": "Ultimate Key",
+    "desc_zh": "握有最高等级的访问密钥",
+    "desc_en": "Held the highest-grade system access key."
+  },
+  {
+    "zh": "权限守望",
+    "en": "Permission Watch",
+    "desc_zh": "长期稳定持有高级权限",
+    "desc_en": "Held high permission stably for long."
+  },
+  {
+    "zh": "权限仲裁",
+    "en": "Permission Arbitration",
+    "desc_zh": "仲裁一次权限等级争议",
+    "desc_en": "Arbitrated a heated permission tier dispute."
+  },
+  {
+    "zh": "白名单客",
+    "en": "Whitelist Guest",
+    "desc_zh": "被列入权限白名单",
+    "desc_en": "Placed onto the secure permission whitelist."
+  },
+  {
+    "zh": "权限封存",
+    "en": "Permission Sealed",
+    "desc_zh": "将自己的权限临时封存",
+    "desc_en": "Temporarily sealed all of your own permissions."
+  },
+  {
+    "zh": "权限宗师",
+    "en": "Permission Grandmaster",
+    "desc_zh": "精通所有权限等级规则",
+    "desc_en": "Mastered every single permission tier rule."
+  },
+  {
+    "zh": "权限尽头",
+    "en": "End Of Permission",
+    "desc_zh": "抵达权限体系的尽头",
+    "desc_en": "Reached the very end of the permission system."
+  },
+  {
+    "zh": "初见签发器",
+    "en": "First Signer",
+    "desc_zh": "第一次见并操作签发器",
+    "desc_en": "First saw and operated an issuance device."
+  },
+  {
+    "zh": "签发器启动",
+    "en": "Signer Boot",
+    "desc_zh": "成功启动一台签发器",
+    "desc_en": "Successfully booted up an issuance device."
+  },
+  {
+    "zh": "签发器校准",
+    "en": "Signer Calibration",
+    "desc_zh": "完成签发器的首次校准",
+    "desc_en": "Completed the very first signer calibration."
+  },
+  {
+    "zh": "签发器维护",
+    "en": "Signer Maintenance",
+    "desc_zh": "为签发器做了一次保养",
+    "desc_en": "Performed routine maintenance on a signer."
+  },
+  {
+    "zh": "签发器密钥",
+    "en": "Signer Key",
+    "desc_zh": "为签发器装入专用密钥",
+    "desc_en": "Installed a dedicated key into the signer."
+  },
+  {
+    "zh": "双机签发",
+    "en": "Twin Signers",
+    "desc_zh": "同时运行两台签发器",
+    "desc_en": "Ran two issuance devices at once."
+  },
+  {
+    "zh": "签发器联网",
+    "en": "Signer Online",
+    "desc_zh": "将签发器接入内网",
+    "desc_en": "Connected a signer to the intranet."
+  },
+  {
+    "zh": "签发器自检",
+    "en": "Signer Self Test",
+    "desc_zh": "签发器自检全部通过",
+    "desc_en": "All of the signer self-tests passed."
+  },
+  {
+    "zh": "签发器封条",
+    "en": "Signer Seal",
+    "desc_zh": "为签发器贴上防拆封条",
+    "desc_en": "Affixed a tamper seal to the signer."
+  },
+  {
+    "zh": "签发器换芯",
+    "en": "Signer Core Swap",
+    "desc_zh": "为签发器更换核心模块",
+    "desc_en": "Swapped the core module of a signer."
+  },
+  {
+    "zh": "签发器归档",
+    "en": "Signer Archive",
+    "desc_zh": "将停用签发器归档封存",
+    "desc_en": "Archived and sealed a retired signer."
+  },
+  {
+    "zh": "签发器指纹",
+    "en": "Signer Fingerprint",
+    "desc_zh": "登记签发器的唯一指纹",
+    "desc_en": "Registered the signer's own unique fingerprint."
+  },
+  {
+    "zh": "签发器轮值",
+    "en": "Signer Rotation",
+    "desc_zh": "安排签发器轮流值守",
+    "desc_en": "Arranged signers to rotate on duty."
+  },
+  {
+    "zh": "签发器复位",
+    "en": "Signer Reset",
+    "desc_zh": "将签发器恢复出厂设置",
+    "desc_en": "Restored a signer to factory settings."
+  },
+  {
+    "zh": "签发器并联",
+    "en": "Signer Parallel",
+    "desc_zh": "并联多台签发器提升效率",
+    "desc_en": "Paralleled several signers for greater efficiency."
+  },
+  {
+    "zh": "签发器故障诊断",
+    "en": "Signer Diagnostics",
+    "desc_zh": "诊断并排除签发器故障",
+    "desc_en": "Diagnosed and cleared a signer fault."
+  },
+  {
+    "zh": "签发器密钥轮换",
+    "en": "Signer Key Rotation",
+    "desc_zh": "完成签发器密钥轮换",
+    "desc_en": "Rotated all the signer's encryption keys."
+  },
+  {
+    "zh": "签发器守护者",
+    "en": "Signer Warden",
+    "desc_zh": "长期守护签发器运转",
+    "desc_en": "Long guarded the signer's steady operation."
+  },
+  {
+    "zh": "签发器之心",
+    "en": "Heart Of The Signer",
+    "desc_zh": "把签发器当作职责核心",
+    "desc_en": "Treated the signer as the core of duty."
+  },
+  {
+    "zh": "签发器集群",
+    "en": "Signer Cluster",
+    "desc_zh": "管理一整个签发器集群",
+    "desc_en": "Managed an entire cluster of signers."
+  },
+  {
+    "zh": "签发器断电演练",
+    "en": "Signer Blackout Drill",
+    "desc_zh": "演练签发器断电应急",
+    "desc_en": "Drilled for signer emergency power loss."
+  },
+  {
+    "zh": "签发器版本升级",
+    "en": "Signer Firmware",
+    "desc_zh": "为签发器升级固件版本",
+    "desc_en": "Upgraded a signer's firmware to a new version."
+  },
+  {
+    "zh": "签发器封印",
+    "en": "Signer Imprint",
+    "desc_zh": "签发器盖下权威封印",
+    "desc_en": "The signer pressed its authoritative imprint."
+  },
+  {
+    "zh": "签发器秘钥库",
+    "en": "Signer Vault",
+    "desc_zh": "管理签发器的密钥库",
+    "desc_en": "Managed the signer's secure key vault."
+  },
+  {
+    "zh": "签发器哨兵",
+    "en": "Signer Sentinel",
+    "desc_zh": "签发器全天候值守不离",
+    "desc_en": "The signer stood sentinel around the clock."
+  },
+  {
+    "zh": "签发器传奇",
+    "en": "Legendary Signer",
+    "desc_zh": "让一台签发器名垂厂区",
+    "desc_en": "Made one signer legendary in the plant."
+  },
+  {
+    "zh": "签发器遗嘱",
+    "en": "Signer's Will",
+    "desc_zh": "为签发器留下维护遗嘱",
+    "desc_en": "Left maintenance instructions for the signer."
+  },
+  {
+    "zh": "签发器共鸣",
+    "en": "Signer Resonance",
+    "desc_zh": "让所有签发器同步共鸣",
+    "desc_en": "Synced all signers into perfect resonance."
+  },
+  {
+    "zh": "首张吊销",
+    "en": "First Revocation",
+    "desc_zh": "吊销了第一张操作工牌",
+    "desc_en": "Revoked the very first operator badge."
+  },
+  {
+    "zh": "工牌作废",
+    "en": "Badge Voided",
+    "desc_zh": "将一张工牌标记作废",
+    "desc_en": "Marked the badge in question as void."
+  },
+  {
+    "zh": "门禁封锁",
+    "en": "Gate Lockdown",
+    "desc_zh": "封锁了整区的门禁",
+    "desc_en": "Locked down an entire zone's access."
+  },
+  {
+    "zh": "吊销通知",
+    "en": "Revocation Notice",
+    "desc_zh": "发出工牌吊销通知",
+    "desc_en": "Sent out a badge revocation notice."
+  },
+  {
+    "zh": "权限冻结",
+    "en": "Rights Frozen",
+    "desc_zh": "冻结某人的全部权限",
+    "desc_en": "Froze every single one of someone's permissions."
+  },
+  {
+    "zh": "撤销授权",
+    "en": "Authorization Revoked",
+    "desc_zh": "撤销先前授予的授权",
+    "desc_en": "Revoked a previously granted security authorization."
+  },
+  {
+    "zh": "封锁指令",
+    "en": "Lockdown Order",
+    "desc_zh": "下达一次区域封锁指令",
+    "desc_en": "Issued a formal zone lockdown order."
+  },
+  {
+    "zh": "吊牌归档",
+    "en": "Revoked Archive",
+    "desc_zh": "将吊销工牌归档封存",
+    "desc_en": "Archived the revoked badge safely away."
+  },
+  {
+    "zh": "紧急封锁",
+    "en": "Emergency Lock",
+    "desc_zh": "在紧急情况下封锁系统",
+    "desc_en": "Locked the system in an emergency."
+  },
+  {
+    "zh": "权限剥夺",
+    "en": "Rights Stripped",
+    "desc_zh": "彻底剥夺违规者权限",
+    "desc_en": "Stripped a violator of all rights."
+  },
+  {
+    "zh": "解锁恢复",
+    "en": "Unlock Restore",
+    "desc_zh": "按流程为工牌解锁恢复",
+    "desc_en": "Unlocked and restored a badge by procedure."
+  },
+  {
+    "zh": "吊销见证",
+    "en": "Revocation Witness",
+    "desc_zh": "见证一次工牌吊销过程",
+    "desc_en": "Witnessed the entire badge revocation process."
+  },
+  {
+    "zh": "全区戒严",
+    "en": "Total Curfew",
+    "desc_zh": "对整个厂区实施戒严",
+    "desc_en": "Imposed a curfew over the whole plant."
+  },
+  {
+    "zh": "封条破裂",
+    "en": "Broken Seal",
+    "desc_zh": "发现门禁封条被破坏",
+    "desc_en": "Found an access seal had been broken."
+  },
+  {
+    "zh": "吊销十连",
+    "en": "Ten Revocations",
+    "desc_zh": "累计吊销十张工牌",
+    "desc_en": "Revoked a full ten badges in total."
+  },
+  {
+    "zh": "权限熔断",
+    "en": "Rights Fuse",
+    "desc_zh": "触发权限熔断保护机制",
+    "desc_en": "Triggered the permission fuse safety protection."
+  },
+  {
+    "zh": "门禁归零",
+    "en": "Gate Reset",
+    "desc_zh": "将所有门禁复位归零",
+    "desc_en": "Reset all access gates to zero."
+  },
+  {
+    "zh": "永久吊销",
+    "en": "Permanent Revocation",
+    "desc_zh": "执行永久吊销永不恢复",
+    "desc_en": "Executed a permanent and irreversible revocation."
+  },
+  {
+    "zh": "封锁解除",
+    "en": "Lock Lifted",
+    "desc_zh": "正式解除一次系统封锁",
+    "desc_en": "Formally lifted a full system lockdown."
+  },
+  {
+    "zh": "违规清退",
+    "en": "Violation Expulsion",
+    "desc_zh": "将违规者清退出值班",
+    "desc_en": "Expelled a violator from the shift."
+  },
+  {
+    "zh": "吊销复核",
+    "en": "Revocation Review",
+    "desc_zh": "复核每一次吊销决定",
+    "desc_en": "Reviewed every single revocation decision made."
+  },
+  {
+    "zh": "权限黑名单",
+    "en": "Permission Blacklist",
+    "desc_zh": "将某人列入权限黑名单",
+    "desc_en": "Placed someone on the permission blacklist."
+  },
+  {
+    "zh": "铁门锁闭",
+    "en": "Iron Bolt",
+    "desc_zh": "亲手落下封锁的铁栓",
+    "desc_en": "Drew the iron bolt of lockdown yourself."
+  },
+  {
+    "zh": "静默封锁",
+    "en": "Silent Lockdown",
+    "desc_zh": "不动声色完成一次封锁",
+    "desc_en": "Completed a lockdown without a sound."
+  },
+  {
+    "zh": "吊销风暴",
+    "en": "Revocation Storm",
+    "desc_zh": "一口气吊销大批工牌",
+    "desc_en": "Revoked a great batch of badges at once."
+  },
+  {
+    "zh": "权限封印",
+    "en": "Rights Sealed",
+    "desc_zh": "将危险权限彻底封印",
+    "desc_en": "Sealed away a newly dangerous permission."
+  },
+  {
+    "zh": "解锁密钥",
+    "en": "Unlock Key",
+    "desc_zh": "用专用密钥解除封锁",
+    "desc_en": "Lifted a lockdown with a dedicated key."
+  },
+  {
+    "zh": "吊销传奇",
+    "en": "Revocation Legend",
+    "desc_zh": "以铁面吊销闻名厂区",
+    "desc_en": "Renowned across the plant for iron-faced revocations."
+  },
+  {
+    "zh": "最后的封锁",
+    "en": "Final Lockdown",
+    "desc_zh": "下达生涯最后一次封锁",
+    "desc_en": "Issued the final lockdown of a career."
+  },
+  {
+    "zh": "权限回收者",
+    "en": "Rights Reclaimer",
+    "desc_zh": "专门回收闲置的权限",
+    "desc_en": "Specialized in reclaiming all idle rights."
+  },
+  {
+    "zh": "封锁艺术",
+    "en": "Art Of Lockdown",
+    "desc_zh": "把封锁做得滴水不漏",
+    "desc_en": "Made the lockdown airtight and completely flawless."
+  },
+  {
+    "zh": "一纸吊销",
+    "en": "Single Decree",
+    "desc_zh": "仅一纸文书吊销特权",
+    "desc_en": "Revoked privileges with a single decree."
+  },
+  {
+    "zh": "第一笔日志",
+    "en": "First Log Entry",
+    "desc_zh": "写下审计日志的第一笔",
+    "desc_en": "Placed a first entry onto the audit log."
+  },
+  {
+    "zh": "留痕初现",
+    "en": "First Trace",
+    "desc_zh": "第一次留下操作痕迹",
+    "desc_en": "Left an operation trace for the first time."
+  },
+  {
+    "zh": "审计开启",
+    "en": "Audit Begins",
+    "desc_zh": "开启了审计记录功能",
+    "desc_en": "Enabled the new audit recording feature."
+  },
+  {
+    "zh": "日志归档",
+    "en": "Log Archive",
+    "desc_zh": "把当日日志归档保存",
+    "desc_en": "Archived the day's logs for safekeeping."
+  },
+  {
+    "zh": "逐条留痕",
+    "en": "Every Step Logged",
+    "desc_zh": "每一步操作都留下痕迹",
+    "desc_en": "Every operation left its trace behind."
+  },
+  {
+    "zh": "审计员",
+    "en": "The Auditor",
+    "desc_zh": "成为一名正式审计员",
+    "desc_en": "Became a formally appointed senior auditor."
+  },
+  {
+    "zh": "日志翻阅",
+    "en": "Log Browsing",
+    "desc_zh": "翻阅厚重的历史日志",
+    "desc_en": "Browsed through the thick historical logs."
+  },
+  {
+    "zh": "时间戳",
+    "en": "Time Stamp",
+    "desc_zh": "为每条记录打上时间戳",
+    "desc_en": "Stamped each record with a timestamp."
+  },
+  {
+    "zh": "留痕可查",
+    "en": "Traceable Record",
+    "desc_zh": "确保每条痕迹都可查",
+    "desc_en": "Ensured every trace could be looked up."
+  },
+  {
+    "zh": "日志满册",
+    "en": "Logbook Filled",
+    "desc_zh": "写满一整本审计日志",
+    "desc_en": "Filled an entire thick audit logbook."
+  },
+  {
+    "zh": "深夜审计",
+    "en": "Midnight Audit",
+    "desc_zh": "在深夜完成一次审计",
+    "desc_en": "Completed an audit in the dead of night."
+  },
+  {
+    "zh": "暗档封存",
+    "en": "Dark File Sealed",
+    "desc_zh": "将敏感暗档封存保管",
+    "desc_en": "Sealed away all sensitive dark files."
+  },
+  {
+    "zh": "审计追踪",
+    "en": "Audit Trail",
+    "desc_zh": "顺着审计链追踪到底",
+    "desc_en": "Traced an audit trail to the end."
+  },
+  {
+    "zh": "日志比对",
+    "en": "Log Comparison",
+    "desc_zh": "比对两份日志找出差异",
+    "desc_en": "Compared two logs to spot differences."
+  },
+  {
+    "zh": "留痕无言",
+    "en": "Silent Trace",
+    "desc_zh": "让痕迹替自己无声作证",
+    "desc_en": "Let traces bear silent witness for you."
+  },
+  {
+    "zh": "见证之笔",
+    "en": "Witnessing Pen",
+    "desc_zh": "用记录之笔见证真相",
+    "desc_en": "Witnessed the truth with a recording pen."
+  },
+  {
+    "zh": "日志完整",
+    "en": "Log Integrity",
+    "desc_zh": "保持日志完整无一缺失",
+    "desc_en": "Kept logs intact without a single gap."
+  },
+  {
+    "zh": "审计风暴",
+    "en": "Audit Storm",
+    "desc_zh": "展开一次大规模审计",
+    "desc_en": "Launched a large-scale surprise audit operation."
+  },
+  {
+    "zh": "痕迹清理",
+    "en": "Trace Cleanup",
+    "desc_zh": "合规清理过期操作痕迹",
+    "desc_en": "Lawfully cleaned all expired operation traces."
+  },
+  {
+    "zh": "日志签名",
+    "en": "Log Signature",
+    "desc_zh": "为日志签上审计姓名",
+    "desc_en": "Signed the audit log with your name."
+  },
+  {
+    "zh": "审计铁证",
+    "en": "Ironclad Evidence",
+    "desc_zh": "日志成为无可辩驳铁证",
+    "desc_en": "The logs became irrefutable ironclad evidence."
+  },
+  {
+    "zh": "留痕千里",
+    "en": "Trace Far",
+    "desc_zh": "千里之外的操作也留痕",
+    "desc_en": "Operations far away still leave traces."
+  },
+  {
+    "zh": "日志长河",
+    "en": "River Of Logs",
+    "desc_zh": "累积日志汇成一条长河",
+    "desc_en": "Accumulated logs formed a long river."
+  },
+  {
+    "zh": "审计之眼",
+    "en": "Eye Of Audit",
+    "desc_zh": "练就洞察日志的火眼",
+    "desc_en": "Trained an eye that sees through logs."
+  },
+  {
+    "zh": "暗档解码",
+    "en": "Dark File Decode",
+    "desc_zh": "解开封存暗档的编码",
+    "desc_en": "Decoded an old archived dark file."
+  },
+  {
+    "zh": "日志备份",
+    "en": "Log Backup",
+    "desc_zh": "为关键日志做异地备份",
+    "desc_en": "Made offsite backups of critical logs."
+  },
+  {
+    "zh": "留痕不灭",
+    "en": "Undying Trace",
+    "desc_zh": "让操作痕迹永不磨灭",
+    "desc_en": "Made all the operation traces imperishable."
+  },
+  {
+    "zh": "审计长老",
+    "en": "Audit Elder",
+    "desc_zh": "成为资深的审计长老",
+    "desc_en": "Became an honored elder of audit."
+  },
+  {
+    "zh": "日志溯源",
+    "en": "Log Provenance",
+    "desc_zh": "追溯日志最初来源",
+    "desc_en": "Traced a log to its original source."
+  },
+  {
+    "zh": "逐字核验",
+    "en": "Word By Word",
+    "desc_zh": "逐字核验日志真实性",
+    "desc_en": "Verified log authenticity word by word."
+  },
+  {
+    "zh": "审计封笔",
+    "en": "Audit Final Pen",
+    "desc_zh": "封笔前完成最后审计",
+    "desc_en": "Completed the final audit before retiring the pen."
+  },
+  {
+    "zh": "留痕如山",
+    "en": "Traces Like A Mountain",
+    "desc_zh": "留下的痕迹堆积如山",
+    "desc_en": "Left traces piled high like a mountain."
+  },
+  {
+    "zh": "日志守望",
+    "en": "Log Watch",
+    "desc_zh": "日夜守望审计日志",
+    "desc_en": "Watched over audit logs day and night."
+  },
+  {
+    "zh": "审计传奇",
+    "en": "Audit Legend",
+    "desc_zh": "以缜密审计成为传奇",
+    "desc_en": "Became a legend for meticulous audits."
+  },
+  {
+    "zh": "铁簿记录",
+    "en": "Iron Ledger",
+    "desc_zh": "把一切都记入铁簿",
+    "desc_en": "Recorded everything into the iron ledger."
+  },
+  {
+    "zh": "无声档案",
+    "en": "Silent Archive",
+    "desc_zh": "整理从不示人的档案",
+    "desc_en": "Tended archives never shown to others."
+  },
+  {
+    "zh": "审计委员会",
+    "en": "Audit Committee",
+    "desc_zh": "参与审计委员会工作",
+    "desc_en": "Served on the plant audit committee."
+  },
+  {
+    "zh": "日志终章",
+    "en": "Final Log",
+    "desc_zh": "写下审计生涯终章日志",
+    "desc_en": "Wrote the final log of an audit career."
+  },
+  {
+    "zh": "留痕永续",
+    "en": "Eternal Trace",
+    "desc_zh": "建立可永续留痕机制",
+    "desc_en": "Built a mechanism for eternal tracekeeping."
+  },
+  {
+    "zh": "见证到底",
+    "en": "Witness To The End",
+    "desc_zh": "把每次留痕见证到底",
+    "desc_en": "Witnessed every trace to the very end."
+  },
+  {
+    "zh": "审计之魂",
+    "en": "Soul Of Audit",
+    "desc_zh": "将审计化为本能灵魂",
+    "desc_en": "Made audit the very soul of your work."
+  },
+  {
+    "zh": "日志迷宫",
+    "en": "Log Labyrinth",
+    "desc_zh": "在海量日志中理清迷宫",
+    "desc_en": "Untangled the labyrinth of massive logs."
+  },
+  {
+    "zh": "首设密码",
+    "en": "First Password",
+    "desc_zh": "第一次为自己设置密码",
+    "desc_en": "Set a password for the first time."
+  },
+  {
+    "zh": "安全码启用",
+    "en": "Security Code On",
+    "desc_zh": "启用第一组安全码",
+    "desc_en": "Enabled the very first security code."
+  },
+  {
+    "zh": "密码更换",
+    "en": "Password Change",
+    "desc_zh": "完成一次密码更换",
+    "desc_en": "Completed a routine scheduled password change."
+  },
+  {
+    "zh": "六位安全码",
+    "en": "Six Digit Code",
+    "desc_zh": "设置六位数字安全码",
+    "desc_en": "Set a six-digit numeric security code."
+  },
+  {
+    "zh": "密码强度",
+    "en": "Password Strength",
+    "desc_zh": "设置高强度复杂密码",
+    "desc_en": "Set a strong and complex password."
+  },
+  {
+    "zh": "安全码轮换",
+    "en": "Code Rotation",
+    "desc_zh": "定期轮换安全码防泄漏",
+    "desc_en": "Rotated the security code on a regular basis."
+  },
+  {
+    "zh": "密码保管",
+    "en": "Password Keeping",
+    "desc_zh": "妥善保管密码不外泄",
+    "desc_en": "Kept all passwords safe from leaking out."
+  },
+  {
+    "zh": "动态口令",
+    "en": "One Time Code",
+    "desc_zh": "使用一次性动态口令",
+    "desc_en": "Used a fresh one-time dynamic token."
+  },
+  {
+    "zh": "密码提示",
+    "en": "Password Hint",
+    "desc_zh": "设置一条安全的密码提示",
+    "desc_en": "Set a subtle and secure password hint."
+  },
+  {
+    "zh": "安全码锁定",
+    "en": "Code Locked",
+    "desc_zh": "连续输错后安全码锁定",
+    "desc_en": "Security code locked after repeated errors."
+  },
+  {
+    "zh": "密码破译",
+    "en": "Password Crack",
+    "desc_zh": "在授权下破译测试密码",
+    "desc_en": "Cracked a test password under authorization."
+  },
+  {
+    "zh": "双重验证",
+    "en": "Two Factor",
+    "desc_zh": "开启双重身份验证",
+    "desc_en": "Enabled two-factor authentication for account login."
+  },
+  {
+    "zh": "安全码重置",
+    "en": "Code Reset",
+    "desc_zh": "按流程重置遗忘安全码",
+    "desc_en": "Reset a forgotten code by procedure."
+  },
+  {
+    "zh": "密码封存",
+    "en": "Password Sealed",
+    "desc_zh": "将旧密码封存销毁",
+    "desc_en": "Sealed and destroyed an old password."
+  },
+  {
+    "zh": "密钥短语",
+    "en": "Secret Passphrase",
+    "desc_zh": "改用长密钥短语替代密码",
+    "desc_en": "Switched to a long secret passphrase."
+  },
+  {
+    "zh": "安全码广播",
+    "en": "Code Broadcast",
+    "desc_zh": "安全分发一组临时安全码",
+    "desc_en": "Safely distributed a temporary security code."
+  },
+  {
+    "zh": "密码日志",
+    "en": "Password Log",
+    "desc_zh": "记录密码变更的时间点",
+    "desc_en": "Logged the timestamps of password changes."
+  },
+  {
+    "zh": "安全码隐匿",
+    "en": "Code Hidden",
+    "desc_zh": "把安全码藏进隐秘处",
+    "desc_en": "Hid the security code in a secret place."
+  },
+  {
+    "zh": "密码轮换官",
+    "en": "Rotation Officer",
+    "desc_zh": "负责全组密码轮换",
+    "desc_en": "Responsible for all team-wide password rotation."
+  },
+  {
+    "zh": "硬核密码",
+    "en": "Hardcore Password",
+    "desc_zh": "设置无法破解的硬核密码",
+    "desc_en": "Set a truly unbreakable hardcore password."
+  },
+  {
+    "zh": "安全码校验",
+    "en": "Code Verify",
+    "desc_zh": "逐位校验安全码正确",
+    "desc_en": "Verified a security code digit by digit."
+  },
+  {
+    "zh": "密码错输",
+    "en": "Wrong Password",
+    "desc_zh": "输错密码被系统拒绝",
+    "desc_en": "System rejected a wrong password entry."
+  },
+  {
+    "zh": "安全码传承",
+    "en": "Code Legacy",
+    "desc_zh": "把安全码规则传给后人",
+    "desc_en": "Passed code rules down to successors."
+  },
+  {
+    "zh": "密码学入门",
+    "en": "Crypto Basics",
+    "desc_zh": "掌握基础密码学常识",
+    "desc_en": "Grasped the basics of cryptography knowledge."
+  },
+  {
+    "zh": "安全码之墙",
+    "en": "Wall Of Codes",
+    "desc_zh": "为系统筑起安全码之墙",
+    "desc_en": "Built a wall of security codes for the system."
+  },
+  {
+    "zh": "密码不落",
+    "en": "Never Written Down",
+    "desc_zh": "从不把密码写在纸上",
+    "desc_en": "Never wrote a password down on paper."
+  },
+  {
+    "zh": "安全码终解",
+    "en": "Final Code",
+    "desc_zh": "破解最后一道测试安全码",
+    "desc_en": "Cracked the final test security code."
+  },
+  {
+    "zh": "密码守望者",
+    "en": "Password Warden",
+    "desc_zh": "长期守护密码库不失守",
+    "desc_en": "Long guarded the secret password vault."
+  },
+  {
+    "zh": "安全码传奇",
+    "en": "Legendary Code",
+    "desc_zh": "以安全码守护闻名厂区",
+    "desc_en": "Renowned for guarding with security codes."
+  },
+  {
+    "zh": "密码谜题",
+    "en": "Password Riddle",
+    "desc_zh": "用谜题方式记忆密码",
+    "desc_en": "Memorized complex passwords through clever riddles."
+  },
+  {
+    "zh": "安全码熔断",
+    "en": "Code Fuse",
+    "desc_zh": "安全码错误触发熔断",
+    "desc_en": "Security code errors triggered a fuse."
+  },
+  {
+    "zh": "密钥分持",
+    "en": "Split Key",
+    "desc_zh": "把密钥拆分多人分持",
+    "desc_en": "Split a key among multiple holders."
+  },
+  {
+    "zh": "首次申请攻击",
+    "en": "First Hack Request",
+    "desc_zh": "提交第一份黑客攻击申请",
+    "desc_en": "Submitted the first hacking attack request."
+  },
+  {
+    "zh": "攻击审批",
+    "en": "Attack Approval",
+    "desc_zh": "审批通过一次攻击申请",
+    "desc_en": "Approved a submitted hacking attack request."
+  },
+  {
+    "zh": "攻击投票",
+    "en": "Attack Vote",
+    "desc_zh": "参与一次攻击表决投票",
+    "desc_en": "Cast a vote in an attack decision."
+  },
+  {
+    "zh": "一票否决",
+    "en": "Veto Power",
+    "desc_zh": "行使一次否决权叫停攻击",
+    "desc_en": "Exercised veto to halt an attack."
+  },
+  {
+    "zh": "攻击驳回",
+    "en": "Attack Rejected",
+    "desc_zh": "驳回一次危险的攻击申请",
+    "desc_en": "Rejected a dangerous attack request outright."
+  },
+  {
+    "zh": "全票通过",
+    "en": "Unanimous Pass",
+    "desc_zh": "攻击申请获得全票通过",
+    "desc_en": "The attack request was passed unanimously."
+  },
+  {
+    "zh": "攻击演练",
+    "en": "Attack Drill",
+    "desc_zh": "组织一次模拟攻击演练",
+    "desc_en": "Organized a full simulated attack drill."
+  },
+  {
+    "zh": "白帽申请",
+    "en": "White Hat Request",
+    "desc_zh": "以白帽身份申请渗透测试",
+    "desc_en": "Applied for pentest as a white hat."
+  },
+  {
+    "zh": "攻击批准书",
+    "en": "Attack Warrant",
+    "desc_zh": "签发一份攻击批准文书",
+    "desc_en": "Issued a formally written attack warrant."
+  },
+  {
+    "zh": "投票见证",
+    "en": "Vote Witness",
+    "desc_zh": "见证攻击投票全过程",
+    "desc_en": "Witnessed the whole attack voting process."
+  },
+  {
+    "zh": "否决之刃",
+    "en": "Blade Of Veto",
+    "desc_zh": "以否决之刃挡下攻击",
+    "desc_en": "Blocked an attack with the blade of veto."
+  },
+  {
+    "zh": "攻击网关",
+    "en": "Attack Gateway",
+    "desc_zh": "通过网关提交攻击申请",
+    "desc_en": "Filed an attack request via the gateway."
+  },
+  {
+    "zh": "多数决",
+    "en": "Majority Rule",
+    "desc_zh": "按多数决通过攻击提案",
+    "desc_en": "Passed an attack proposal by majority."
+  },
+  {
+    "zh": "攻击存档",
+    "en": "Attack Archive",
+    "desc_zh": "归档所有攻击申请记录",
+    "desc_en": "Archived all the attack request records."
+  },
+  {
+    "zh": "否决联署",
+    "en": "Veto Coalition",
+    "desc_zh": "联署否决一次攻击行动",
+    "desc_en": "Co-signed a veto of an attack operation."
+  },
+  {
+    "zh": "攻击许可",
+    "en": "Attack Permit",
+    "desc_zh": "拿到限期攻击许可",
+    "desc_en": "Obtained a valid time-limited attack permit."
+  },
+  {
+    "zh": "弃权一票",
+    "en": "Abstain Vote",
+    "desc_zh": "在攻击表决中选择弃权",
+    "desc_en": "Chose to abstain in an attack vote."
+  },
+  {
+    "zh": "攻击复核",
+    "en": "Attack Review",
+    "desc_zh": "复核已批准的攻击申请",
+    "desc_en": "Reviewed an already-approved attack request again."
+  },
+  {
+    "zh": "一锤定音",
+    "en": "Final Say",
+    "desc_zh": "以关键一票决定攻击走向",
+    "desc_en": "Decided an attack's fate with the key vote."
+  },
+  {
+    "zh": "攻击撤回",
+    "en": "Attack Withdrawn",
+    "desc_zh": "主动撤回自己的攻击申请",
+    "desc_en": "Withdrew your own submitted attack request."
+  },
+  {
+    "zh": "否决大师",
+    "en": "Master Of Veto",
+    "desc_zh": "多次否决不当攻击申请",
+    "desc_en": "Repeatedly vetoed all improper attack requests."
+  },
+  {
+    "zh": "攻击委员会",
+    "en": "Attack Committee",
+    "desc_zh": "加入攻击审批委员会",
+    "desc_en": "Joined the plant attack approval committee."
+  },
+  {
+    "zh": "授权反击",
+    "en": "Authorized Counter",
+    "desc_zh": "在授权许可下进行反击演练",
+    "desc_en": "Conducted a fully authorized counterattack drill."
+  },
+  {
+    "zh": "攻击终审",
+    "en": "Final Attack Review",
+    "desc_zh": "完成攻击申请的终审",
+    "desc_en": "Completed the final review of an attack."
+  },
+  {
+    "zh": "投票记录",
+    "en": "Vote Record",
+    "desc_zh": "记录下每一张表决票",
+    "desc_en": "Recorded every single vote that was cast."
+  },
+  {
+    "zh": "攻击传奇",
+    "en": "Attack Legend",
+    "desc_zh": "以精准攻击申请闻名厂区",
+    "desc_en": "Renowned for precise, well-founded attack requests."
+  },
+  {
+    "zh": "否决封印",
+    "en": "Veto Seal",
+    "desc_zh": "用否决权封印攻击提案",
+    "desc_en": "Sealed an attack proposal with veto."
+  },
+  {
+    "zh": "攻守同盟",
+    "en": "Attack Defense Pact",
+    "desc_zh": "促成攻守平衡的同盟",
+    "desc_en": "Forged a pact balancing attack and defense."
+  },
+  {
+    "zh": "攻击倒计时",
+    "en": "Attack Countdown",
+    "desc_zh": "启动攻击前的倒计时",
+    "desc_en": "Started the countdown before an attack."
+  },
+  {
+    "zh": "全权否决",
+    "en": "Absolute Veto",
+    "desc_zh": "拥有不可推翻的否决权",
+    "desc_en": "Held an irrevocable power of veto."
+  },
+  {
+    "zh": "首条入侵警报",
+    "en": "First Intrusion Alert",
+    "desc_zh": "收到第一条入侵检测警报",
+    "desc_en": "Received the first intrusion detection alert."
+  },
+  {
+    "zh": "追踪启动",
+    "en": "Trace Begins",
+    "desc_zh": "第一次运行追踪命令抓痕",
+    "desc_en": "Ran the rbmktrace command for the first time."
+  },
+  {
+    "zh": "抓到痕迹",
+    "en": "Caught A Trace",
+    "desc_zh": "用追踪命令抓到入侵痕迹",
+    "desc_en": "Caught an intrusion trace with rbmktrace."
+  },
+  {
+    "zh": "入侵定位",
+    "en": "Intrusion Located",
+    "desc_zh": "定位到入侵者的位置",
+    "desc_en": "Located the position of an intruder."
+  },
+  {
+    "zh": "痕迹分析",
+    "en": "Trace Analysis",
+    "desc_zh": "分析抓取到的入侵痕迹",
+    "desc_en": "Analyzed all the captured intrusion traces."
+  },
+  {
+    "zh": "警报核实",
+    "en": "Alert Verified",
+    "desc_zh": "核实一条入侵警报真伪",
+    "desc_en": "Verified the truth of an intrusion alert."
+  },
+  {
+    "zh": "防熊成功",
+    "en": "Grief Prevented",
+    "desc_zh": "成功阻止一次恶意破坏",
+    "desc_en": "Successfully prevented an act of griefing."
+  },
+  {
+    "zh": "拆签发器者",
+    "en": "Signer Saboteur",
+    "desc_zh": "阻止他人私自拆除签发器",
+    "desc_en": "Stopped someone from dismantling a signer."
+  },
+  {
+    "zh": "越权拦截",
+    "en": "Override Blocked",
+    "desc_zh": "拦截一次越权查看行为",
+    "desc_en": "Blocked an attempt at unauthorized viewing."
+  },
+  {
+    "zh": "入侵取证",
+    "en": "Intrusion Forensics",
+    "desc_zh": "为入侵事件留下取证",
+    "desc_en": "Gathered forensics for an intrusion event."
+  },
+  {
+    "zh": "痕迹链",
+    "en": "Trace Chain",
+    "desc_zh": "串起一条完整入侵痕迹链",
+    "desc_en": "Linked a complete chain of intrusion traces."
+  },
+  {
+    "zh": "检测网",
+    "en": "Detection Net",
+    "desc_zh": "布下入侵检测天网",
+    "desc_en": "Spread a detection net across the system."
+  },
+  {
+    "zh": "假警报",
+    "en": "False Alarm",
+    "desc_zh": "正确识别出一次假警报",
+    "desc_en": "Correctly identified a false intrusion alarm."
+  },
+  {
+    "zh": "熊孩子克星",
+    "en": "Grief Buster",
+    "desc_zh": "多次挫败恶意熊孩子",
+    "desc_en": "Thwarted the griefers many times over."
+  },
+  {
+    "zh": "入侵溯源",
+    "en": "Intrusion Traced",
+    "desc_zh": "追溯到入侵的源头账号",
+    "desc_en": "Traced an intrusion to its source account."
+  },
+  {
+    "zh": "暗处眼睛",
+    "en": "Eye In The Dark",
+    "desc_zh": "在暗处盯住入侵动向",
+    "desc_en": "Watched intrusion moves from the dark."
+  },
+  {
+    "zh": "检测升级",
+    "en": "Detection Upgrade",
+    "desc_zh": "升级入侵检测规则库",
+    "desc_en": "Upgraded the core intrusion detection ruleset."
+  },
+  {
+    "zh": "痕迹保全",
+    "en": "Trace Preserved",
+    "desc_zh": "完整保全入侵痕迹证据",
+    "desc_en": "Preserved all intrusion trace evidence intact."
+  },
+  {
+    "zh": "阻断入侵",
+    "en": "Intrusion Stopped",
+    "desc_zh": "在入侵造成破坏前阻断",
+    "desc_en": "Blocked an intrusion before damage was done."
+  },
+  {
+    "zh": "越权现形",
+    "en": "Override Exposed",
+    "desc_zh": "让越权查看者当场现形",
+    "desc_en": "Exposed an unauthorized viewer on the spot."
+  },
+  {
+    "zh": "检测哨兵",
+    "en": "Detection Sentinel",
+    "desc_zh": "像哨兵一样守着检测",
+    "desc_en": "Guarded the detection systems like a sentry."
+  },
+  {
+    "zh": "熊迹清理",
+    "en": "Grief Cleanup",
+    "desc_zh": "清理熊孩子留下的破坏",
+    "desc_en": "Cleaned up damage left by griefers."
+  },
+  {
+    "zh": "入侵档案",
+    "en": "Intrusion Dossier",
+    "desc_zh": "建立完整入侵事件档案",
+    "desc_en": "Built a complete intrusion incident dossier."
+  },
+  {
+    "zh": "零日捕获",
+    "en": "Zero Day Catch",
+    "desc_zh": "捕获一次零日入侵尝试",
+    "desc_en": "Caught a rare zero-day intrusion attempt."
+  },
+  {
+    "zh": "天网恢恢",
+    "en": "Net Of Justice",
+    "desc_zh": "让入侵者最终落入法网",
+    "desc_en": "Let the intruder finally fall into the net."
+  },
+  {
+    "zh": "检测之魂",
+    "en": "Soul Of Detection",
+    "desc_zh": "把入侵检测做到极致",
+    "desc_en": "Pushed intrusion detection to its peak."
+  },
+  {
+    "zh": "沉默守望者",
+    "en": "Silent Watcher",
+    "desc_zh": "默默守护从不张扬的守望",
+    "desc_en": "Watched over all silently without ever boasting."
+  },
+  {
+    "zh": "终极防线",
+    "en": "Ultimate Defense",
+    "desc_zh": "成为厂区最后的终极防线",
+    "desc_en": "Became the plant's final, ultimate line of defense."
+  }
+]
