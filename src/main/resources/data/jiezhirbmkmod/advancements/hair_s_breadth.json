@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:shutdown_norm",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.hair_s_breadth.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.hair_s_breadth.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
