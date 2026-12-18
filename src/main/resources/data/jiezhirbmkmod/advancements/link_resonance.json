@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:star_topology",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.link_resonance.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.link_resonance.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
