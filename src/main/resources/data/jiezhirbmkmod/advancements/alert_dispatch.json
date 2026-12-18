@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:message_torrent",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.alert_dispatch.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.alert_dispatch.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
