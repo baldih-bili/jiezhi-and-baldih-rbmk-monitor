@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:audit_elder",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.traces_like_a_mountain.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.traces_like_a_mountain.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
