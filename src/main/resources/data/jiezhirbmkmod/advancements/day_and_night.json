@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:watch_till_dawn",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.day_and_night.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.day_and_night.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
