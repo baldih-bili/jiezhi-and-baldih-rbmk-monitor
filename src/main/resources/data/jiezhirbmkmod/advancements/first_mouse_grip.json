@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:dark_room_brightens",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_mouse_grip.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_mouse_grip.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
