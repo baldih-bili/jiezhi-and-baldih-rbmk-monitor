@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:still_night_glow",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.seasoned_watcher.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.seasoned_watcher.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
