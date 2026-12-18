@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_trace",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.the_auditor.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.the_auditor.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
