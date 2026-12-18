@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rod_lock",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.withdrawal_redline.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.withdrawal_redline.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
