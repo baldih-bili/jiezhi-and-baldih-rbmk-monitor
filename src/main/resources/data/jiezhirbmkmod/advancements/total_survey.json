@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:scan_master",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.total_survey.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.total_survey.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
