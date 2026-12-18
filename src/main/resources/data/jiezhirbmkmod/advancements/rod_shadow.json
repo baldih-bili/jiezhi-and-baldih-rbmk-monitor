@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:xenon_master",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_shadow.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_shadow.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
