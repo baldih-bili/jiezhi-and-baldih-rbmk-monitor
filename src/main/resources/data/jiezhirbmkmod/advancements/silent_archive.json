@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:traces_like_a_mountain",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.silent_archive.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.silent_archive.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
