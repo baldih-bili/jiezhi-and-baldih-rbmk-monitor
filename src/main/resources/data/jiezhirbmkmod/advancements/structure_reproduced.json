@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:scan_puzzle",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.structure_reproduced.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.structure_reproduced.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
