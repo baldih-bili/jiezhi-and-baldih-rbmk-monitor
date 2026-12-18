@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rod_master",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.red_alert.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.red_alert.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
