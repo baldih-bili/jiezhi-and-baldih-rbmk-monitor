@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:instant_deploy",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.card_identical.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.card_identical.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
