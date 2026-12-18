@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:one_click_restore",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.recipe_network.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.recipe_network.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
