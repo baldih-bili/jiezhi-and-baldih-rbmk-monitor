@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:red_switch",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.emergency_rod_drop.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.emergency_rod_drop.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
