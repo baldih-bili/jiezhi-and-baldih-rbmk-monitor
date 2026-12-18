@@ -141,6 +141,9 @@ public class ModNetwork {
                 com.jiezhirbmkmod.network.msg.MessageDutyTimeline.class, 30, Side.SERVER);
         CHANNEL.registerMessage(com.jiezhirbmkmod.network.msg.MessageDutyTimeline.Handler.class,
                 com.jiezhirbmkmod.network.msg.MessageDutyTimeline.class, 31, Side.CLIENT);
+        // v18.9 成就：客户端侧事件（曲线回放）请求服务端授予（32 C→S）
+        CHANNEL.registerMessage(com.jiezhirbmkmod.network.msg.MessageAchievementAward.Handler.class,
+                com.jiezhirbmkmod.network.msg.MessageAchievementAward.class, 32, Side.SERVER);
         // v17.8 瘦身：把散在 RbmkMonitorMod.preInit 的 8..11 收编进来（id 不变）
         CHANNEL.registerMessage(TileRbmkMonitorScreen.AutoScramToggleMessage.Handler.class,
                 TileRbmkMonitorScreen.AutoScramToggleMessage.class, 8, Side.SERVER);
