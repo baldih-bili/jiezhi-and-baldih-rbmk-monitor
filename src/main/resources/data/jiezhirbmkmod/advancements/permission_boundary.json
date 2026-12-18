@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:permission_audit",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_alarm_light"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.permission_boundary.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.permission_boundary.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
