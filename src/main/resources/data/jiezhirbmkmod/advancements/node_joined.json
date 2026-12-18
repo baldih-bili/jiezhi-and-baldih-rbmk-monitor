@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:never_cease",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.node_joined.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.node_joined.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
