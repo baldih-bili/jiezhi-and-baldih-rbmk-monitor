@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:quick_replay",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.tape_library.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.tape_library.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
