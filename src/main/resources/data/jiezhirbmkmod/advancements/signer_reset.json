@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signer_core_swap",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_reset.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_reset.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
