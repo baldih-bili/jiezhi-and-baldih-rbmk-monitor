@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:level_one_access",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.level_three_dispatch.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.level_three_dispatch.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
