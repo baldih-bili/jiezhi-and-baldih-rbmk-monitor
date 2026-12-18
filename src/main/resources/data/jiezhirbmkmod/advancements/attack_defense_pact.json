@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:final_attack_review",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.attack_defense_pact.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.attack_defense_pact.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
