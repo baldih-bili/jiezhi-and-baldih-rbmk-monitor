@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:river_of_logs",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.undying_trace.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.undying_trace.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
