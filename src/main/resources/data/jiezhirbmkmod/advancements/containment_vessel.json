@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:decay_heat_removal",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.containment_vessel.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.containment_vessel.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
