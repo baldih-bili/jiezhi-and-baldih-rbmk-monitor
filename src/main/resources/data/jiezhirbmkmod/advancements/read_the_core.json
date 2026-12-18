@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_checkup",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.read_the_core.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.read_the_core.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
