@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:safe_shutdown",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.emergency_halt.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.emergency_halt.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
