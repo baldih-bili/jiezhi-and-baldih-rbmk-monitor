@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:thermal_inertia",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.core_hotbed.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.core_hotbed.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
