@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_pulse_chart",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rising_heat_alert.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rising_heat_alert.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
