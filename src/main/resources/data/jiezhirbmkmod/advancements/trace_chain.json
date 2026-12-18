@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:grief_prevented",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.trace_chain.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.trace_chain.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
