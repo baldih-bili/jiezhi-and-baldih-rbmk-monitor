@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:all_in_one_screen",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.measured_patrol.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.measured_patrol.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
