@@ -1,0 +1,1682 @@
+[
+  {
+    "zh": "初次链接",
+    "en": "First Link",
+    "desc_zh": "建立第一条跨维度链路通道",
+    "desc_en": "Establish your first cross-dimensional link channel successfully"
+  },
+  {
+    "zh": "链路初始化",
+    "en": "Link Initialized",
+    "desc_zh": "完成链路握手并确认两端都已在线",
+    "desc_en": "Complete the handshake and confirm both endpoints are online"
+  },
+  {
+    "zh": "维度握手",
+    "en": "Dimensional Handshake",
+    "desc_zh": "让两个维度首次成功完成握手",
+    "desc_en": "Let two dimensions complete their first successful handshake together"
+  },
+  {
+    "zh": "双端在线",
+    "en": "Both Ends Online",
+    "desc_zh": "保持链路两端同时在线运行",
+    "desc_en": "Keep both ends of the link running online simultaneously"
+  },
+  {
+    "zh": "链路心跳",
+    "en": "Link Heartbeat",
+    "desc_zh": "监测到链路稳定跳动的心跳",
+    "desc_en": "Detect a steady heartbeat pulsing across the established link"
+  },
+  {
+    "zh": "稳定连接",
+    "en": "Stable Connection",
+    "desc_zh": "链路连续稳定运行一整小时",
+    "desc_en": "Let the link run stably without interruption for a full hour"
+  },
+  {
+    "zh": "跨维信使",
+    "en": "Cross-Dimensional Herald",
+    "desc_zh": "首次通过链路传递一条消息",
+    "desc_en": "Send your first message across the dimensional link successfully"
+  },
+  {
+    "zh": "端点配对",
+    "en": "Endpoint Pairing",
+    "desc_zh": "成功配对两个链路端点并登记",
+    "desc_en": "Pair two link endpoints together and register them correctly"
+  },
+  {
+    "zh": "链路校准",
+    "en": "Link Calibration",
+    "desc_zh": "校准链路使延迟降到最低点",
+    "desc_en": "Calibrate the link until latency drops to its lowest point"
+  },
+  {
+    "zh": "信号同步",
+    "en": "Signal Synchronization",
+    "desc_zh": "让两端信号完全同步一致",
+    "desc_en": "Bring both ends into perfect signal synchronization with each other"
+  },
+  {
+    "zh": "主备链路",
+    "en": "Primary Backup Link",
+    "desc_zh": "同时部署主链路与备用链路",
+    "desc_en": "Deploy both a primary link and a backup link at once"
+  },
+  {
+    "zh": "冗余通道",
+    "en": "Redundant Channel",
+    "desc_zh": "建立一条冗余的备用通道",
+    "desc_en": "Establish a redundant backup channel beside the main one"
+  },
+  {
+    "zh": "链路聚合",
+    "en": "Link Aggregation",
+    "desc_zh": "将多条链路聚合为一条干线",
+    "desc_en": "Aggregate multiple links together into a single fast trunk"
+  },
+  {
+    "zh": "全域互联",
+    "en": "Total Interlink",
+    "desc_zh": "让所有监控点彼此互联起来",
+    "desc_en": "Interlink every monitoring point so that all can reach each other"
+  },
+  {
+    "zh": "维度桥梁",
+    "en": "Dimensional Bridge",
+    "desc_zh": "架起连接两个维度的桥梁",
+    "desc_en": "Build a bridge that connects two separate dimensions together"
+  },
+  {
+    "zh": "链路守望",
+    "en": "Link Watchtower",
+    "desc_zh": "连续监视链路达到一整天",
+    "desc_en": "Watch over the link continuously for an entire day without rest"
+  },
+  {
+    "zh": "长距握手",
+    "en": "Long-Range Handshake",
+    "desc_zh": "完成最远距离的链路握手",
+    "desc_en": "Complete a link handshake across the greatest possible distance"
+  },
+  {
+    "zh": "双向回流",
+    "en": "Bidirectional Flow",
+    "desc_zh": "实现数据在两端之间双向流动",
+    "desc_en": "Make data flow in both directions between the two endpoints"
+  },
+  {
+    "zh": "链路加固",
+    "en": "Link Reinforcement",
+    "desc_zh": "加固链路提升抗干扰的能力",
+    "desc_en": "Reinforce the link to improve its resistance to interference"
+  },
+  {
+    "zh": "量子链路",
+    "en": "Quantum Link",
+    "desc_zh": "建成一条瞬时量子通信链路",
+    "desc_en": "Build a quantum communication link that transfers data instantly"
+  },
+  {
+    "zh": "拓扑成形",
+    "en": "Topology Formed",
+    "desc_zh": "完成中控网络的拓扑搭建",
+    "desc_en": "Finish building the topology of the central control network"
+  },
+  {
+    "zh": "网状互联",
+    "en": "Mesh Interconnection",
+    "desc_zh": "组建网状互联的监控网络",
+    "desc_en": "Form a mesh interconnection across the whole monitoring network"
+  },
+  {
+    "zh": "星型拓扑",
+    "en": "Star Topology",
+    "desc_zh": "以中控为中心搭建星型拓扑",
+    "desc_en": "Build a star topology centered on the main control room"
+  },
+  {
+    "zh": "环形链路",
+    "en": "Ring Link",
+    "desc_zh": "将链路闭合成冗余的环形",
+    "desc_en": "Close the link into a redundant ring for safer communication"
+  },
+  {
+    "zh": "链路矩阵",
+    "en": "Link Matrix",
+    "desc_zh": "构建多维链路组成的矩阵",
+    "desc_en": "Construct a matrix made of many interconnected dimensional links"
+  },
+  {
+    "zh": "跨域路由",
+    "en": "Cross-Domain Routing",
+    "desc_zh": "让消息跨多个维度正确路由",
+    "desc_en": "Route messages correctly across several dimensions at once"
+  },
+  {
+    "zh": "链路共振",
+    "en": "Link Resonance",
+    "desc_zh": "让所有链路同时进入共振",
+    "desc_en": "Bring every link into resonance at the very same moment"
+  },
+  {
+    "zh": "永不断线",
+    "en": "Never Offline",
+    "desc_zh": "链路连续在线整整一个月",
+    "desc_en": "Keep the link online without a single drop for a whole month"
+  },
+  {
+    "zh": "维度干线",
+    "en": "Dimensional Trunk",
+    "desc_zh": "铺设贯穿多维的主干链路",
+    "desc_en": "Lay a trunk link that runs across multiple dimensions"
+  },
+  {
+    "zh": "全域链路",
+    "en": "Global Link",
+    "desc_zh": "覆盖全部区域的链路网络",
+    "desc_en": "Cover every region with a single comprehensive link network"
+  },
+  {
+    "zh": "终极互联",
+    "en": "Ultimate Interlink",
+    "desc_zh": "建成理论上最强的互联体系",
+    "desc_en": "Build the theoretically strongest interconnection system possible"
+  },
+  {
+    "zh": "链路之魂",
+    "en": "Soul of the Link",
+    "desc_zh": "让链路成为中控不灭的灵魂",
+    "desc_en": "Make the link the undying soul of your control room"
+  },
+  {
+    "zh": "万象归一",
+    "en": "All Into One",
+    "desc_zh": "将万千链路汇聚合为一体",
+    "desc_en": "Converge thousands of links into one single unified network"
+  },
+  {
+    "zh": "无界网络",
+    "en": "Boundless Network",
+    "desc_zh": "打造没有边界的通信网络",
+    "desc_en": "Forge a communication network that knows no boundaries at all"
+  },
+  {
+    "zh": "链路传说",
+    "en": "Legendary Link",
+    "desc_zh": "成就一段传世的链路佳话",
+    "desc_en": "Achieve a legendary tale spoken of across every dimension"
+  },
+  {
+    "zh": "首条消息",
+    "en": "First Message",
+    "desc_zh": "发送第一条跨维度文字消息",
+    "desc_en": "Send your first text message across dimensions successfully"
+  },
+  {
+    "zh": "消息抵达",
+    "en": "Message Delivered",
+    "desc_zh": "确认消息成功抵达远端终端",
+    "desc_en": "Confirm a message has reached its remote terminal successfully"
+  },
+  {
+    "zh": "回执确认",
+    "en": "Receipt Confirmed",
+    "desc_zh": "收到远端返回的送达回执",
+    "desc_en": "Receive a delivery receipt returned from the remote end"
+  },
+  {
+    "zh": "广播首响",
+    "en": "First Broadcast",
+    "desc_zh": "首次向全网广播一条通知",
+    "desc_en": "Broadcast a notice to the entire network for the first time"
+  },
+  {
+    "zh": "全域广播",
+    "en": "Global Broadcast",
+    "desc_zh": "一次广播覆盖所有在线终端",
+    "desc_en": "Broadcast once to cover every terminal that is online"
+  },
+  {
+    "zh": "消息接力",
+    "en": "Message Relay",
+    "desc_zh": "让消息经多跳中继传递到远端",
+    "desc_en": "Let a message reach far via multiple relay hops"
+  },
+  {
+    "zh": "密文传送",
+    "en": "Cipher Transmission",
+    "desc_zh": "以加密形式跨维度传送消息",
+    "desc_en": "Transmit messages across dimensions in encrypted form"
+  },
+  {
+    "zh": "群组呼叫",
+    "en": "Group Call",
+    "desc_zh": "同时向一组终端发起呼叫",
+    "desc_en": "Initiate a call to a group of terminals at the same time"
+  },
+  {
+    "zh": "静默送达",
+    "en": "Silent Delivery",
+    "desc_zh": "无提示地悄然送达一条消息",
+    "desc_en": "Deliver a message quietly without any visible notification"
+  },
+  {
+    "zh": "优先级令",
+    "en": "Priority Order",
+    "desc_zh": "发送一条最高优先级的指令",
+    "desc_en": "Send a command carrying the highest priority level available"
+  },
+  {
+    "zh": "消息归档",
+    "en": "Message Archive",
+    "desc_zh": "将往来消息全部归档保存",
+    "desc_en": "Archive every incoming and outgoing message for safekeeping"
+  },
+  {
+    "zh": "跨维回声",
+    "en": "Cross-Dimensional Echo",
+    "desc_zh": "收到自己消息跨越维度的回声",
+    "desc_en": "Hear the echo of your own message across the dimension"
+  },
+  {
+    "zh": "多语播报",
+    "en": "Multilingual Report",
+    "desc_zh": "用多种语言同时播报通知",
+    "desc_en": "Broadcast the same notice in several languages at once"
+  },
+  {
+    "zh": "定时播报",
+    "en": "Scheduled Report",
+    "desc_zh": "设定消息在指定时刻自动播报",
+    "desc_en": "Set a message to broadcast automatically at a chosen time"
+  },
+  {
+    "zh": "消息洪流",
+    "en": "Message Torrent",
+    "desc_zh": "一分钟内发出上百条消息",
+    "desc_en": "Send over a hundred messages within a single minute"
+  },
+  {
+    "zh": "无误传递",
+    "en": "Flawless Delivery",
+    "desc_zh": "连续千条消息无一丢失",
+    "desc_en": "Deliver a thousand messages in a row without any loss"
+  },
+  {
+    "zh": "终末通知",
+    "en": "Final Notice",
+    "desc_zh": "向全网发出最高级别终末通知",
+    "desc_en": "Issue the highest-level final notice to the entire network"
+  },
+  {
+    "zh": "值班交接",
+    "en": "Shift Handover",
+    "desc_zh": "通过消息完成一次值班交接",
+    "desc_en": "Complete a full shift handover through messaging alone"
+  },
+  {
+    "zh": "警报传讯",
+    "en": "Alert Dispatch",
+    "desc_zh": "通过消息网络传达紧急警报",
+    "desc_en": "Convey an urgent alert through the messaging network"
+  },
+  {
+    "zh": "指令回环",
+    "en": "Command Loopback",
+    "desc_zh": "验证指令能完整回环返回",
+    "desc_en": "Verify that a command can loop back completely to origin"
+  },
+  {
+    "zh": "消息矩阵",
+    "en": "Message Matrix",
+    "desc_zh": "构建点对多点的消息矩阵",
+    "desc_en": "Build a point-to-multipoint message matrix across terminals"
+  },
+  {
+    "zh": "量子传讯",
+    "en": "Quantum Dispatch",
+    "desc_zh": "以量子纠缠瞬时传递消息",
+    "desc_en": "Transfer messages instantly through quantum entanglement"
+  },
+  {
+    "zh": "万众同闻",
+    "en": "All Heard Alike",
+    "desc_zh": "让上万终端同时收到消息",
+    "desc_en": "Let thousands of terminals receive a message simultaneously"
+  },
+  {
+    "zh": "永不停播",
+    "en": "Never Cease",
+    "desc_zh": "消息网络连续播报一整天",
+    "desc_en": "Let the message network broadcast without pause all day long"
+  },
+  {
+    "zh": "传讯传奇",
+    "en": "Legend of Dispatches",
+    "desc_zh": "成为跨越维度的传奇信使",
+    "desc_en": "Become a legendary messenger spanning every known dimension"
+  },
+  {
+    "zh": "中控初启",
+    "en": "Control Awakened",
+    "desc_zh": "首次启动中控室网络系统",
+    "desc_en": "Boot up the central control room network for the first time"
+  },
+  {
+    "zh": "主控上线",
+    "en": "Main Console Online",
+    "desc_zh": "主控台成功接入并上线",
+    "desc_en": "Bring the main console online and register it successfully"
+  },
+  {
+    "zh": "节点入网",
+    "en": "Node Joined",
+    "desc_zh": "将一个新节点接入中控网络",
+    "desc_en": "Join a new node into the central control network"
+  },
+  {
+    "zh": "十节点网",
+    "en": "Ten-Node Network",
+    "desc_zh": "让网络节点数首次达到十个",
+    "desc_en": "Grow the network to ten connected nodes for the first time"
+  },
+  {
+    "zh": "百节点网",
+    "en": "Hundred-Node Network",
+    "desc_zh": "网络规模扩张到上百节点",
+    "desc_en": "Expand the network scale to over a hundred nodes"
+  },
+  {
+    "zh": "网络核心",
+    "en": "Network Core",
+    "desc_zh": "建成中控网络的核心枢纽",
+    "desc_en": "Build the core hub of the central control network"
+  },
+  {
+    "zh": "中枢共振",
+    "en": "Hub Resonance",
+    "desc_zh": "让所有节点与中枢同步共振",
+    "desc_en": "Sync every node into resonance with the central hub"
+  },
+  {
+    "zh": "网络自检",
+    "en": "Network Self-Test",
+    "desc_zh": "完成一次全网自动自检",
+    "desc_en": "Run a complete self-test across the entire network"
+  },
+  {
+    "zh": "负载均衡",
+    "en": "Load Balanced",
+    "desc_zh": "让网络负载均匀分配",
+    "desc_en": "Distribute the network load evenly across all nodes"
+  },
+  {
+    "zh": "零丢包",
+    "en": "Zero Packet Loss",
+    "desc_zh": "实现一整天零丢包运行",
+    "desc_en": "Achieve a full day of operation with zero packet loss"
+  },
+  {
+    "zh": "内网穿透",
+    "en": "Network Traversal",
+    "desc_zh": "完成内网穿透连接远端",
+    "desc_en": "Complete a network traversal to reach a remote network"
+  },
+  {
+    "zh": "网络拓扑图",
+    "en": "Network Topology Map",
+    "desc_zh": "绘制出完整的网络拓扑图",
+    "desc_en": "Draw a complete map of the network topology"
+  },
+  {
+    "zh": "双机热备",
+    "en": "Hot Standby Pair",
+    "desc_zh": "部署双机热备中控系统",
+    "desc_en": "Deploy a hot standby pair of control systems"
+  },
+  {
+    "zh": "全网校时",
+    "en": "Network Time Sync",
+    "desc_zh": "让全网时钟精确对齐",
+    "desc_en": "Align every clock in the network with precision"
+  },
+  {
+    "zh": "控制台矩阵",
+    "en": "Console Matrix",
+    "desc_zh": "组建多控制台协同矩阵",
+    "desc_en": "Form a matrix of multiple cooperating consoles"
+  },
+  {
+    "zh": "值班网络",
+    "en": "Duty Network",
+    "desc_zh": "让值班室终端全部联网",
+    "desc_en": "Connect every terminal in the duty room to the network"
+  },
+  {
+    "zh": "网络快照",
+    "en": "Network Snapshot",
+    "desc_zh": "保存一份完整的网络快照",
+    "desc_en": "Save a complete snapshot of the current network state"
+  },
+  {
+    "zh": "故障隔离",
+    "en": "Fault Isolation",
+    "desc_zh": "成功隔离一个故障节点",
+    "desc_en": "Isolate a faulty node without disturbing the rest"
+  },
+  {
+    "zh": "自愈网络",
+    "en": "Self-Healing Network",
+    "desc_zh": "网络自动修复断开的链路",
+    "desc_en": "Let the network heal its broken links automatically"
+  },
+  {
+    "zh": "万兆骨干",
+    "en": "Ten-Gig Backbone",
+    "desc_zh": "建成万兆速率的网络骨干",
+    "desc_en": "Build a backbone network running at ten-gigabit speed"
+  },
+  {
+    "zh": "全域中控",
+    "en": "Global Control",
+    "desc_zh": "用一个中控管理所有区域",
+    "desc_en": "Manage every region with one central control system"
+  },
+  {
+    "zh": "网络之心",
+    "en": "Heart of Network",
+    "desc_zh": "成为网络最可靠的核心",
+    "desc_en": "Become the most reliable core of the entire network"
+  },
+  {
+    "zh": "永不宕机",
+    "en": "Never Down",
+    "desc_zh": "中控网络连续运行一个月",
+    "desc_en": "Keep the control network up for a whole month straight"
+  },
+  {
+    "zh": "中枢帝国",
+    "en": "Hub Empire",
+    "desc_zh": "建成横跨多维的中控帝国",
+    "desc_en": "Build a control empire spanning multiple dimensions"
+  },
+  {
+    "zh": "网络传说",
+    "en": "Network Legend",
+    "desc_zh": "成就无人能及的网络传奇",
+    "desc_en": "Achieve a network legend unmatched by anyone else"
+  },
+  {
+    "zh": "首张拷贝",
+    "en": "First Copy",
+    "desc_zh": "制作第一张配置拷贝卡",
+    "desc_en": "Create your first configuration copy card"
+  },
+  {
+    "zh": "配置复制",
+    "en": "Config Copied",
+    "desc_zh": "成功复制一块屏的完整配置",
+    "desc_en": "Copy the full configuration of one screen successfully"
+  },
+  {
+    "zh": "粘贴生效",
+    "en": "Paste Applied",
+    "desc_zh": "将配置粘贴到另一块屏生效",
+    "desc_en": "Paste the configuration onto another screen effectively"
+  },
+  {
+    "zh": "模板初成",
+    "en": "First Template",
+    "desc_zh": "制作第一张配方模板卡",
+    "desc_en": "Create your first recipe template card"
+  },
+  {
+    "zh": "配方复刻",
+    "en": "Recipe Replica",
+    "desc_zh": "用模板卡复刻一套配方",
+    "desc_en": "Replicate a full recipe using a template card"
+  },
+  {
+    "zh": "一卡多屏",
+    "en": "One Card Many Screens",
+    "desc_zh": "用一张卡配置多块显示屏",
+    "desc_en": "Configure many screens with a single card"
+  },
+  {
+    "zh": "配置镜像",
+    "en": "Config Mirror",
+    "desc_zh": "让两块屏配置完全镜像",
+    "desc_en": "Make two screens mirror each other exactly"
+  },
+  {
+    "zh": "整屏复刻",
+    "en": "Full Screen Clone",
+    "desc_zh": "完整克隆整块屏的所有设置",
+    "desc_en": "Clone every setting of a whole screen completely"
+  },
+  {
+    "zh": "批量粘贴",
+    "en": "Batch Paste",
+    "desc_zh": "一次粘贴到多块显示屏",
+    "desc_en": "Paste to multiple screens in a single action"
+  },
+  {
+    "zh": "配置备份",
+    "en": "Config Backup",
+    "desc_zh": "将当前配置存入拷贝卡",
+    "desc_en": "Store the current configuration onto a copy card"
+  },
+  {
+    "zh": "模板库",
+    "en": "Template Library",
+    "desc_zh": "收集十张不同的模板卡",
+    "desc_en": "Collect ten different template cards in your library"
+  },
+  {
+    "zh": "蓝图传承",
+    "en": "Blueprint Legacy",
+    "desc_zh": "把整套布局传给后来者",
+    "desc_en": "Pass a full layout down to a successor"
+  },
+  {
+    "zh": "卡带归档",
+    "en": "Card Archive",
+    "desc_zh": "归档上百张配置拷贝卡",
+    "desc_en": "Archive over a hundred configuration copy cards"
+  },
+  {
+    "zh": "秒级部署",
+    "en": "Instant Deploy",
+    "desc_zh": "用模板卡瞬间部署新屏",
+    "desc_en": "Deploy a new screen instantly with a template card"
+  },
+  {
+    "zh": "复制矩阵",
+    "en": "Copy Matrix",
+    "desc_zh": "复制一整面屏的配置矩阵",
+    "desc_en": "Copy the configuration matrix of a whole screen wall"
+  },
+  {
+    "zh": "配方流转",
+    "en": "Recipe Circulation",
+    "desc_zh": "让配方模板在网络中流转",
+    "desc_en": "Let recipe templates circulate across the network"
+  },
+  {
+    "zh": "零误差复刻",
+    "en": "Flawless Clone",
+    "desc_zh": "复刻配置无任何误差",
+    "desc_en": "Clone a configuration without the slightest error"
+  },
+  {
+    "zh": "卡卡相同",
+    "en": "Card Identical",
+    "desc_zh": "两张拷贝卡内容完全一致",
+    "desc_en": "Make two copy cards hold identical content"
+  },
+  {
+    "zh": "配置同步",
+    "en": "Config Sync",
+    "desc_zh": "让所有屏配置保持同步",
+    "desc_en": "Keep every screen's configuration in sync together"
+  },
+  {
+    "zh": "模板大师",
+    "en": "Template Master",
+    "desc_zh": "熟练运用各类模板卡",
+    "desc_en": "Master the use of every kind of template card"
+  },
+  {
+    "zh": "粘贴连锁",
+    "en": "Paste Chain",
+    "desc_zh": "一次粘贴触发连锁配置",
+    "desc_en": "Trigger a chain of configurations with one paste"
+  },
+  {
+    "zh": "全域复刻",
+    "en": "Total Replica",
+    "desc_zh": "复刻整个中控的配置",
+    "desc_en": "Replicate the configuration of the entire control room"
+  },
+  {
+    "zh": "配方宝库",
+    "en": "Recipe Vault",
+    "desc_zh": "收集五十种配方模板",
+    "desc_en": "Collect fifty different recipe templates in total"
+  },
+  {
+    "zh": "复制艺术",
+    "en": "Art of Copying",
+    "desc_zh": "将配置复制做到极致",
+    "desc_en": "Bring the art of copying configuration to its peak"
+  },
+  {
+    "zh": "卡带传承",
+    "en": "Card Legacy",
+    "desc_zh": "用拷贝卡传承值班经验",
+    "desc_en": "Pass duty experience down through copy cards"
+  },
+  {
+    "zh": "一键还原",
+    "en": "One-Click Restore",
+    "desc_zh": "用备份卡一键还原配置",
+    "desc_en": "Restore a configuration with one click from a backup"
+  },
+  {
+    "zh": "模板共振",
+    "en": "Template Resonance",
+    "desc_zh": "所有模板卡协同工作",
+    "desc_en": "Let every template card work together in resonance"
+  },
+  {
+    "zh": "配置洪流",
+    "en": "Config Torrent",
+    "desc_zh": "批量复制上百套配置",
+    "desc_en": "Batch copy over a hundred sets of configuration"
+  },
+  {
+    "zh": "完美克隆",
+    "en": "Perfect Clone",
+    "desc_zh": "克隆配置达到像素级一致",
+    "desc_en": "Clone a configuration down to pixel-perfect identity"
+  },
+  {
+    "zh": "配方网络",
+    "en": "Recipe Network",
+    "desc_zh": "建立配方模板共享网络",
+    "desc_en": "Build a network for sharing recipe templates"
+  },
+  {
+    "zh": "卡中乾坤",
+    "en": "World In A Card",
+    "desc_zh": "一张卡容纳整套配置",
+    "desc_en": "Fit an entire configuration system into one card"
+  },
+  {
+    "zh": "复刻千屏",
+    "en": "Clone A Thousand",
+    "desc_zh": "复刻配置到上千块屏",
+    "desc_en": "Clone the configuration to over a thousand screens"
+  },
+  {
+    "zh": "模板帝国",
+    "en": "Template Empire",
+    "desc_zh": "建成庞大的模板卡体系",
+    "desc_en": "Build a vast empire of template cards"
+  },
+  {
+    "zh": "复制传说",
+    "en": "Legend of Copying",
+    "desc_zh": "成就复制粘贴的不朽传说",
+    "desc_en": "Achieve an immortal legend of copy and paste"
+  },
+  {
+    "zh": "万象复刻",
+    "en": "Replicate All",
+    "desc_zh": "复刻世间一切屏幕配置",
+    "desc_en": "Replicate every screen configuration you can imagine"
+  },
+  {
+    "zh": "首带写入",
+    "en": "First Tape Write",
+    "desc_zh": "第一次向数据卡带写入数据",
+    "desc_en": "Write data onto a data cartridge for the first time"
+  },
+  {
+    "zh": "卡带成型",
+    "en": "Tape Formed",
+    "desc_zh": "制作第一张可用的数据卡带",
+    "desc_en": "Create your first usable data cartridge"
+  },
+  {
+    "zh": "快照落带",
+    "en": "Snapshot Recorded",
+    "desc_zh": "将当前系统快照写入卡带",
+    "desc_en": "Record the current system snapshot onto a tape"
+  },
+  {
+    "zh": "快照回放",
+    "en": "Snapshot Replay",
+    "desc_zh": "回放卡带中保存的快照",
+    "desc_en": "Replay a snapshot stored on a data cartridge"
+  },
+  {
+    "zh": "时光倒流",
+    "en": "Time Rewind",
+    "desc_zh": "用快照将系统恢复到过去",
+    "desc_en": "Restore the system to the past using a snapshot"
+  },
+  {
+    "zh": "数据留存",
+    "en": "Data Preserved",
+    "desc_zh": "让数据长久保存在卡带中",
+    "desc_en": "Let data remain preserved in a cartridge for long"
+  },
+  {
+    "zh": "双重备份",
+    "en": "Double Backup",
+    "desc_zh": "在两张卡带上备份同一数据",
+    "desc_en": "Back up the same data on two separate cartridges"
+  },
+  {
+    "zh": "卡带档案",
+    "en": "Tape Archive",
+    "desc_zh": "建立卡带档案管理系统",
+    "desc_en": "Build an archive management system for cartridges"
+  },
+  {
+    "zh": "快速回放",
+    "en": "Quick Replay",
+    "desc_zh": "三秒内完成快照回放",
+    "desc_en": "Complete a snapshot replay within three seconds"
+  },
+  {
+    "zh": "快照链",
+    "en": "Snapshot Chain",
+    "desc_zh": "建立连续的快照时间链",
+    "desc_en": "Build a continuous chain of snapshots over time"
+  },
+  {
+    "zh": "数据校验",
+    "en": "Data Verify",
+    "desc_zh": "校验卡带数据完整性",
+    "desc_en": "Verify the integrity of the data on a cartridge"
+  },
+  {
+    "zh": "无损回放",
+    "en": "Lossless Replay",
+    "desc_zh": "回放快照无任何数据损失",
+    "desc_en": "Replay a snapshot without any loss of data"
+  },
+  {
+    "zh": "卡带库",
+    "en": "Tape Library",
+    "desc_zh": "收集二十张数据卡带",
+    "desc_en": "Collect twenty data cartridges in your library"
+  },
+  {
+    "zh": "历史重现",
+    "en": "History Relived",
+    "desc_zh": "完整重现一次历史值班",
+    "desc_en": "Relive an entire historical duty shift completely"
+  },
+  {
+    "zh": "快照同步",
+    "en": "Snapshot Sync",
+    "desc_zh": "让多张卡带快照同步",
+    "desc_en": "Synchronize snapshots across multiple data cartridges"
+  },
+  {
+    "zh": "数据铸造",
+    "en": "Data Forged",
+    "desc_zh": "写入超大容量数据卡带",
+    "desc_en": "Write data onto an extremely large cartridge"
+  },
+  {
+    "zh": "回放大师",
+    "en": "Replay Master",
+    "desc_zh": "熟练掌控快照回放",
+    "desc_en": "Master the control of snapshot replay completely"
+  },
+  {
+    "zh": "卡带拼图",
+    "en": "Tape Puzzle",
+    "desc_zh": "用多张卡带拼出完整数据",
+    "desc_en": "Piece together complete data from many cartridges"
+  },
+  {
+    "zh": "时序回放",
+    "en": "Sequential Replay",
+    "desc_zh": "按顺序连续回放多个快照",
+    "desc_en": "Replay multiple snapshots in order continuously"
+  },
+  {
+    "zh": "记忆卡带",
+    "en": "Memory Tape",
+    "desc_zh": "保存一段珍贵的运行记忆",
+    "desc_en": "Preserve a precious memory of system operation"
+  },
+  {
+    "zh": "快照矩阵",
+    "en": "Snapshot Matrix",
+    "desc_zh": "建立多维快照矩阵",
+    "desc_en": "Build a multi-dimensional matrix of snapshots"
+  },
+  {
+    "zh": "数据永恒",
+    "en": "Eternal Data",
+    "desc_zh": "让数据在卡带中永存",
+    "desc_en": "Let data endure forever within a cartridge"
+  },
+  {
+    "zh": "千带归档",
+    "en": "Thousand Tapes",
+    "desc_zh": "归档上千张数据卡带",
+    "desc_en": "Archive over a thousand data cartridges in total"
+  },
+  {
+    "zh": "回放预言",
+    "en": "Replay Prophecy",
+    "desc_zh": "通过回放预判系统未来",
+    "desc_en": "Predict the system's future through snapshot replay"
+  },
+  {
+    "zh": "卡带之心",
+    "en": "Heart of Tape",
+    "desc_zh": "卡带成为数据的心脏",
+    "desc_en": "Let the cartridge become the heart of all data"
+  },
+  {
+    "zh": "快照传奇",
+    "en": "Snapshot Legend",
+    "desc_zh": "成就快照回放的传奇",
+    "desc_en": "Achieve a legend of snapshot recording and replay"
+  },
+  {
+    "zh": "时光典藏",
+    "en": "Time Capsule",
+    "desc_zh": "封存跨越四季的快照",
+    "desc_en": "Seal away snapshots spanning all four seasons"
+  },
+  {
+    "zh": "数据长河",
+    "en": "River of Data",
+    "desc_zh": "让快照汇成数据长河",
+    "desc_en": "Let snapshots gather into a flowing river of data"
+  },
+  {
+    "zh": "回放无穷",
+    "en": "Endless Replay",
+    "desc_zh": "回放循环永不终止",
+    "desc_en": "Let the replay loop continue without any end"
+  },
+  {
+    "zh": "万象存档",
+    "en": "Archive of All",
+    "desc_zh": "存档整个多维世界状态",
+    "desc_en": "Archive the state of the entire multiverse"
+  },
+  {
+    "zh": "初次扫描",
+    "en": "First Scan",
+    "desc_zh": "第一次使用结构扫描仪",
+    "desc_en": "Use the structure scanner for the first time"
+  },
+  {
+    "zh": "扫描启动",
+    "en": "Scan Initiated",
+    "desc_zh": "启动扫描仪开始扫描",
+    "desc_en": "Start the scanner and begin a scan"
+  },
+  {
+    "zh": "结构成像",
+    "en": "Structure Imaged",
+    "desc_zh": "获得第一张结构成像图",
+    "desc_en": "Obtain the first image of a structure scan"
+  },
+  {
+    "zh": "轮廓捕获",
+    "en": "Outline Captured",
+    "desc_zh": "捕获建筑的完整轮廓",
+    "desc_en": "Capture the complete outline of a building"
+  },
+  {
+    "zh": "深度探测",
+    "en": "Depth Probe",
+    "desc_zh": "探测结构内部的深度",
+    "desc_en": "Probe the inner depth of a scanned structure"
+  },
+  {
+    "zh": "精准测绘",
+    "en": "Precision Survey",
+    "desc_zh": "精确测绘一整套设备",
+    "desc_en": "Survey a whole set of equipment precisely"
+  },
+  {
+    "zh": "盲区扫描",
+    "en": "Blind Spot Scan",
+    "desc_zh": "扫描到此前未知的区域",
+    "desc_en": "Scan an area that was previously unknown"
+  },
+  {
+    "zh": "结构解析",
+    "en": "Structure Parsed",
+    "desc_zh": "解析出建筑的材料构成",
+    "desc_en": "Parse the material composition of a structure"
+  },
+  {
+    "zh": "扫描建档",
+    "en": "Scan Archived",
+    "desc_zh": "为扫描结果建立档案",
+    "desc_en": "Build an archive for the scan results"
+  },
+  {
+    "zh": "全景扫描",
+    "en": "Panoramic Scan",
+    "desc_zh": "完成一次全景结构扫描",
+    "desc_en": "Complete a full panoramic structural scan"
+  },
+  {
+    "zh": "微观探测",
+    "en": "Micro Probe",
+    "desc_zh": "探测到最细微的结构",
+    "desc_en": "Detect the finest structural detail available"
+  },
+  {
+    "zh": "扫描拼图",
+    "en": "Scan Puzzle",
+    "desc_zh": "将多次扫描拼成全图",
+    "desc_en": "Piece several scans into one complete map"
+  },
+  {
+    "zh": "透视结构",
+    "en": "X-Ray Structure",
+    "desc_zh": "看穿结构内部的构造",
+    "desc_en": "See through the internal construction of a structure"
+  },
+  {
+    "zh": "扫描网络",
+    "en": "Scan Network",
+    "desc_zh": "将扫描仪接入网络",
+    "desc_en": "Connect the structure scanner into the network"
+  },
+  {
+    "zh": "快速成像",
+    "en": "Rapid Imaging",
+    "desc_zh": "十秒内完成一次成像",
+    "desc_en": "Complete an imaging scan within ten seconds"
+  },
+  {
+    "zh": "结构复现",
+    "en": "Structure Reproduced",
+    "desc_zh": "依据扫描结果复现建筑",
+    "desc_en": "Reproduce a building from its scan result"
+  },
+  {
+    "zh": "扫描大师",
+    "en": "Scan Master",
+    "desc_zh": "精通结构扫描仪的使用",
+    "desc_en": "Master the use of the structure scanner fully"
+  },
+  {
+    "zh": "深层扫描",
+    "en": "Deep Scan",
+    "desc_zh": "完成最深层的结构探测",
+    "desc_en": "Complete the deepest level of structural probing"
+  },
+  {
+    "zh": "扫描矩阵",
+    "en": "Scan Matrix",
+    "desc_zh": "建立多点扫描矩阵",
+    "desc_en": "Build a scanning matrix from multiple points"
+  },
+  {
+    "zh": "全息成像",
+    "en": "Holographic Imaging",
+    "desc_zh": "获得全息结构成像",
+    "desc_en": "Obtain a holographic image of the structure"
+  },
+  {
+    "zh": "全域测绘",
+    "en": "Total Survey",
+    "desc_zh": "测绘整个控制室区域",
+    "desc_en": "Survey the entire control room area completely"
+  },
+  {
+    "zh": "扫描预言",
+    "en": "Scan Prophecy",
+    "desc_zh": "通过扫描预判结构隐患",
+    "desc_en": "Predict hidden flaws in a structure through scanning"
+  },
+  {
+    "zh": "结构之眼",
+    "en": "Eye of Structure",
+    "desc_zh": "扫描仪成为洞察之眼",
+    "desc_en": "Let the scanner become an all-seeing eye"
+  },
+  {
+    "zh": "扫描传说",
+    "en": "Legendary Scan",
+    "desc_zh": "成就结构扫描的传奇",
+    "desc_en": "Achieve a legend in the art of structure scanning"
+  },
+  {
+    "zh": "万象透视",
+    "en": "All Revealing Eye",
+    "desc_zh": "透视多维一切结构",
+    "desc_en": "See through every structure across all dimensions"
+  },
+  {
+    "zh": "首块自定义",
+    "en": "First Custom Screen",
+    "desc_zh": "创建第一块自定义屏",
+    "desc_en": "Create your first custom screen successfully"
+  },
+  {
+    "zh": "布局初调",
+    "en": "Layout Tuned",
+    "desc_zh": "第一次调整屏幕布局",
+    "desc_en": "Adjust a screen layout for the first time"
+  },
+  {
+    "zh": "组件摆放",
+    "en": "Widget Placed",
+    "desc_zh": "放置第一个自定义组件",
+    "desc_en": "Place the first custom widget on a screen"
+  },
+  {
+    "zh": "网格对齐",
+    "en": "Grid Aligned",
+    "desc_zh": "让组件精确对齐网格",
+    "desc_en": "Align all widgets precisely to the grid"
+  },
+  {
+    "zh": "界面成形",
+    "en": "Interface Formed",
+    "desc_zh": "完成自定义界面的搭建",
+    "desc_en": "Finish building a custom screen interface"
+  },
+  {
+    "zh": "布局保存",
+    "en": "Layout Saved",
+    "desc_zh": "保存一份自定义布局",
+    "desc_en": "Save a custom screen layout for later"
+  },
+  {
+    "zh": "多页切换",
+    "en": "Multi-Page Switch",
+    "desc_zh": "在多个自定义页面间切换",
+    "desc_en": "Switch between multiple custom pages freely"
+  },
+  {
+    "zh": "元素微调",
+    "en": "Fine Tuning",
+    "desc_zh": "精细调整元素位置",
+    "desc_en": "Finely adjust the position of screen elements"
+  },
+  {
+    "zh": "主题换肤",
+    "en": "Theme Changed",
+    "desc_zh": "为屏幕更换显示主题",
+    "desc_en": "Change the display theme of a screen"
+  },
+  {
+    "zh": "布局模板",
+    "en": "Layout Template",
+    "desc_zh": "将一套布局存为模板",
+    "desc_en": "Save a layout as a reusable template"
+  },
+  {
+    "zh": "自定义矩阵",
+    "en": "Custom Matrix",
+    "desc_zh": "排列出自定义组件矩阵",
+    "desc_en": "Arrange a matrix of custom components"
+  },
+  {
+    "zh": "像素级对齐",
+    "en": "Pixel Perfect",
+    "desc_zh": "实现像素级精准对齐",
+    "desc_en": "Achieve pixel-perfect alignment of all elements"
+  },
+  {
+    "zh": "布局共振",
+    "en": "Layout Resonance",
+    "desc_zh": "让多个布局协调一致",
+    "desc_en": "Make multiple layouts work in harmony together"
+  },
+  {
+    "zh": "编辑大师",
+    "en": "Editing Master",
+    "desc_zh": "精通布局编辑技巧",
+    "desc_en": "Master the craft of layout editing fully"
+  },
+  {
+    "zh": "界面艺术",
+    "en": "Interface Art",
+    "desc_zh": "打造一件界面艺术品",
+    "desc_en": "Craft a screen interface as a work of art"
+  },
+  {
+    "zh": "百变布局",
+    "en": "Hundred Layouts",
+    "desc_zh": "保存上百种布局方案",
+    "desc_en": "Save over a hundred layout schemes in total"
+  },
+  {
+    "zh": "无级缩放",
+    "en": "Infinite Zoom",
+    "desc_zh": "实现界面无级缩放",
+    "desc_en": "Achieve infinite smooth zooming of the interface"
+  },
+  {
+    "zh": "布局复刻",
+    "en": "Layout Replica",
+    "desc_zh": "复刻一套精美布局",
+    "desc_en": "Replicate a beautifully crafted layout exactly"
+  },
+  {
+    "zh": "动态元素",
+    "en": "Dynamic Element",
+    "desc_zh": "添加第一个动态元素",
+    "desc_en": "Add the first dynamic element to a screen"
+  },
+  {
+    "zh": "屏幕画师",
+    "en": "Screen Painter",
+    "desc_zh": "用自定义屏绘制图案",
+    "desc_en": "Draw patterns using a custom screen"
+  },
+  {
+    "zh": "布局宝库",
+    "en": "Layout Vault",
+    "desc_zh": "建立一个布局收藏库",
+    "desc_en": "Build a vault of collected layout designs"
+  },
+  {
+    "zh": "大师之作",
+    "en": "Masterpiece Created",
+    "desc_zh": "完成一件公认的杰作",
+    "desc_en": "Complete a masterpiece recognized by all"
+  },
+  {
+    "zh": "布局网络",
+    "en": "Layout Network",
+    "desc_zh": "将布局共享到网络中",
+    "desc_en": "Share custom layouts across the network"
+  },
+  {
+    "zh": "千变万化",
+    "en": "Ever Changing Layouts",
+    "desc_zh": "布局千变万化无一重复",
+    "desc_en": "Make a thousand layouts with none repeated"
+  },
+  {
+    "zh": "界面传说",
+    "en": "Interface Legend",
+    "desc_zh": "成就界面设计的传说",
+    "desc_en": "Achieve a legend in screen interface design"
+  },
+  {
+    "zh": "无缝布局",
+    "en": "Seamless Layout",
+    "desc_zh": "布局拼接无缝衔接",
+    "desc_en": "Make layouts join together without any seams"
+  },
+  {
+    "zh": "布局宗师",
+    "en": "Layout Grandmaster",
+    "desc_zh": "布局编辑登峰造极",
+    "desc_en": "Reach the peak of layout editing mastery"
+  },
+  {
+    "zh": "万象界面",
+    "en": "Interface of All",
+    "desc_zh": "界面容纳万象信息",
+    "desc_en": "Fit all information into one interface"
+  },
+  {
+    "zh": "布局永恒",
+    "en": "Eternal Layout",
+    "desc_zh": "布局流传永不磨灭",
+    "desc_en": "Let a layout endure forever unchanged"
+  },
+  {
+    "zh": "终极画布",
+    "en": "Ultimate Canvas",
+    "desc_zh": "将屏幕化为终极画布",
+    "desc_en": "Turn a screen into the ultimate canvas"
+  },
+  {
+    "zh": "媒体初启",
+    "en": "First Media",
+    "desc_zh": "播放第一段媒体内容",
+    "desc_en": "Play the first piece of media content on a screen"
+  },
+  {
+    "zh": "画面上线",
+    "en": "Visual Online",
+    "desc_zh": "屏幕成功显示画面",
+    "desc_en": "Display a visual image on a screen successfully"
+  },
+  {
+    "zh": "首张幻灯片",
+    "en": "First Slide",
+    "desc_zh": "制作第一张幻灯片",
+    "desc_en": "Create the first slide in a presentation"
+  },
+  {
+    "zh": "幻灯片放映",
+    "en": "Slideshow Started",
+    "desc_zh": "开始放映幻灯片演示",
+    "desc_en": "Start a slideshow presentation on the screen"
+  },
+  {
+    "zh": "视频播放",
+    "en": "Video Playback",
+    "desc_zh": "播放一段视频内容",
+    "desc_en": "Play back a video clip on a media screen"
+  },
+  {
+    "zh": "图片轮播",
+    "en": "Image Carousel",
+    "desc_zh": "设置图片自动轮播",
+    "desc_en": "Set images to rotate automatically on screen"
+  },
+  {
+    "zh": "音画同步",
+    "en": "Audio Visual Sync",
+    "desc_zh": "让音频与画面同步",
+    "desc_en": "Synchronize audio with the visual playback"
+  },
+  {
+    "zh": "媒体库",
+    "en": "Media Library",
+    "desc_zh": "建立一个媒体资源库",
+    "desc_en": "Build a library of media resources"
+  },
+  {
+    "zh": "高清画质",
+    "en": "High Definition",
+    "desc_zh": "以最高清画质显示",
+    "desc_en": "Display media at the highest definition available"
+  },
+  {
+    "zh": "循环放映",
+    "en": "Loop Playback",
+    "desc_zh": "设置媒体循环播放",
+    "desc_en": "Set media content to loop endlessly"
+  },
+  {
+    "zh": "多媒体墙",
+    "en": "Multimedia Wall",
+    "desc_zh": "组建多媒体展示墙",
+    "desc_en": "Build a multimedia display wall together"
+  },
+  {
+    "zh": "演讲模式",
+    "en": "Presentation Mode",
+    "desc_zh": "使用屏幕进行演示演讲",
+    "desc_en": "Use the screen for a presentation speech"
+  },
+  {
+    "zh": "媒体矩阵",
+    "en": "Media Matrix",
+    "desc_zh": "多屏同步播放媒体",
+    "desc_en": "Play media in sync across many screens"
+  },
+  {
+    "zh": "字幕叠加",
+    "en": "Subtitle Overlay",
+    "desc_zh": "为媒体内容添加字幕",
+    "desc_en": "Add subtitles over the media playback"
+  },
+  {
+    "zh": "流媒体",
+    "en": "Live Streaming",
+    "desc_zh": "实时播放流媒体内容",
+    "desc_en": "Stream media content in real time"
+  },
+  {
+    "zh": "媒体大师",
+    "en": "Media Master",
+    "desc_zh": "精通媒体屏的使用",
+    "desc_en": "Master the use of media screens fully"
+  },
+  {
+    "zh": "影院级",
+    "en": "Theater Grade",
+    "desc_zh": "打造影院级播放效果",
+    "desc_en": "Create a theater-grade playback effect at home"
+  },
+  {
+    "zh": "视觉盛宴",
+    "en": "Visual Feast",
+    "desc_zh": "呈现一场视觉盛宴",
+    "desc_en": "Present a feast for the eyes on screen"
+  },
+  {
+    "zh": "全屏放映",
+    "en": "Full Screen Show",
+    "desc_zh": "全屏播放媒体内容",
+    "desc_en": "Play media content in full-screen mode"
+  },
+  {
+    "zh": "媒体网络",
+    "en": "Media Network",
+    "desc_zh": "通过网络共享媒体",
+    "desc_en": "Share media content over the network"
+  },
+  {
+    "zh": "千片幻灯片",
+    "en": "Thousand Slides",
+    "desc_zh": "制作上千张幻灯片",
+    "desc_en": "Create over a thousand slides in total"
+  },
+  {
+    "zh": "沉浸体验",
+    "en": "Immersive View",
+    "desc_zh": "打造沉浸式观赏体验",
+    "desc_en": "Build an immersive viewing experience for all"
+  },
+  {
+    "zh": "媒体传奇",
+    "en": "Media Legend",
+    "desc_zh": "成就媒体播放的传奇",
+    "desc_en": "Achieve a legend in media playback"
+  },
+  {
+    "zh": "光影盛宴",
+    "en": "Feast of Light",
+    "desc_zh": "用光影演绎各种信息",
+    "desc_en": "Present information through light and shadow"
+  },
+  {
+    "zh": "万象放映",
+    "en": "Universal Show",
+    "desc_zh": "放映世间的万象画面",
+    "desc_en": "Show all phenomena of the world on screen"
+  },
+  {
+    "zh": "首声警报",
+    "en": "First Alarm",
+    "desc_zh": "第一次触发警报器",
+    "desc_en": "Trigger an alarm siren for the first time"
+  },
+  {
+    "zh": "警笛初鸣",
+    "en": "Siren First Cry",
+    "desc_zh": "让警笛第一次鸣响起来",
+    "desc_en": "Let the siren sound for the first time"
+  },
+  {
+    "zh": "红石联动",
+    "en": "Redstone Link",
+    "desc_zh": "用红石信号触发警报",
+    "desc_en": "Trigger an alarm with a redstone signal"
+  },
+  {
+    "zh": "警报点亮",
+    "en": "Alarm Lit",
+    "desc_zh": "让报警灯成功点亮起来",
+    "desc_en": "Light up the warning lamp successfully"
+  },
+  {
+    "zh": "声光同报",
+    "en": "Sound And Light",
+    "desc_zh": "警报声光同时触发",
+    "desc_en": "Trigger sound and light alarms together"
+  },
+  {
+    "zh": "紧急广播",
+    "en": "Emergency Cast",
+    "desc_zh": "通过警报发布紧急广播",
+    "desc_en": "Issue an emergency broadcast via alarms"
+  },
+  {
+    "zh": "联动矩阵",
+    "en": "Linkage Matrix",
+    "desc_zh": "建立警报联动矩阵",
+    "desc_en": "Build a matrix of linked alarms"
+  },
+  {
+    "zh": "无声警报",
+    "en": "Silent Alarm",
+    "desc_zh": "设置静音警报模式",
+    "desc_en": "Set an alarm to silent mode"
+  },
+  {
+    "zh": "分级警报",
+    "en": "Graded Alarm",
+    "desc_zh": "设置多级警报等级",
+    "desc_en": "Set up multiple levels of alarm severity"
+  },
+  {
+    "zh": "旋转警示",
+    "en": "Rotating Beacon",
+    "desc_zh": "启动旋转的警示灯",
+    "desc_en": "Start the rotating warning beacon now"
+  },
+  {
+    "zh": "全域警报",
+    "en": "Global Alarm",
+    "desc_zh": "让全网警报同时响起",
+    "desc_en": "Let every alarm in the network sound at once"
+  },
+  {
+    "zh": "警报联网",
+    "en": "Alarm Networked",
+    "desc_zh": "将警报器接入网络",
+    "desc_en": "Connect alarms into the monitoring network"
+  },
+  {
+    "zh": "自动报警",
+    "en": "Auto Alarm",
+    "desc_zh": "设置自动触发报警",
+    "desc_en": "Set the alarms to trigger automatically"
+  },
+  {
+    "zh": "三色警示",
+    "en": "Tri-Color Warning",
+    "desc_zh": "使用三色的警示灯",
+    "desc_en": "Use a three-color warning light system"
+  },
+  {
+    "zh": "警报演练",
+    "en": "Alarm Drill",
+    "desc_zh": "完成一次警报演练",
+    "desc_en": "Complete a full alarm response drill"
+  },
+  {
+    "zh": "长鸣不息",
+    "en": "Ceaseless Siren",
+    "desc_zh": "警报连续鸣响一小时",
+    "desc_en": "Let an alarm sound for a full hour"
+  },
+  {
+    "zh": "红石矩阵",
+    "en": "Redstone Matrix",
+    "desc_zh": "搭建红石联动矩阵",
+    "desc_en": "Build a redstone linkage matrix system"
+  },
+  {
+    "zh": "警报大师",
+    "en": "Alarm Master",
+    "desc_zh": "精通警报系统配置",
+    "desc_en": "Master the configuration of alarm systems"
+  },
+  {
+    "zh": "一触即发",
+    "en": "Ready To Fire",
+    "desc_zh": "警报系统随时待命",
+    "desc_en": "Keep the alarm system ready at all times"
+  },
+  {
+    "zh": "紧急中枢",
+    "en": "Emergency Hub",
+    "desc_zh": "建立紧急报警中枢",
+    "desc_en": "Build a central hub for emergency alarms"
+  },
+  {
+    "zh": "万警齐鸣",
+    "en": "All Alarms Sound",
+    "desc_zh": "上千警报同时鸣响",
+    "desc_en": "Let a thousand alarms sound at once"
+  },
+  {
+    "zh": "警报传说",
+    "en": "Alarm Legend",
+    "desc_zh": "成就警报系统的传奇",
+    "desc_en": "Achieve a legend in alarm system design"
+  },
+  {
+    "zh": "末日警笛",
+    "en": "Doomsday Siren",
+    "desc_zh": "触发最高级别警报",
+    "desc_en": "Trigger the highest level of doomsday siren"
+  },
+  {
+    "zh": "守望之眼",
+    "en": "Watching Eye",
+    "desc_zh": "警报成为不眠的守望",
+    "desc_en": "Let alarms become a sleepless watch"
+  },
+  {
+    "zh": "永恒警戒",
+    "en": "Eternal Vigil",
+    "desc_zh": "保持警戒永不松懈",
+    "desc_en": "Keep vigilant forever without any slack"
+  },
+  {
+    "zh": "初见光影",
+    "en": "First Light",
+    "desc_zh": "第一次看到光照效果",
+    "desc_en": "See the lighting effect for the first time"
+  },
+  {
+    "zh": "光源注册",
+    "en": "Light Registered",
+    "desc_zh": "注册第一个动态光源",
+    "desc_en": "Register the first dynamic light source"
+  },
+  {
+    "zh": "柔光照亮",
+    "en": "Soft Light",
+    "desc_zh": "让柔和光照亮屏幕",
+    "desc_en": "Let soft light illuminate the screen"
+  },
+  {
+    "zh": "光影叠加",
+    "en": "Light Overlay",
+    "desc_zh": "叠加多层光照效果",
+    "desc_en": "Overlay multiple layers of lighting effect"
+  },
+  {
+    "zh": "三十二源",
+    "en": "Thirty-Two Lights",
+    "desc_zh": "启用三十二路光源",
+    "desc_en": "Enable all thirty-two light sources at once"
+  },
+  {
+    "zh": "光照共振",
+    "en": "Light Resonance",
+    "desc_zh": "让光源同步共振闪烁",
+    "desc_en": "Let light sources pulse in sync together"
+  },
+  {
+    "zh": "辉光屏",
+    "en": "Glowing Screen",
+    "desc_zh": "屏幕发出迷人辉光",
+    "desc_en": "Make a screen glow with captivating light"
+  },
+  {
+    "zh": "光照矩阵",
+    "en": "Light Matrix",
+    "desc_zh": "建立一个光照矩阵",
+    "desc_en": "Build a matrix of dynamic light sources"
+  },
+  {
+    "zh": "光影大师",
+    "en": "Lighting Master",
+    "desc_zh": "精通光照效果的调节",
+    "desc_en": "Master the tuning of lighting fully"
+  },
+  {
+    "zh": "无影之光",
+    "en": "Shadowless Light",
+    "desc_zh": "实现无死角的照明",
+    "desc_en": "Achieve lighting without any dark corner"
+  },
+  {
+    "zh": "光影艺术",
+    "en": "Light Art",
+    "desc_zh": "用光照创造艺术效果",
+    "desc_en": "Create artistic effects using lighting alone"
+  },
+  {
+    "zh": "光之脉络",
+    "en": "Veins of Light",
+    "desc_zh": "让光照如脉络般遍布",
+    "desc_en": "Let light spread like veins everywhere"
+  },
+  {
+    "zh": "光影传说",
+    "en": "Legend of Light",
+    "desc_zh": "成就光照效果传说",
+    "desc_en": "Achieve a legend in dynamic lighting"
+  },
+  {
+    "zh": "万象生辉",
+    "en": "All Aglow",
+    "desc_zh": "让万象都焕发光彩",
+    "desc_en": "Make all things glow with brilliance"
+  },
+  {
+    "zh": "永昼之光",
+    "en": "Eternal Day",
+    "desc_zh": "让光芒永远都不熄灭",
+    "desc_en": "Let the light never fade away"
+  },
+  {
+    "zh": "首块拼接",
+    "en": "First Tile",
+    "desc_zh": "拼接第一块显示屏",
+    "desc_en": "Join the first screen into a wall"
+  },
+  {
+    "zh": "双屏合璧",
+    "en": "Dual Merge",
+    "desc_zh": "将两块屏无缝拼接",
+    "desc_en": "Merge two screens seamlessly into one"
+  },
+  {
+    "zh": "无缝之墙",
+    "en": "Seamless Wall",
+    "desc_zh": "让拼接墙无缝地衔接",
+    "desc_en": "Build a display wall without seams"
+  },
+  {
+    "zh": "拼图初成",
+    "en": "Puzzle Formed",
+    "desc_zh": "完成一次多屏拼接",
+    "desc_en": "Complete a multi-screen mosaic for the first time"
+  },
+  {
+    "zh": "全景之墙",
+    "en": "Panoramic Wall",
+    "desc_zh": "建成一面全景拼接墙",
+    "desc_en": "Build a full panoramic display wall"
+  },
+  {
+    "zh": "矩阵拼接",
+    "en": "Matrix Mosaic",
+    "desc_zh": "组建屏幕拼接矩阵",
+    "desc_en": "Form a mosaic matrix of screens"
+  },
+  {
+    "zh": "无缝共振",
+    "en": "Seamless Resonance",
+    "desc_zh": "所有拼接屏同步共振",
+    "desc_en": "Let every tiled screen resonate together"
+  },
+  {
+    "zh": "万象拼接",
+    "en": "Universal Mosaic",
+    "desc_zh": "拼接出世间的万象画面",
+    "desc_en": "Mosaic the image of all phenomena"
+  },
+  {
+    "zh": "无界之墙",
+    "en": "Boundless Wall",
+    "desc_zh": "让拼接墙无边又无际",
+    "desc_en": "Build a display wall without any bound"
+  },
+  {
+    "zh": "全景传说",
+    "en": "Panorama Legend",
+    "desc_zh": "成就拼接墙的不朽传说",
+    "desc_en": "Achieve an immortal legend of panoramic walls"
+  }
+]
