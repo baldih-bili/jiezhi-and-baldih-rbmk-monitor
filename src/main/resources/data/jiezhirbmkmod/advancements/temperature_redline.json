@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:decay_heat",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.temperature_redline.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.temperature_redline.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
