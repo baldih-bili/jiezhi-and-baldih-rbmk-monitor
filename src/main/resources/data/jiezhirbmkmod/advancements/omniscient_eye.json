@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:master_of_neutrons",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.omniscient_eye.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.omniscient_eye.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
