@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:every_step_logged",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.traceable_record.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.traceable_record.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
