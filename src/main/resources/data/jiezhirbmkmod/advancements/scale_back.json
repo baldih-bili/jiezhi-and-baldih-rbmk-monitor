@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:old_shadow_replay",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.scale_back.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.scale_back.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
