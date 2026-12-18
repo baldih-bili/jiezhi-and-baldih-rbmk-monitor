@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:one_rod_apart",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_veteran.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_veteran.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
