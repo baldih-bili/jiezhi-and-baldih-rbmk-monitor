@@ -1,0 +1,22 @@
+{
+  "parent": "jiezhirbmkmod:root",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.silent_eye.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.silent_eye.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
