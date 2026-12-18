@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:attack_committee",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.attack_legend.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.attack_legend.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
