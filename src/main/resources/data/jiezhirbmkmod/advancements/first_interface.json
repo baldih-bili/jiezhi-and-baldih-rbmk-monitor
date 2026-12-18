@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:gentle_knob_turn",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_interface.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_interface.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
