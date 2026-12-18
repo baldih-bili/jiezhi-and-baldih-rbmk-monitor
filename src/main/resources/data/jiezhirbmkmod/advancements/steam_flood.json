@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:high_water_level",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.steam_flood.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.steam_flood.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
