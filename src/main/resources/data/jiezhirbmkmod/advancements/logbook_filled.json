@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:the_auditor",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.logbook_filled.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.logbook_filled.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
