@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:heat_no_more",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.turning_the_tide.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.turning_the_tide.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
