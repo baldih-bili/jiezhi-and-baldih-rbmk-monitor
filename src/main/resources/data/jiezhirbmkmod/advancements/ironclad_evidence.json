@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:log_integrity",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.ironclad_evidence.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.ironclad_evidence.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
