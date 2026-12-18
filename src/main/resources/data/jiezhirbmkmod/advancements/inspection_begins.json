@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:years_of_watch",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.inspection_begins.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.inspection_begins.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
