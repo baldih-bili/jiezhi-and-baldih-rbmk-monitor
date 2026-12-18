@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:duty_scroll",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.inspection_log.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.inspection_log.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
