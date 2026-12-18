@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:password_hint",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.code_reset.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.code_reset.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
