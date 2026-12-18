@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:neutron_silence",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.safety_piston.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.safety_piston.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
