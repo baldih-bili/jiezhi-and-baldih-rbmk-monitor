@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:dimensional_handshake",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.cross_dimensional_herald.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.cross_dimensional_herald.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
