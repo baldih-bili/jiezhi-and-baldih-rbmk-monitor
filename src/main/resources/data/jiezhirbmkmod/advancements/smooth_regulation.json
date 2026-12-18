@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:power_trim",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.smooth_regulation.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.smooth_regulation.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
