@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:undying_trace",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.audit_final_pen.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.audit_final_pen.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
