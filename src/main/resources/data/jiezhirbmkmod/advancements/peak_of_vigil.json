@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:eternal_data",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.peak_of_vigil.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.peak_of_vigil.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
