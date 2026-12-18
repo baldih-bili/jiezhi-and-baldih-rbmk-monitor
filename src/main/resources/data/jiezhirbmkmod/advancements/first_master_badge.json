@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rights_dispatch",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_master_badge.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_master_badge.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
