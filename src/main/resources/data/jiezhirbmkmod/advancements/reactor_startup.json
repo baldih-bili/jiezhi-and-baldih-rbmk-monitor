@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:holding_critical",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.reactor_startup.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.reactor_startup.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
