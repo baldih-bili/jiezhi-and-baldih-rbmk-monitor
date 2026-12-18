@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:final_log",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.log_labyrinth.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.log_labyrinth.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
