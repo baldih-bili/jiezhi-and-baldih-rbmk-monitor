@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:probation_rights",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.temporary_elevation.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.temporary_elevation.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
