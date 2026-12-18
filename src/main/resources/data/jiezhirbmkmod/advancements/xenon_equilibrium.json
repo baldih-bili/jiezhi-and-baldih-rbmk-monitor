@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:poison_suppression",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_equilibrium.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_equilibrium.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
