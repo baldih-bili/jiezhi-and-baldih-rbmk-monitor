@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flux_decoded",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.neutron_storm.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.neutron_storm.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
