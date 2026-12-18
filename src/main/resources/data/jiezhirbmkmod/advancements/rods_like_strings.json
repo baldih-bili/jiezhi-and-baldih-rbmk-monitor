@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:extreme_position",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rods_like_strings.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rods_like_strings.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
