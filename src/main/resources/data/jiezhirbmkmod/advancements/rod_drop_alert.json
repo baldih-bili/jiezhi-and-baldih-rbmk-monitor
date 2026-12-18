@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_rod_position",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_drop_alert.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_drop_alert.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
