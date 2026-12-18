@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signal_synchronization",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.total_interlink.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.total_interlink.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
