@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:word_by_word",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.audit_legend.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.audit_legend.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
