@@ -49,6 +49,13 @@ public class GraphReplayWheel {
             return;
         }
         ((TileRbmkMonitorScreen) te).canvas().replayScroll(event.getDwheel());
+        // v18.9 成就"倒带"：客户端回放成功 → 通知服务端授予
+        try {
+            com.jiezhirbmkmod.network.ModNetwork.CHANNEL.sendToServer(
+                    new com.jiezhirbmkmod.network.msg.MessageAchievementAward("graph_replay"));
+        } catch (Throwable ignore) {
+            // 成就不影响回放
+        }
         event.setCanceled(true); // 别把回放当成翻热键栏
     }
 }
