@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_insight",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.numbers_in_core.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.numbers_in_core.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
