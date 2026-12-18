@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flashing_warning",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.buzzer_in_ear.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.buzzer_in_ear.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
