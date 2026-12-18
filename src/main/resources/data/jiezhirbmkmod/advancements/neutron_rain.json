@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:reactor_criticality",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.neutron_rain.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.neutron_rain.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
