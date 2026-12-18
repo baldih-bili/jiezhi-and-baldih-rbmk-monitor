@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:low_water_level",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.steam_separation.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.steam_separation.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
