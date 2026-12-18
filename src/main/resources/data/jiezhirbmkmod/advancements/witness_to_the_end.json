@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:silent_archive",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.witness_to_the_end.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.witness_to_the_end.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
