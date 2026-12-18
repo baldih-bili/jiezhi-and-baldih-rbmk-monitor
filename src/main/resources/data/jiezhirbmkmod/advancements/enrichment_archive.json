@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:enrichment_map",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.enrichment_archive.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.enrichment_archive.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
