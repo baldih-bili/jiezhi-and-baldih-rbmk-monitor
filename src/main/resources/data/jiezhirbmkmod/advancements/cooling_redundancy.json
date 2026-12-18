@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:long_term_cooling",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.cooling_redundancy.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.cooling_redundancy.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
