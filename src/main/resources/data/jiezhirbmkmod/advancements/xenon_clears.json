@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:fighting_xenon",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_clears.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_clears.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
