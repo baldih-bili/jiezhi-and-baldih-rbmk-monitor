@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:perfect_clone",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.template_empire.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.template_empire.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
