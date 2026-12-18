@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:never_down",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.config_copied.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.config_copied.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
