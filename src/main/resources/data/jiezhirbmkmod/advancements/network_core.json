@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:main_console_online",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.network_core.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.network_core.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
