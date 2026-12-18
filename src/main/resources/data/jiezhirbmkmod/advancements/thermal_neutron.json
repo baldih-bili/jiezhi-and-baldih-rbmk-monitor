@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:reactor_startup",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.thermal_neutron.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.thermal_neutron.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
