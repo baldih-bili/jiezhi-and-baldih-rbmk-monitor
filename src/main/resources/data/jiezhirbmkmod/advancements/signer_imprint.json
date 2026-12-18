@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:heart_of_the_signer",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_imprint.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_imprint.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
