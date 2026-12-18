@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:thermal_log",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.eye_of_flux.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.eye_of_flux.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
