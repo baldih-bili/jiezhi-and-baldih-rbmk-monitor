@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:read_the_gauge",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_alarm_light"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.cold_screen_glow.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.cold_screen_glow.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
