@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:decisive_scram",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.going_quiet.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.going_quiet.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
