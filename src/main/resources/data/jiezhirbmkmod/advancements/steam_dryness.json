@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:steam_pressure",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.steam_dryness.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.steam_dryness.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
