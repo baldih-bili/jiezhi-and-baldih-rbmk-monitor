@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:attack_defense_pact",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.trace_begins.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.trace_begins.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
