@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:turbine_gaze",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.river_of_steam.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.river_of_steam.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
