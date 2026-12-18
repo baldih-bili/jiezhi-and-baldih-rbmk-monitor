@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:interlock_guard",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.chain_of_guards.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.chain_of_guards.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
