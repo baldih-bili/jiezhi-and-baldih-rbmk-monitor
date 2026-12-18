@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:poison_dodge",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_seer.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_seer.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
