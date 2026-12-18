@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:permission_grandmaster",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_calibration.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_calibration.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
