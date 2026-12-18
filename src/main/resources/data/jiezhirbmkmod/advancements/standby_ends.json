@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:static_subsides",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.standby_ends.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.standby_ends.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
