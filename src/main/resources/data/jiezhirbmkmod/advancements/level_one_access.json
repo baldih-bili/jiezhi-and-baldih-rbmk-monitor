@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:one_badge_one_person",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.level_one_access.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.level_one_access.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
