@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:network_time_sync",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.fault_isolation.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.fault_isolation.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
