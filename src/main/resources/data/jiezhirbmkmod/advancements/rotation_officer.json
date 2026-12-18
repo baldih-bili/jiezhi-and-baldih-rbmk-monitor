@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:secret_passphrase",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_alarm_light"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rotation_officer.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rotation_officer.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
