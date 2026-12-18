@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rods_drop_true",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.melting_point.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.melting_point.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
