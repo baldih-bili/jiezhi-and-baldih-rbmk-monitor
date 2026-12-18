@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rods_seated",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.single_rod_trim.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.single_rod_trim.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
