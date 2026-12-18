@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signer_cluster",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_vault.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_vault.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
