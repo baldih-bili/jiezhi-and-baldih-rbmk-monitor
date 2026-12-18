@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_mouse_grip",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.core_pulse.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.core_pulse.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
