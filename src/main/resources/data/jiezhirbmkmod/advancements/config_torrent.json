@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:art_of_copying",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.config_torrent.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.config_torrent.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
