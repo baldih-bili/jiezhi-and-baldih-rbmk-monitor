@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:scram_afterglow",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.terminal_switch.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.terminal_switch.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
