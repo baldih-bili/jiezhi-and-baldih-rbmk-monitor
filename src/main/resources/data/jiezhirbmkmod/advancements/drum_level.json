@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:reactivity_debt",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.drum_level.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.drum_level.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
