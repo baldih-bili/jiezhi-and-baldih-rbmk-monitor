@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:broken_chain",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.scram_circuit.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.scram_circuit.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
