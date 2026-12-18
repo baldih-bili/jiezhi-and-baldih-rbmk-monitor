@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:total_survey",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.all_revealing_eye.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.all_revealing_eye.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
