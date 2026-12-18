@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:careful_shutdown",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.heat_no_more.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.heat_no_more.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
