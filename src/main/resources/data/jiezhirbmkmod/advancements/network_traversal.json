@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:hub_resonance",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.network_traversal.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.network_traversal.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
