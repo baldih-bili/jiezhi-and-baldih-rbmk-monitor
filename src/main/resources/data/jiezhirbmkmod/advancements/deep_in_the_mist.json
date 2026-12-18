@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:pressure_sentinel",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.deep_in_the_mist.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.deep_in_the_mist.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
