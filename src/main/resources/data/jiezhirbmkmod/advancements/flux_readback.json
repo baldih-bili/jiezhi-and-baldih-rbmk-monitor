@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flat_flux",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_readback.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_readback.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
