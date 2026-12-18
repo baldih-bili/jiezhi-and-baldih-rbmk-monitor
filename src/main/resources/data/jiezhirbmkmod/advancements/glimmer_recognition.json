@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_screen_report",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.glimmer_recognition.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.glimmer_recognition.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
