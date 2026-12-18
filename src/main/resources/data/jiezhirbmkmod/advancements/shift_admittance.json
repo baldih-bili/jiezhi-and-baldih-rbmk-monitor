@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:veto",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.shift_admittance.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.shift_admittance.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
