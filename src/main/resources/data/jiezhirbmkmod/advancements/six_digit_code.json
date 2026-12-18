@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:log_labyrinth",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.six_digit_code.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.six_digit_code.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
