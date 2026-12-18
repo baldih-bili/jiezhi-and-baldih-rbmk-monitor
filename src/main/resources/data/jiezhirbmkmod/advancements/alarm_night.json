@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:trace_the_cause",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.alarm_night.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.alarm_night.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
