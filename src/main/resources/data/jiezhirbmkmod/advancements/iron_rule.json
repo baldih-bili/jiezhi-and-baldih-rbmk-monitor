@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:interlock_matrix",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.iron_rule.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.iron_rule.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
