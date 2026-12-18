@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:eye_of_xenon",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.poisoning_insight.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.poisoning_insight.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
