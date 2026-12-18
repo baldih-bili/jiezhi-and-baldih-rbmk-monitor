@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:listening_to_steam",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.enrichment_decoded.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.enrichment_decoded.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
