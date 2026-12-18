@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:red_light_memory",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.unified_control.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.unified_control.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
