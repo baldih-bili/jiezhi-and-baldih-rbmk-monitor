@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rod_position",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.orderly_withdrawal.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.orderly_withdrawal.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
