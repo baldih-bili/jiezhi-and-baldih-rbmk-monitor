@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:watch_rule",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.silent_sentinel.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.silent_sentinel.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
