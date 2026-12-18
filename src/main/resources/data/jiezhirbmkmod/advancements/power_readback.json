@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:power_peaking",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.power_readback.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.power_readback.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
