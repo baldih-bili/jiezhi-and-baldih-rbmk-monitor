@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:password_sealed",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.code_hidden.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.code_hidden.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
