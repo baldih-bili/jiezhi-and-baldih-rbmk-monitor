@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:read_only_view",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.level_five_control.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.level_five_control.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
