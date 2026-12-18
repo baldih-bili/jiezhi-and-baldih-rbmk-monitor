@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:attack_rejected",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.attack_warrant.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.attack_warrant.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
