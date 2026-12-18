@@ -1,0 +1,22 @@
+{
+  "parent": "minecraft:root",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.root.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.root.description"
+    },
+    "background": "jiezhirbmkmod:textures/gui/advancements/backgrounds/rbmk.png",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
