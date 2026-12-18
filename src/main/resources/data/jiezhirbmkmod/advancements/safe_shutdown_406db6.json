@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:zero_power",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.safe_shutdown_406db6.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.safe_shutdown_406db6.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
