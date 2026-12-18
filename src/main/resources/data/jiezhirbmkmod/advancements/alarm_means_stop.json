@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:scram_circuit",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.alarm_means_stop.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.alarm_means_stop.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
