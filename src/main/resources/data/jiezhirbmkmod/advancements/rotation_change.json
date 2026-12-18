@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:clock_of_duty",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rotation_change.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rotation_change.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
