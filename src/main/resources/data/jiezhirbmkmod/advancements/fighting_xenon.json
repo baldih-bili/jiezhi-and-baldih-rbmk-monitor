@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:xenon_buildup",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.fighting_xenon.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.fighting_xenon.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
