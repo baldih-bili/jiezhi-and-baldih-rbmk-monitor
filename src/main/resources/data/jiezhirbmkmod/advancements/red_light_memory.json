@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:limit_vigilance",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.red_light_memory.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.red_light_memory.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
