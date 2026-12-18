@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:slow_in_slow_out",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.one_rod_apart.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.one_rod_apart.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
