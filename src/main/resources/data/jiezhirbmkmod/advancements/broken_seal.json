@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rights_stripped",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.broken_seal.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.broken_seal.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
