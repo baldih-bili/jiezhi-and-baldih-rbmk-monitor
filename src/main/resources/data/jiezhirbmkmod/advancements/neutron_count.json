@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:neutron_rain",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.neutron_count.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.neutron_count.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
