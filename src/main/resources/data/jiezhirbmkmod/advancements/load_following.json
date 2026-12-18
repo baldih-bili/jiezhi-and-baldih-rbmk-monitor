@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:power_readback",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.load_following.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.load_following.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
