@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:audit_final_pen",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.iron_ledger.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.iron_ledger.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
