@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:scheduled_report",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.shift_handover.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.shift_handover.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
