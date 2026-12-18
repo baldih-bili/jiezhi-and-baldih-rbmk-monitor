@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:scram_drill",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.neutron_silence.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.neutron_silence.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
