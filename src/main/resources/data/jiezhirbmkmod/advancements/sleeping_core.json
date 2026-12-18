@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:heart_of_cold_core",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.sleeping_core.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.sleeping_core.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
