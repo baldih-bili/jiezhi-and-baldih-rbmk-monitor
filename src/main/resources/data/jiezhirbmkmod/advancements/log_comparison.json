@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:logbook_filled",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.log_comparison.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.log_comparison.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
