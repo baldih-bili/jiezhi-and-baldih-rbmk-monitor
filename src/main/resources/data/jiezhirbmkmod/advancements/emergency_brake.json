@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:trained_reflex",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.emergency_brake.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.emergency_brake.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
