@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:boiling_crisis",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.steam_turbine.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.steam_turbine.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
