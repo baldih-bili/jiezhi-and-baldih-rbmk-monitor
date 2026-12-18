@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:unified_control",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.multi_screen_view.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.multi_screen_view.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
