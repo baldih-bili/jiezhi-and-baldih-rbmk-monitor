@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:night_keeper",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.keen_observation.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.keen_observation.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
