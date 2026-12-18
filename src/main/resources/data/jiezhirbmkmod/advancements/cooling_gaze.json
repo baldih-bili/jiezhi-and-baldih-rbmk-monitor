@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_temperature",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.cooling_gaze.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.cooling_gaze.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
