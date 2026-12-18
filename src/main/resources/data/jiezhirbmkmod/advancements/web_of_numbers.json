@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:peak_of_vigil",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.web_of_numbers.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.web_of_numbers.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
