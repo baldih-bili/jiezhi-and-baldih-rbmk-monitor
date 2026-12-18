@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:enrichment_vigil",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.full_concentration_view.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.full_concentration_view.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
