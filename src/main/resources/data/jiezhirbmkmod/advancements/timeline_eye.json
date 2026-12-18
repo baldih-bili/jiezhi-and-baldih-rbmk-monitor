@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:curve_replay",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.timeline_eye.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.timeline_eye.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
