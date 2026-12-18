@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:gold_seal_signature",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.issuance_witness.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.issuance_witness.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
