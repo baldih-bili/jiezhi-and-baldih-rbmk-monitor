@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:xenon_equilibrium",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.poison_redline.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.poison_redline.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
