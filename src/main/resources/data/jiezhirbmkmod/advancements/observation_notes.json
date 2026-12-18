@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:follow_the_map",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.observation_notes.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.observation_notes.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
