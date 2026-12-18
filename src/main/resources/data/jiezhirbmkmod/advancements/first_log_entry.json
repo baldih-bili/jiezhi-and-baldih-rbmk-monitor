@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:final_lockdown",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_log_entry.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_log_entry.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
