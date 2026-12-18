@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:steam_calculus",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_enrichment.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_enrichment.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
