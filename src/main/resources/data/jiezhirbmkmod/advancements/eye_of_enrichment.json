@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:deep_in_the_mist",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.eye_of_enrichment.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.eye_of_enrichment.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
