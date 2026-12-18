@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signer_firmware",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.legendary_signer.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.legendary_signer.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
