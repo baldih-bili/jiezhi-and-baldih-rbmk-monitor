@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:melting_point",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.core_running_hot.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.core_running_hot.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
