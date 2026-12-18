@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:half_step_withdrawal",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.fine_rod_tuning.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.fine_rod_tuning.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
