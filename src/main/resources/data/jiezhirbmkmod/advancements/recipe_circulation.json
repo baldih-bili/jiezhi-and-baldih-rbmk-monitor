@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:blueprint_legacy",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.recipe_circulation.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.recipe_circulation.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
