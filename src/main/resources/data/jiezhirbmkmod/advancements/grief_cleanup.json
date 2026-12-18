@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:trace_preserved",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.grief_cleanup.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.grief_cleanup.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
