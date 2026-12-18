@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:eye_in_the_dark",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.override_exposed.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.override_exposed.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
