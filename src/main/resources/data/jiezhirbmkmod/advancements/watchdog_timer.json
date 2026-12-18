@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:auto_scram",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.watchdog_timer.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.watchdog_timer.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
