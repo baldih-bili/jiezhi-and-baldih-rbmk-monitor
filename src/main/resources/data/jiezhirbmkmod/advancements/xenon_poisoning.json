@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:subcritical_count",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_poisoning.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_poisoning.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
