@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:neutron_pulse",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_vigil.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_vigil.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
