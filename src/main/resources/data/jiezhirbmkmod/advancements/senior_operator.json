@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:stacked_rights",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.senior_operator.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.senior_operator.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
