@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:xenon_clears",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_slumber.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_slumber.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
