@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:xenon_veteran",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.steam_boiler.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.steam_boiler.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
