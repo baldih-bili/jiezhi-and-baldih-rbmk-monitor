@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:zero_packet_loss",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.network_time_sync.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.network_time_sync.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
