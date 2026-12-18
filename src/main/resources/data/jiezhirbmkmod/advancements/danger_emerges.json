@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:alarm_closure",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.danger_emerges.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.danger_emerges.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
