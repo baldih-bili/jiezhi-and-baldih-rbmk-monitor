@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:quantum_link",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.ring_link.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.ring_link.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
