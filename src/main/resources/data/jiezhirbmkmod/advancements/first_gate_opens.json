@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_badge",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_gate_opens.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_gate_opens.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
