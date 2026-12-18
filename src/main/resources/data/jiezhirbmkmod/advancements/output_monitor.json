@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:pressure_balance",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.output_monitor.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.output_monitor.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
