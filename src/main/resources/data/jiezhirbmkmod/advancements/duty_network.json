@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:network_topology_map",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.duty_network.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.duty_network.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
