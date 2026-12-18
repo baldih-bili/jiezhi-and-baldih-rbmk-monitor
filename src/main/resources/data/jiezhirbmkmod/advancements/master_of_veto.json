@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:abstain_vote",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.master_of_veto.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.master_of_veto.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
