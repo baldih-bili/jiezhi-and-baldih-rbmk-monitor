@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:full_rod_array",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.scale_eye.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.scale_eye.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
