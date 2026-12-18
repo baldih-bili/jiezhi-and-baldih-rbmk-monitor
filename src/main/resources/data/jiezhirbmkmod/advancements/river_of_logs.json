@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:trace_cleanup",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.river_of_logs.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.river_of_logs.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
