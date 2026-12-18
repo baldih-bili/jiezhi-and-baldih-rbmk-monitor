@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signer_seal",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_rotation.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_rotation.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
