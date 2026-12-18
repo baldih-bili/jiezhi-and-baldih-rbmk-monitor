@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:neutron_seer",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rising_vapor.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rising_vapor.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
