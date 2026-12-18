@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_signer",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_key.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_key.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
