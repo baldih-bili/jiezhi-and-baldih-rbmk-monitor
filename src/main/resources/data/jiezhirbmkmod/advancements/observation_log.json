@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:inspection_begins",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.observation_log.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.observation_log.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
