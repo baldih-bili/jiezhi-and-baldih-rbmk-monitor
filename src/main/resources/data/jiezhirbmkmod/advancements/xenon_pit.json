@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:iodine_xenon_chain",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_pit.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_pit.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
