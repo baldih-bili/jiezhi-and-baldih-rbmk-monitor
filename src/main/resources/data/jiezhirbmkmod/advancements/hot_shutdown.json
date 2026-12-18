@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:master_of_power",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.hot_shutdown.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.hot_shutdown.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
