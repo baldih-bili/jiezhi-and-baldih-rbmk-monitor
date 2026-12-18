@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:xenon_cycle",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_readback.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_readback.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
