@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:stability_from_peril",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.the_extreme_edge.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.the_extreme_edge.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
