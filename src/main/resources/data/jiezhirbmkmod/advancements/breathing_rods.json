@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rod_veteran",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.breathing_rods.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.breathing_rods.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
