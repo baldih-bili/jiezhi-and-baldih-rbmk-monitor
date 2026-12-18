@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:network_core",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.zero_packet_loss.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.zero_packet_loss.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
