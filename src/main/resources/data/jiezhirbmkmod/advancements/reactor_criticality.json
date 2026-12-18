@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:thermal_silence",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.reactor_criticality.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.reactor_criticality.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
