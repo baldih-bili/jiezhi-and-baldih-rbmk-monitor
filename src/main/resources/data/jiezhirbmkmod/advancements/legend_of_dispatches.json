@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:message_matrix",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.legend_of_dispatches.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.legend_of_dispatches.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
