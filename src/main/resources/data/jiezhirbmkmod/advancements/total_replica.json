@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:card_identical",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.total_replica.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.total_replica.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
