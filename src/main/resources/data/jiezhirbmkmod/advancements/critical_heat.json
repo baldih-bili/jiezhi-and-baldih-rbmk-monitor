@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:cooling_down",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.critical_heat.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.critical_heat.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
