@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:data_verify",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.snapshot_sync.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.snapshot_sync.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
