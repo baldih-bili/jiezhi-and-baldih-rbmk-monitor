@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:neutron_flux",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_rising.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_rising.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
