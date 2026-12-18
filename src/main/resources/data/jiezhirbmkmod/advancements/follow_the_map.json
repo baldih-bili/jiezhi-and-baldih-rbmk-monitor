@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:hawk_eyed",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.follow_the_map.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.follow_the_map.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
