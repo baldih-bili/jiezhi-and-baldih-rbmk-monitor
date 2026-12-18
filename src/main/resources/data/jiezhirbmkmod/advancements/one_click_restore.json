@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:total_replica",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.one_click_restore.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.one_click_restore.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
