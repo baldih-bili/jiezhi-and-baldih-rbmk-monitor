@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:power_plateau",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.measured_rise.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.measured_rise.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
