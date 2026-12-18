@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:link_aggregation",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.long_range_handshake.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.long_range_handshake.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
