@@ -82,6 +82,13 @@ public final class DutyTimeline {
     private static File storeFile;
     private static boolean loaded;
     private static boolean warned;
+    /** v18.9 最近一次 ALERT 时刻（毫秒），供"告警即响应"成就判定 */
+    private static volatile long lastAlertMs;
+
+    /** 最近一次告警时刻（毫秒），无告警则为 0。 */
+    public static long lastAlertMs() {
+        return lastAlertMs;
+    }
 
     private DutyTimeline() {
     }
@@ -142,6 +149,16 @@ public final class DutyTimeline {
 
     /** 记一条事件；kind 用大写短词，如 AUDIT / ALERT / SCRAM / GUARD / LINK / CARTRIDGE。 */
     public static void record(String kind, String actor, String detail, World world, BlockPos pos) {
+        // v18.9 值班日志成就：中心枢纽挂钩，六类事件全覆盖（隔离异常，绝不影响日志）
+        try {
+            AchievementTracker.onTimeline(kind, actor, detail);
+        } catch (Throwable ignore) {
+            // 成就失败不影响玩法
+        }
+        // ALERT 时间戳供"告警即响应"判定（30s 内打开告警屏）
+        if ("ALERT".equals(kind)) {
+            lastAlertMs = System.currentTimeMillis();
+        }
         int dim = world == null ? 0 : world.provider.getDimension();
         Event e = new Event(System.currentTimeMillis(), kind, actor, detail, dim, pos);
         synchronized (LOCK) {
