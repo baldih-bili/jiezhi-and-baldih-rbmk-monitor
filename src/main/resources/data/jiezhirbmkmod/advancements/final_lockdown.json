@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:revocation_storm",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.final_lockdown.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.final_lockdown.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
