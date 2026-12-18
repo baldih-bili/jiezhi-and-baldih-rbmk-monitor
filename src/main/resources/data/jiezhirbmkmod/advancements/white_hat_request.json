@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:veto_power",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.white_hat_request.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.white_hat_request.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
