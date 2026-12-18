@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:dance_of_neutrons",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.neutron_compass.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.neutron_compass.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
