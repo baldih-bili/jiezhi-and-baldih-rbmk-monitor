@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:attack_legend",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.absolute_veto.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.absolute_veto.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
