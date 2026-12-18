@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:carousel_watch",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.carousel_rhythm.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.carousel_rhythm.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
