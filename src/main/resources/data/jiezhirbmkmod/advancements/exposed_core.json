@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:edge_of_meltdown",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.exposed_core.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.exposed_core.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
