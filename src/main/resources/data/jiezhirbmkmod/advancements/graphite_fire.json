@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:brink_of_disaster",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.graphite_fire.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.graphite_fire.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
