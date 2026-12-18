@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flux_whispers",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_hunter.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_hunter.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
