@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signer_maintenance",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_alarm_light"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_self_test.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_self_test.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
