@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:looking_from_abyss",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.safety_interlock.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.safety_interlock.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
