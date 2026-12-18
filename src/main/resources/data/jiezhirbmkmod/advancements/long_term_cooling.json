@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:safe_shutdown_406db6",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.long_term_cooling.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.long_term_cooling.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
