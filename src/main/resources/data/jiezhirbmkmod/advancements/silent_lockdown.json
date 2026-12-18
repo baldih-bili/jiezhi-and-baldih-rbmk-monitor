@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:violation_expulsion",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.silent_lockdown.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.silent_lockdown.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
