@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:lock_lifted",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.iron_bolt.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.iron_bolt.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
