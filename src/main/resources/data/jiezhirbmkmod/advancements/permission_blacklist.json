@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:permanent_revocation",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.permission_blacklist.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.permission_blacklist.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
