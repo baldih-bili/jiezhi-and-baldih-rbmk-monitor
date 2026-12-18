@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:clone_a_thousand",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_tape_write.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_tape_write.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
