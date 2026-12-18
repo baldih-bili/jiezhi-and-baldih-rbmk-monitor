@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:permission_refactor",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.whitelist_guest.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.whitelist_guest.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
