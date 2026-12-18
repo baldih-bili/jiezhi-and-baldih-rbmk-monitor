@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:chain_of_command",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.dimensional_handshake.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.dimensional_handshake.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
