@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:eye_of_a_thousand_machines",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.core_chronicle.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.core_chronicle.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
