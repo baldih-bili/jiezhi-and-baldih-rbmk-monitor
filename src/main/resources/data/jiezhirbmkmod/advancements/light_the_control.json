@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rewind",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.light_the_control.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.light_the_control.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
