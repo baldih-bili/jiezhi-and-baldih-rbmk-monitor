@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:curve_puzzle",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.time_traveler.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.time_traveler.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
