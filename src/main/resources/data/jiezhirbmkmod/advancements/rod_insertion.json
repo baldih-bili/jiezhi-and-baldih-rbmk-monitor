@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:core_sealed",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_insertion.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_insertion.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
