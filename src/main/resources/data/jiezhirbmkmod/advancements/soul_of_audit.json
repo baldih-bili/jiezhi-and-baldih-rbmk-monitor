@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:audit_committee",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.soul_of_audit.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.soul_of_audit.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
