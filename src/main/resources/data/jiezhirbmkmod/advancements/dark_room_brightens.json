@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:screen_light_in_eyes",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.dark_room_brightens.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.dark_room_brightens.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
