@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:roster_founded",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.one_badge_one_person.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.one_badge_one_person.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
