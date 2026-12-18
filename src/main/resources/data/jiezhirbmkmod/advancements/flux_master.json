@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:neutron_storm",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_master.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_master.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
