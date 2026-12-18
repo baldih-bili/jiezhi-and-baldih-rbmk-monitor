@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:steam_ledger",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.turbine_gaze.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.turbine_gaze.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
