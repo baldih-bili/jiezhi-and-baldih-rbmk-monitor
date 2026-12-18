@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:feedwater_supply",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.steady_pressure.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.steady_pressure.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
