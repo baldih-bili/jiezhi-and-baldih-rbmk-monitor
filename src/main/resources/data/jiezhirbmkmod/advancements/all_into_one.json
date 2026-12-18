@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:dimensional_trunk",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.all_into_one.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.all_into_one.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
