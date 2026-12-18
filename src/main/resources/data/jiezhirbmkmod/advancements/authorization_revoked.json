@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:badge_voided",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.authorization_revoked.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.authorization_revoked.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
