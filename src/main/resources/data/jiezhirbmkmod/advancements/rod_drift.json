@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:withdrawal_ban",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_drift.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_drift.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
