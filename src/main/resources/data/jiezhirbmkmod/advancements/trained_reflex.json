@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:shutdown_oath",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.trained_reflex.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.trained_reflex.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
