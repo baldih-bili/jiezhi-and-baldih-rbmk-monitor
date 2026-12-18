@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:cold_line_patrol",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.thermal_log.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.thermal_log.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
