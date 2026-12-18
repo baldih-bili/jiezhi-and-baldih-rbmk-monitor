@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:keycard_distribution",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.final_signature.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.final_signature.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
