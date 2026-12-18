@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:final_code",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.code_fuse.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.code_fuse.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
