@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:threshold_trigger",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.interlock_guard.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.interlock_guard.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
