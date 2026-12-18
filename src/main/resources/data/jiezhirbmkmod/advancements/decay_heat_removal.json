@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:power_master",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.decay_heat_removal.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.decay_heat_removal.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
