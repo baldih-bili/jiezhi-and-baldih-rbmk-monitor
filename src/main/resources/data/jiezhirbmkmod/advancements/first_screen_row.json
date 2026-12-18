@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:standby_ends",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_screen_row.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_screen_row.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
