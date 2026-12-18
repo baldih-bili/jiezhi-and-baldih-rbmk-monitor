@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rods_like_strings",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.decay_heat.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.decay_heat.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
