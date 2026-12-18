@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:level_seven_core",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.level_eight_decree.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.level_eight_decree.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
