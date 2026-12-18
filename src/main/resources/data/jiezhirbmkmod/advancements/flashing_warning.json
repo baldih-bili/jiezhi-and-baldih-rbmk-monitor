@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:deep_insertion",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flashing_warning.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flashing_warning.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
