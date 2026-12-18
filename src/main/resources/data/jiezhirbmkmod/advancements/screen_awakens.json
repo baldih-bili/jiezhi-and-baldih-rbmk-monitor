@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_green_glyph",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.screen_awakens.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.screen_awakens.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
