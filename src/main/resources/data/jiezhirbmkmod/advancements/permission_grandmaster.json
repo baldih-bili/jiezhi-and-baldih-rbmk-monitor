@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:permission_watch",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.permission_grandmaster.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.permission_grandmaster.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
