@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:full_screen_clone",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.blueprint_legacy.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.blueprint_legacy.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
