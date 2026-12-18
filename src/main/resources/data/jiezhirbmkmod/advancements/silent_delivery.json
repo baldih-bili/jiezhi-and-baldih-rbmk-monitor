@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:global_broadcast",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.silent_delivery.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.silent_delivery.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
