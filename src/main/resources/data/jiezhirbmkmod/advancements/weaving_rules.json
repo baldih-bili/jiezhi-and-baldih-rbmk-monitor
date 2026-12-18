@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:watchdog_timer",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.weaving_rules.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.weaving_rules.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
