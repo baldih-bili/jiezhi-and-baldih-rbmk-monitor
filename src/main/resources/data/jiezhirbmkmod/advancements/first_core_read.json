@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:glimmer_recognition",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_core_read.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_core_read.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
