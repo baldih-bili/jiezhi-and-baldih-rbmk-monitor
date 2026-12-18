@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_glance_readout",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.gentle_knob_turn.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.gentle_knob_turn.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
