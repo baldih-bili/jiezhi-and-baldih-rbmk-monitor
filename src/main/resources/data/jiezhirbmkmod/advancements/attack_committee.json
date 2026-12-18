@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:attack_review",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.attack_committee.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.attack_committee.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
