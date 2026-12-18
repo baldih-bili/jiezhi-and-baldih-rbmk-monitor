@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:override_request",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.permission_matrix.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.permission_matrix.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
