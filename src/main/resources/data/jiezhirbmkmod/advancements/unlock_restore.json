@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:lockdown_order",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.unlock_restore.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.unlock_restore.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
