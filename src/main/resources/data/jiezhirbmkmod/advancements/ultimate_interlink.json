@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:link_resonance",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.ultimate_interlink.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.ultimate_interlink.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
