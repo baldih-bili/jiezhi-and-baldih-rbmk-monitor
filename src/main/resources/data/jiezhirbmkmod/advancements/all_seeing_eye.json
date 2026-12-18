@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:records_like_a_mountain",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.all_seeing_eye.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.all_seeing_eye.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
