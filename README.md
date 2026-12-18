@@ -259,6 +259,7 @@ watch list / del N / clear       规则管理
 - **警报器渲染 API**：右键打开独立的 RBMK 警报器面板，底部切换 `Baldih` / `节枝` 后点「保存」。选择按方块保存在存档中。开启闪灯且警报器触发时，两种模式都提供全向彩色点光，但只交给所选后端。节枝模式需要客户端安装节枝特效工具 5.8.0 或兼容版本；未安装时使用 Baldih。本选项不改变音效或原版方块亮度。多人游戏建议两端使用同一构建（本构建协议 13）。
 
 - **值班时间线**：审计、告警升降级、SCRAM、防护链与联动动作汇成一条流水，落盘 `rbmk_timeline.jsonl`（内存保留最近 500 条）。终端 `timeline [n|gui|export]` 分别打印最近事件、打开可翻阅的 GUI、导出 `rbmk_export/duty_timeline.csv` 与 `.html`。
+- **值班日志成就（18.9）**：原版成就页单开一页「RBMK 值班日志」，**1012 项成就**分四大主题——值班监控 / 反应堆操作 / 权限安全 / 自动化网络，含玩家级、机组级（全服共享）与隐藏暗档。名字由四个 AI 子代理生成 1120 个候选、去重筛选 1012 个有意义项。**链式进阶（像原版）**：每个统计维度是一条成就链，链头 parent=根，后续成就 parent 指向前一个——完成当前成就后其"升级版"（下一阈值）才在成就页解锁显示，紧紧相扣（17 条链、0 断链）。判定用通用计数器引擎 `AchievementTracker`：17 个统计维度（开屏/SCRAM/status/告警/watch触发/链接/审计/卡带等）在现有事件点递增，成就绑定 `achievement_map.txt` 里的键+阈值，达到即授予；计数落盘 `rbmk_counters.dat`，机组级里程碑落盘 `rbmk_milestones.dat` 并补授后加入玩家。无任何新增物品。资源生成 `tools/make_advancements_big.py`、自检 `tools/check_advancements.py`；完整清单见 `promo/成就清单-全部1012项.md` / `.csv`。
 - **告警联动矩阵**：终端 `link 3 do alarm`（1=预警 / 2=危急 / 3=熔毁）。规则按控制台为键落盘 `rbmk_link.json`，动作支持 `alarm / scram / audit / msg <文本> / redstone <x> <y> <z> <0-15> / light`，每秒扫一次、同规则 10 秒冷却，命中同时写审计与时间线。配置项 `security.allowAlarmLink` 默认开。
 - **数据卡带 `rbmk_data_cartridge`**：右键控制台绑定 → 潜行 + 右键写入当前堆况快照（物品 NBT）→ 普通右键离线读数；终端 `cartridge` 回放手持卡带。
 - **结构扫描仪 `rbmk_structure_scanner`**：右键 4×3 屏任意零件，逐格核对 12 块零件与朝向，并报告拼接矩阵模块数 / 主控 / 倾角。
