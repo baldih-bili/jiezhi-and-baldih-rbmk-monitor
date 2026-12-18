@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_core_read",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.readout_stream.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.readout_stream.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
