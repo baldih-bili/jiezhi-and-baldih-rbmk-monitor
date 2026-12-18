@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rod_control_touch",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_lock.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_lock.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
