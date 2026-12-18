@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:password_log",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.code_verify.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.code_verify.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
