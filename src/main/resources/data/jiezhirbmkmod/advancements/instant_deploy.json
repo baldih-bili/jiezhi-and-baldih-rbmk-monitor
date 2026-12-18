@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:config_backup",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.instant_deploy.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.instant_deploy.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
