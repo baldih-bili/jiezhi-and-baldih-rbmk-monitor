@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:inspection_log",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_alarm_light"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.records_bound.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.records_bound.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
