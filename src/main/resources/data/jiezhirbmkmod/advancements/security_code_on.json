@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:witness_to_the_end",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.security_code_on.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.security_code_on.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
