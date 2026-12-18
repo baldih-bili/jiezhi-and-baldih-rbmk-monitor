@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:permission_cap",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.exceptional_raise.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.exceptional_raise.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
