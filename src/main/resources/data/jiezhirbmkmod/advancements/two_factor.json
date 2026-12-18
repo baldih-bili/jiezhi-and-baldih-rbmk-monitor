@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:one_time_code",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.two_factor.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.two_factor.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
