@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:full_thermal_view",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_tide.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_tide.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
