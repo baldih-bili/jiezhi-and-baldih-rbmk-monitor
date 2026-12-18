@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:badge_custodian",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.chief_issuer.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.chief_issuer.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
