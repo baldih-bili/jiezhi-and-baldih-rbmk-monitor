@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:hair_s_breadth",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.brink_of_disaster.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.brink_of_disaster.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
