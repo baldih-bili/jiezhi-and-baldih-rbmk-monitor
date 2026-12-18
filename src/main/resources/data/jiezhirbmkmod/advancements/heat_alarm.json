@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:curbing_the_rise",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.heat_alarm.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.heat_alarm.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
