@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:enrichment_decoded",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.concentration_eye.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.concentration_eye.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
