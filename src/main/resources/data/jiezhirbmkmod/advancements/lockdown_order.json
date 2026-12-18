@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:gate_lockdown",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.lockdown_order.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.lockdown_order.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
