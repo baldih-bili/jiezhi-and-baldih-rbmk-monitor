@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:tiered_signing",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.gold_seal_signature.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.gold_seal_signature.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
