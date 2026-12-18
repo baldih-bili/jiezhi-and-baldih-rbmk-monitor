@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:chief_sentinel",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.last_guardian.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.last_guardian.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
