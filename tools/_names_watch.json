@@ -1,0 +1,1682 @@
+[
+  {
+    "zh": "初启屏幕",
+    "en": "First Screen On",
+    "desc_zh": "第一次点亮监控屏，冷光映入眼帘",
+    "desc_en": "The monitor lights up for the first time, cold glow flooding your eyes"
+  },
+  {
+    "zh": "冷屏初照",
+    "en": "Cold Screen Glow",
+    "desc_zh": "冷色屏光首次照亮寂静的值班室",
+    "desc_en": "Cold screen light fills the silent duty room for the first time"
+  },
+  {
+    "zh": "第一眼读数",
+    "en": "First Glance Readout",
+    "desc_zh": "第一次读取堆芯传来的数字",
+    "desc_en": "You read the numbers from the core for the very first time"
+  },
+  {
+    "zh": "点亮中控",
+    "en": "Light The Control",
+    "desc_zh": "唤醒沉睡中的中控室主屏",
+    "desc_en": "You wake the sleeping main screens of the control room"
+  },
+  {
+    "zh": "屏前初立",
+    "en": "First Watch Post",
+    "desc_zh": "初次站在监控屏前值守",
+    "desc_en": "You stand before the monitoring screen on duty for the first time"
+  },
+  {
+    "zh": "绿字初现",
+    "en": "First Green Glyph",
+    "desc_zh": "屏幕跳出第一行绿色字符",
+    "desc_en": "The first line of green glyphs appears across the screen"
+  },
+  {
+    "zh": "旋钮轻启",
+    "en": "Gentle Knob Turn",
+    "desc_zh": "轻轻旋开监控屏的电源",
+    "desc_en": "You gently turn the monitor's power knob to life"
+  },
+  {
+    "zh": "静室微光",
+    "en": "Faint Room Light",
+    "desc_zh": "寂静控制室亮起第一缕微光",
+    "desc_en": "A first faint glow rises in the silent control room"
+  },
+  {
+    "zh": "初见波形",
+    "en": "First Waveform",
+    "desc_zh": "第一次看见堆芯波形起伏",
+    "desc_en": "You watch the core waveform rise and fall for the first time"
+  },
+  {
+    "zh": "屏幕苏醒",
+    "en": "Screen Awakens",
+    "desc_zh": "监控屏从待机中缓缓苏醒",
+    "desc_en": "The monitor slowly awakens out of standby mode"
+  },
+  {
+    "zh": "初识界面",
+    "en": "First Interface",
+    "desc_zh": "第一次看清监控界面的布局",
+    "desc_en": "You make out the monitor interface layout for the first time"
+  },
+  {
+    "zh": "白噪初歇",
+    "en": "Static Subsides",
+    "desc_zh": "屏幕雪花散去显出流动的数据",
+    "desc_en": "Screen static clears to reveal the flowing data beneath"
+  },
+  {
+    "zh": "值班首屏",
+    "en": "First Duty Screen",
+    "desc_zh": "值班开始时打开的第一块屏幕",
+    "desc_en": "The very first screen you open at the start of your shift"
+  },
+  {
+    "zh": "屏光入眼",
+    "en": "Screen Light In Eyes",
+    "desc_zh": "屏光第一次刺入疲惫的双眼",
+    "desc_en": "Screen light pierces your weary eyes for the very first time"
+  },
+  {
+    "zh": "初触按键",
+    "en": "First Key Touch",
+    "desc_zh": "第一次按下监控屏上的按键",
+    "desc_en": "You press the monitor's keys for the very first time"
+  },
+  {
+    "zh": "待机终结",
+    "en": "Standby Ends",
+    "desc_zh": "结束待机让屏幕开始工作",
+    "desc_en": "You end standby and let the screens begin their work"
+  },
+  {
+    "zh": "初阅屏报",
+    "en": "First Screen Report",
+    "desc_zh": "第一次阅读屏幕上显示的数据简报",
+    "desc_en": "You read the data briefing on the screen for the first time"
+  },
+  {
+    "zh": "暗室初明",
+    "en": "Dark Room Brightens",
+    "desc_zh": "黑暗的中控室第一次亮起",
+    "desc_en": "The dark control room brightens for the very first time"
+  },
+  {
+    "zh": "初扫全屏",
+    "en": "First Full Scan",
+    "desc_zh": "目光第一次扫过整面屏幕",
+    "desc_en": "Your gaze sweeps across the whole screen for the first time"
+  },
+  {
+    "zh": "屏列初启",
+    "en": "First Screen Row",
+    "desc_zh": "第一次点亮整排监控屏幕",
+    "desc_en": "You light up an entire row of monitors for the first time"
+  },
+  {
+    "zh": "微光辨识",
+    "en": "Glimmer Recognition",
+    "desc_zh": "在微光中辨出屏幕的轮廓",
+    "desc_en": "You trace the screen's outline in the faint light"
+  },
+  {
+    "zh": "初握鼠标",
+    "en": "First Mouse Grip",
+    "desc_zh": "第一次握住鼠标浏览监控画面",
+    "desc_en": "You grip the mouse to browse the monitors for the first time"
+  },
+  {
+    "zh": "屏幕问候",
+    "en": "Screen Greeting",
+    "desc_zh": "屏幕首次向你展开运行数据",
+    "desc_en": "The screen unfolds its operation data to you for the first time"
+  },
+  {
+    "zh": "值守开端",
+    "en": "Watch Begins",
+    "desc_zh": "值守生涯从这块屏幕开始",
+    "desc_en": "Your watch career begins with this single screen"
+  },
+  {
+    "zh": "堆芯初读",
+    "en": "First Core Read",
+    "desc_zh": "第一次读取堆芯的核心参数",
+    "desc_en": "You read the core's vital parameters for the very first time"
+  },
+  {
+    "zh": "核心脉搏",
+    "en": "Core Pulse",
+    "desc_zh": "捕捉到堆芯跳动的脉搏",
+    "desc_en": "You catch the pulsing heartbeat of the reactor core"
+  },
+  {
+    "zh": "数据之海",
+    "en": "Sea Of Data",
+    "desc_zh": "淹没在堆芯数据的海洋里",
+    "desc_en": "You find yourself immersed in a sea of core data"
+  },
+  {
+    "zh": "堆芯低语",
+    "en": "Core Whispers",
+    "desc_zh": "听见堆芯低语的细微变化",
+    "desc_en": "You hear the subtle whispers of the reactor core"
+  },
+  {
+    "zh": "读数如流",
+    "en": "Readout Stream",
+    "desc_zh": "堆芯读数如河流不断淌过",
+    "desc_en": "Core readouts stream past you like an endless river"
+  },
+  {
+    "zh": "芯温在握",
+    "en": "Core Heat In Hand",
+    "desc_zh": "堆芯温度尽在掌握之中",
+    "desc_en": "The core temperature rests firmly in your hands"
+  },
+  {
+    "zh": "洞察堆芯",
+    "en": "Core Insight",
+    "desc_zh": "一眼看穿堆芯的运行状态",
+    "desc_en": "A single glance reveals the operating state of the core"
+  },
+  {
+    "zh": "数据捕手",
+    "en": "Data Catcher",
+    "desc_zh": "敏锐捕捉每一帧堆芯数据",
+    "desc_en": "You sharply catch every single frame of core data"
+  },
+  {
+    "zh": "堆芯档案",
+    "en": "Core Archive",
+    "desc_zh": "翻阅堆芯运行的历史档案",
+    "desc_en": "You browse through the archive of the core's history"
+  },
+  {
+    "zh": "读数为伴",
+    "en": "Readout Companion",
+    "desc_zh": "与跳动的读数彻夜相伴",
+    "desc_en": "You spend the whole night accompanied by dancing readouts"
+  },
+  {
+    "zh": "芯中有数",
+    "en": "Numbers In Core",
+    "desc_zh": "堆芯之中自有定量的答案",
+    "desc_en": "The core holds its own precisely quantified answers"
+  },
+  {
+    "zh": "核心体检",
+    "en": "Core Checkup",
+    "desc_zh": "为堆芯做一次全面读数体检",
+    "desc_en": "You give the reactor core a full readout checkup"
+  },
+  {
+    "zh": "数据凝视",
+    "en": "Data Gaze",
+    "desc_zh": "久久凝视堆芯数据不肯移开",
+    "desc_en": "You gaze at the core data without looking away"
+  },
+  {
+    "zh": "堆芯心跳",
+    "en": "Core Heartbeat",
+    "desc_zh": "感受堆芯稳定的心跳节律",
+    "desc_en": "You feel the steady heartbeat rhythm of the core"
+  },
+  {
+    "zh": "数值脉动",
+    "en": "Pulsing Values",
+    "desc_zh": "数值随堆芯的呼吸而脉动",
+    "desc_en": "Values pulse in rhythm with the breathing of the core"
+  },
+  {
+    "zh": "读懂堆芯",
+    "en": "Read The Core",
+    "desc_zh": "真正读懂堆芯的语言",
+    "desc_en": "You truly learn to read the language of the core"
+  },
+  {
+    "zh": "核心透视",
+    "en": "Core Clairvoyance",
+    "desc_zh": "透过屏幕看穿堆芯的内部",
+    "desc_en": "You see straight through the screen into the core itself"
+  },
+  {
+    "zh": "数据守望",
+    "en": "Data Vigil",
+    "desc_zh": "守望堆芯每一秒的数据",
+    "desc_en": "You watch over the core's data every single second"
+  },
+  {
+    "zh": "堆芯笔记",
+    "en": "Core Notes",
+    "desc_zh": "记下堆芯每一次的读数变化",
+    "desc_en": "You note down every change in the core's readouts"
+  },
+  {
+    "zh": "参数全览",
+    "en": "Full Parameter View",
+    "desc_zh": "一览堆芯全部的运行参数",
+    "desc_en": "You take in all the operating parameters of the core"
+  },
+  {
+    "zh": "读尽千行",
+    "en": "Thousand Lines Read",
+    "desc_zh": "读完屏幕上一千行堆芯数据",
+    "desc_en": "You read a thousand lines of core data on the screen"
+  },
+  {
+    "zh": "堆芯脉搏图",
+    "en": "Core Pulse Chart",
+    "desc_zh": "描出堆芯脉动的完整曲线",
+    "desc_en": "You trace the complete curve of the core's pulse"
+  },
+  {
+    "zh": "初探温度",
+    "en": "First Temperature",
+    "desc_zh": "第一次读取堆芯的温度",
+    "desc_en": "You read the core temperature for the very first time"
+  },
+  {
+    "zh": "温度之眼",
+    "en": "Eye Of Temperature",
+    "desc_zh": "目光锁定每一度的温度变化",
+    "desc_en": "Your eyes lock onto every single degree of change"
+  },
+  {
+    "zh": "冷热之间",
+    "en": "Between Hot And Cold",
+    "desc_zh": "洞察堆芯冷热之间的分界",
+    "desc_en": "You discern the fine boundary between hot and cold"
+  },
+  {
+    "zh": "温升警戒",
+    "en": "Rising Heat Alert",
+    "desc_zh": "留意每一度异常的温升",
+    "desc_en": "You watch carefully for every abnormal rise in temperature"
+  },
+  {
+    "zh": "冷却凝望",
+    "en": "Cooling Gaze",
+    "desc_zh": "凝视冷却系统的温度走向",
+    "desc_en": "You gaze at the thermal trend of the cooling system"
+  },
+  {
+    "zh": "热度可读",
+    "en": "Heat Readable",
+    "desc_zh": "把模糊的热度读成精确数字",
+    "desc_en": "You turn vague heat into precisely readable numbers"
+  },
+  {
+    "zh": "温度曲线",
+    "en": "Thermal Curve",
+    "desc_zh": "描摹温度起伏的曲线",
+    "desc_en": "You trace the curving line of rising temperature"
+  },
+  {
+    "zh": "灼热数据",
+    "en": "Scorching Data",
+    "desc_zh": "读取灼热通道内的温度",
+    "desc_en": "You read the temperature inside the scorching channels"
+  },
+  {
+    "zh": "恒温室守",
+    "en": "Constant Temp Watch",
+    "desc_zh": "守着恒温区使其不偏离",
+    "desc_en": "You guard the constant zone and keep it from drifting"
+  },
+  {
+    "zh": "温差洞察",
+    "en": "Gradient Insight",
+    "desc_zh": "察觉各通道之间的温差",
+    "desc_en": "You notice the temperature gaps between the channels"
+  },
+  {
+    "zh": "升温预感",
+    "en": "Rising Premonition",
+    "desc_zh": "预感到温升即将到来",
+    "desc_en": "You sense a rise in temperature approaching"
+  },
+  {
+    "zh": "热电之眸",
+    "en": "Thermocouple Eye",
+    "desc_zh": "如热电偶一般精准读数",
+    "desc_en": "You read as precisely as a thermocouple ever could"
+  },
+  {
+    "zh": "温度守望者",
+    "en": "Temperature Watcher",
+    "desc_zh": "长夜守望堆芯的温度变化",
+    "desc_en": "You watch the core's temperature through the long night"
+  },
+  {
+    "zh": "冷线巡逻",
+    "en": "Cold Line Patrol",
+    "desc_zh": "巡逻每一条低温的管线",
+    "desc_en": "You patrol every single low-temperature pipeline"
+  },
+  {
+    "zh": "热度解码",
+    "en": "Heat Decoded",
+    "desc_zh": "解码温度背后隐藏的信号",
+    "desc_en": "You decode the hidden signals behind the temperature"
+  },
+  {
+    "zh": "温压同读",
+    "en": "Temp And Pressure",
+    "desc_zh": "同时读取温度与压力的数值",
+    "desc_en": "You read temperature and pressure values at the same time"
+  },
+  {
+    "zh": "过温哨兵",
+    "en": "Overheat Sentinel",
+    "desc_zh": "站岗盯防过热的发生",
+    "desc_en": "You stand sentinel against the risk of overheating"
+  },
+  {
+    "zh": "温度日志",
+    "en": "Thermal Log",
+    "desc_zh": "记下一整夜的温度日志",
+    "desc_en": "You record a whole night's worth of temperature logs"
+  },
+  {
+    "zh": "冷热平衡",
+    "en": "Thermal Balance",
+    "desc_zh": "维持冷热之间的微妙平衡",
+    "desc_en": "You maintain the delicate balance between hot and cold"
+  },
+  {
+    "zh": "温域全览",
+    "en": "Full Thermal View",
+    "desc_zh": "总览所有通道的温度区域",
+    "desc_en": "You survey the temperature field of every channel"
+  },
+  {
+    "zh": "初见通量",
+    "en": "First Flux",
+    "desc_zh": "第一次读取中子通量",
+    "desc_en": "You read the neutron flux for the very first time"
+  },
+  {
+    "zh": "通量之眼",
+    "en": "Eye Of Flux",
+    "desc_zh": "目光如炬锁定中子通量",
+    "desc_en": "Your eyes burn brightly into the neutron flux"
+  },
+  {
+    "zh": "中子脉搏",
+    "en": "Neutron Pulse",
+    "desc_zh": "感受中子流的脉动节律",
+    "desc_en": "You feel the pulsing rhythm of the neutron flow"
+  },
+  {
+    "zh": "通量潮汐",
+    "en": "Flux Tide",
+    "desc_zh": "观察通量如潮水般涨落",
+    "desc_en": "You watch the flux rise and fall like the tide"
+  },
+  {
+    "zh": "通量图谱",
+    "en": "Flux Map",
+    "desc_zh": "绘制中子通量的分布图谱",
+    "desc_en": "You map out the distribution of the neutron flux"
+  },
+  {
+    "zh": "中子之舞",
+    "en": "Dance Of Neutrons",
+    "desc_zh": "凝望中子飞舞的轨迹",
+    "desc_en": "You gaze at the dancing trajectories of the neutrons"
+  },
+  {
+    "zh": "通量守望",
+    "en": "Flux Vigil",
+    "desc_zh": "彻夜守望通量的起伏",
+    "desc_en": "You keep vigil over the flux throughout the night"
+  },
+  {
+    "zh": "临界边缘",
+    "en": "Edge Of Criticality",
+    "desc_zh": "盯住临界边缘的通量值",
+    "desc_en": "You watch the flux value at the edge of criticality"
+  },
+  {
+    "zh": "通量低语",
+    "en": "Flux Whispers",
+    "desc_zh": "听见通量变化的低语",
+    "desc_en": "You hear the quiet whispers of changing flux"
+  },
+  {
+    "zh": "中子罗盘",
+    "en": "Neutron Compass",
+    "desc_zh": "以中子通量为指引的罗盘",
+    "desc_en": "A compass that takes the neutron flux as its guide"
+  },
+  {
+    "zh": "通量解码",
+    "en": "Flux Decoded",
+    "desc_zh": "解读通量分布隐藏的密码",
+    "desc_en": "You decipher the hidden code of the flux distribution"
+  },
+  {
+    "zh": "流强洞察",
+    "en": "Flux Insight",
+    "desc_zh": "洞察中子流强的细微变化",
+    "desc_en": "You discern the subtle changes in neutron flux intensity"
+  },
+  {
+    "zh": "通量猎手",
+    "en": "Flux Hunter",
+    "desc_zh": "追踪每一缕通量异常",
+    "desc_en": "You hunt down every single trace of flux anomaly"
+  },
+  {
+    "zh": "通量之书",
+    "en": "Book Of Flux",
+    "desc_zh": "翻阅通量记录的长卷",
+    "desc_en": "You leaf through the long scroll of flux records"
+  },
+  {
+    "zh": "中子风暴",
+    "en": "Neutron Storm",
+    "desc_zh": "直面通量暴涨的风暴",
+    "desc_en": "You face a storm of surging neutron flux head on"
+  },
+  {
+    "zh": "通量平衡",
+    "en": "Flux Balance",
+    "desc_zh": "维持通量分布的均衡",
+    "desc_en": "You maintain the even balance of the flux distribution"
+  },
+  {
+    "zh": "通量回响",
+    "en": "Flux Echo",
+    "desc_zh": "捕捉通量深处的回响",
+    "desc_en": "You capture the echoes hidden deep within the flux"
+  },
+  {
+    "zh": "临界凝视",
+    "en": "Critical Gaze",
+    "desc_zh": "凝视临界点上的通量",
+    "desc_en": "You stare at the flux right at the critical point"
+  },
+  {
+    "zh": "通量大师",
+    "en": "Flux Master",
+    "desc_zh": "通量的变化尽在掌握",
+    "desc_en": "You hold every change of the flux in your hands"
+  },
+  {
+    "zh": "中子先知",
+    "en": "Neutron Seer",
+    "desc_zh": "预见通量下一步的走向",
+    "desc_en": "You foresee the next turn the flux will take"
+  },
+  {
+    "zh": "初读蒸汽",
+    "en": "First Steam",
+    "desc_zh": "第一次读取蒸汽的产量",
+    "desc_en": "You read the steam output for the very first time"
+  },
+  {
+    "zh": "蒸汽脉搏",
+    "en": "Steam Pulse",
+    "desc_zh": "捕捉蒸汽生成的节律",
+    "desc_en": "You catch the steady rhythm of steam generation"
+  },
+  {
+    "zh": "汽压之眼",
+    "en": "Eye Of Steam Pressure",
+    "desc_zh": "紧盯蒸汽压力的变化",
+    "desc_en": "You fix your eyes on the changing steam pressure"
+  },
+  {
+    "zh": "白汽升腾",
+    "en": "Rising Vapor",
+    "desc_zh": "观察蒸汽通道里的白汽",
+    "desc_en": "You watch the white vapor inside the steam channels"
+  },
+  {
+    "zh": "蒸汽账本",
+    "en": "Steam Ledger",
+    "desc_zh": "记录每一吨蒸汽的产出",
+    "desc_en": "You log every single ton of steam that is produced"
+  },
+  {
+    "zh": "汽流守望",
+    "en": "Steam Vigil",
+    "desc_zh": "守望蒸汽流动的稳定",
+    "desc_en": "You guard the steady flow of the steam"
+  },
+  {
+    "zh": "压力平衡",
+    "en": "Pressure Balance",
+    "desc_zh": "维持汽压在安全的区间",
+    "desc_en": "You keep the steam pressure inside the safe range"
+  },
+  {
+    "zh": "蒸汽图谱",
+    "en": "Steam Chart",
+    "desc_zh": "绘制蒸汽产量的曲线",
+    "desc_en": "You chart the flowing curve of steam output"
+  },
+  {
+    "zh": "汽轮凝视",
+    "en": "Turbine Gaze",
+    "desc_zh": "凝视汽轮机旁的数据",
+    "desc_en": "You gaze at the readouts beside the turbine"
+  },
+  {
+    "zh": "蒸汽低语",
+    "en": "Steam Whispers",
+    "desc_zh": "听见蒸汽管线的低语",
+    "desc_en": "You hear the quiet whispers of the steam pipes"
+  },
+  {
+    "zh": "产汽监控",
+    "en": "Output Monitor",
+    "desc_zh": "监控蒸汽产量的每分每秒",
+    "desc_en": "You monitor the steam output each and every second"
+  },
+  {
+    "zh": "汽压哨兵",
+    "en": "Pressure Sentinel",
+    "desc_zh": "盯防汽压异常的哨兵",
+    "desc_en": "A sentinel watching closely for pressure anomalies"
+  },
+  {
+    "zh": "蒸汽之河",
+    "en": "River Of Steam",
+    "desc_zh": "蒸汽如河流奔涌不息",
+    "desc_en": "The steam surges onward like an endless river"
+  },
+  {
+    "zh": "冷凝观察",
+    "en": "Condensation Watch",
+    "desc_zh": "观察冷凝回流的状态",
+    "desc_en": "You observe the state of the condensation return"
+  },
+  {
+    "zh": "汽量精算",
+    "en": "Steam Calculus",
+    "desc_zh": "精算蒸汽的产出与消耗",
+    "desc_en": "You calculate the steam output and consumption"
+  },
+  {
+    "zh": "白雾深处",
+    "en": "Deep In The Mist",
+    "desc_zh": "透过白雾看清蒸汽数据",
+    "desc_en": "You see the steam data clearly through the white mist"
+  },
+  {
+    "zh": "蒸汽守望者",
+    "en": "Steam Watcher",
+    "desc_zh": "长守汽包液位的稳定",
+    "desc_en": "You guard the drum level steadily through the night"
+  },
+  {
+    "zh": "汽鸣倾听",
+    "en": "Listening To Steam",
+    "desc_zh": "倾听蒸汽鸣叫中的信息",
+    "desc_en": "You listen to the messages hidden in the steam's hiss"
+  },
+  {
+    "zh": "初识富集",
+    "en": "First Enrichment",
+    "desc_zh": "第一次读取燃料的富集度",
+    "desc_en": "You read the fuel enrichment for the very first time"
+  },
+  {
+    "zh": "富集之眼",
+    "en": "Eye Of Enrichment",
+    "desc_zh": "目光锁定燃料富集的数据",
+    "desc_en": "Your eyes lock onto the enrichment data of the fuel"
+  },
+  {
+    "zh": "燃耗洞察",
+    "en": "Burnup Insight",
+    "desc_zh": "洞察燃料燃耗的深度",
+    "desc_en": "You discern the depth of the fuel burnup"
+  },
+  {
+    "zh": "浓缩解码",
+    "en": "Enrichment Decoded",
+    "desc_zh": "解码燃料浓缩的比例",
+    "desc_en": "You decode the enrichment ratio of the fuel"
+  },
+  {
+    "zh": "富集图谱",
+    "en": "Enrichment Map",
+    "desc_zh": "绘制燃料富集的分布图",
+    "desc_en": "You map the distribution of the fuel enrichment"
+  },
+  {
+    "zh": "燃料体检",
+    "en": "Fuel Checkup",
+    "desc_zh": "为燃料做一次富集体检",
+    "desc_en": "You give the fuel an enrichment checkup"
+  },
+  {
+    "zh": "富集平衡",
+    "en": "Enrichment Balance",
+    "desc_zh": "维持燃料富集的均衡",
+    "desc_en": "You maintain a careful balance of fuel enrichment"
+  },
+  {
+    "zh": "浓度之眸",
+    "en": "Concentration Eye",
+    "desc_zh": "凝视燃料浓度的精确值",
+    "desc_en": "You gaze at the precise value of the fuel concentration"
+  },
+  {
+    "zh": "富集档案",
+    "en": "Enrichment Archive",
+    "desc_zh": "翻阅燃料富集的历史",
+    "desc_en": "You browse through the history of the fuel enrichment"
+  },
+  {
+    "zh": "燃耗记录",
+    "en": "Burnup Record",
+    "desc_zh": "记录燃料燃耗的进度",
+    "desc_en": "You record the progress of the fuel burnup"
+  },
+  {
+    "zh": "富集守望",
+    "en": "Enrichment Vigil",
+    "desc_zh": "守望燃料富集的变化",
+    "desc_en": "You keep watch over the changes in enrichment"
+  },
+  {
+    "zh": "同位之辨",
+    "en": "Isotope Discernment",
+    "desc_zh": "分辨不同同位素的富集",
+    "desc_en": "You distinguish the enrichment of the various isotopes"
+  },
+  {
+    "zh": "燃料账本",
+    "en": "Fuel Ledger",
+    "desc_zh": "清点每一批燃料的账本",
+    "desc_en": "You tally the ledger of every single fuel batch"
+  },
+  {
+    "zh": "富集高瞻",
+    "en": "Enrichment Foresight",
+    "desc_zh": "预见燃料富集的变化趋势",
+    "desc_en": "You foresee the coming trend of fuel enrichment"
+  },
+  {
+    "zh": "浓度全览",
+    "en": "Full Concentration View",
+    "desc_zh": "总览全堆燃料的浓度",
+    "desc_en": "You survey the concentration of all the fuel in the core"
+  },
+  {
+    "zh": "富集大师",
+    "en": "Enrichment Master",
+    "desc_zh": "燃料富集尽在掌握之中",
+    "desc_en": "You hold all the fuel enrichment data in your hands"
+  },
+  {
+    "zh": "初遇氙毒",
+    "en": "First Xenon",
+    "desc_zh": "第一次读到氙毒的数值",
+    "desc_en": "You read the xenon poisoning value for the first time"
+  },
+  {
+    "zh": "氙毒之眼",
+    "en": "Eye Of Xenon",
+    "desc_zh": "紧盯氙毒累积的曲线",
+    "desc_en": "You watch intently the curve of xenon buildup"
+  },
+  {
+    "zh": "毒物预警",
+    "en": "Poison Warning",
+    "desc_zh": "察觉氙毒累积的征兆",
+    "desc_en": "You detect the early signs of xenon accumulation"
+  },
+  {
+    "zh": "氙影追踪",
+    "en": "Xenon Shadow",
+    "desc_zh": "追踪氙毒阴影的蔓延",
+    "desc_en": "You trace the spreading shadow of the xenon poisoning"
+  },
+  {
+    "zh": "氙毒低语",
+    "en": "Xenon Whispers",
+    "desc_zh": "听见氙毒增长的低语",
+    "desc_en": "You hear the whispers of the growing xenon"
+  },
+  {
+    "zh": "中毒洞察",
+    "en": "Poisoning Insight",
+    "desc_zh": "洞察反应堆氙中毒的程度",
+    "desc_en": "You discern the depth of the reactor's xenon poisoning"
+  },
+  {
+    "zh": "氙衰之律",
+    "en": "Law Of Xenon Decay",
+    "desc_zh": "解读氙毒衰变的规律",
+    "desc_en": "You decipher the governing law of xenon decay"
+  },
+  {
+    "zh": "毒物哨兵",
+    "en": "Poison Sentinel",
+    "desc_zh": "站岗盯防氙毒的峰值",
+    "desc_en": "You stand sentinel watching over the xenon peak"
+  },
+  {
+    "zh": "氙毒图谱",
+    "en": "Xenon Chart",
+    "desc_zh": "绘制氙毒随时间的变化",
+    "desc_en": "You chart the change of xenon over the passing time"
+  },
+  {
+    "zh": "避毒抉择",
+    "en": "Poison Dodge",
+    "desc_zh": "在氙毒峰值前做出抉择",
+    "desc_en": "You make your choices before the xenon peak arrives"
+  },
+  {
+    "zh": "氙影守望",
+    "en": "Xenon Vigil",
+    "desc_zh": "守望氙毒消退的漫长夜",
+    "desc_en": "You watch the xenon fade through the long night"
+  },
+  {
+    "zh": "毒雾辨识",
+    "en": "Poison Mist",
+    "desc_zh": "辨识氙毒如雾般的蔓延",
+    "desc_en": "You discern the misty spread of the xenon poisoning"
+  },
+  {
+    "zh": "氙衡之术",
+    "en": "Xenon Balance",
+    "desc_zh": "掌握氙毒与功率的平衡",
+    "desc_en": "You master the balance between xenon and power"
+  },
+  {
+    "zh": "氙毒先知",
+    "en": "Xenon Seer",
+    "desc_zh": "预见氙毒峰值的到来",
+    "desc_en": "You foresee the coming of the xenon peak"
+  },
+  {
+    "zh": "余毒未清",
+    "en": "Residual Poison",
+    "desc_zh": "留意停堆后的残余氙毒",
+    "desc_en": "You watch the residual xenon remaining after shutdown"
+  },
+  {
+    "zh": "氙毒大师",
+    "en": "Xenon Master",
+    "desc_zh": "氙毒变化尽在你的掌控",
+    "desc_en": "All the changes of xenon lie within your control"
+  },
+  {
+    "zh": "初读棒位",
+    "en": "First Rod Position",
+    "desc_zh": "第一次读取控制棒的位置",
+    "desc_en": "You read the control rod position for the first time"
+  },
+  {
+    "zh": "棒位之眼",
+    "en": "Eye Of Rods",
+    "desc_zh": "目光锁定控制棒的刻度",
+    "desc_en": "Your eyes lock onto the scale of the control rods"
+  },
+  {
+    "zh": "提棒洞察",
+    "en": "Rod Lift Insight",
+    "desc_zh": "洞察控制棒提升的幅度",
+    "desc_en": "You discern the lift of the control rods"
+  },
+  {
+    "zh": "棒影追踪",
+    "en": "Rod Shadow",
+    "desc_zh": "追踪棒位移动的轨迹",
+    "desc_en": "You trace the moving trajectory of the rods"
+  },
+  {
+    "zh": "落棒警戒",
+    "en": "Rod Drop Alert",
+    "desc_zh": "盯防控制棒的异常下落",
+    "desc_en": "You watch closely for abnormal control rod drops"
+  },
+  {
+    "zh": "棒位图谱",
+    "en": "Rod Chart",
+    "desc_zh": "绘制各棒的插入深度",
+    "desc_en": "You chart the insertion depth of every rod"
+  },
+  {
+    "zh": "棒阵全览",
+    "en": "Full Rod Array",
+    "desc_zh": "总览全部控制棒的排布",
+    "desc_en": "You survey the layout of all the control rods"
+  },
+  {
+    "zh": "棒位平衡",
+    "en": "Rod Balance",
+    "desc_zh": "维持棒位分布的对称",
+    "desc_en": "You maintain the symmetry in the rod positions"
+  },
+  {
+    "zh": "提棒如舞",
+    "en": "Dance Of Rods",
+    "desc_zh": "控制棒的起落如同舞蹈",
+    "desc_en": "The control rods rise and fall just like a dance"
+  },
+  {
+    "zh": "棒位哨兵",
+    "en": "Rod Sentinel",
+    "desc_zh": "站岗盯防棒位失控",
+    "desc_en": "You stand sentinel against the loss of rod control"
+  },
+  {
+    "zh": "刻度之眸",
+    "en": "Scale Eye",
+    "desc_zh": "凝视棒位的精确刻度",
+    "desc_en": "You gaze at the precise scale of the rods"
+  },
+  {
+    "zh": "棒位记录",
+    "en": "Rod Log",
+    "desc_zh": "记录每一次棒位的调整",
+    "desc_en": "You record every single rod position adjustment"
+  },
+  {
+    "zh": "棒位守望",
+    "en": "Rod Vigil",
+    "desc_zh": "守望控制棒的稳定位置",
+    "desc_en": "You guard the steady position of the control rods"
+  },
+  {
+    "zh": "深插之辨",
+    "en": "Deep Insertion",
+    "desc_zh": "分辨控制棒的深浅插入",
+    "desc_en": "You distinguish the deep and shallow rod insertions"
+  },
+  {
+    "zh": "棒位先知",
+    "en": "Rod Seer",
+    "desc_zh": "预见棒位调整的结果",
+    "desc_en": "You foresee the result of the rod adjustments"
+  },
+  {
+    "zh": "棒控大师",
+    "en": "Rod Master",
+    "desc_zh": "控制棒位尽在掌握之中",
+    "desc_en": "You hold every control rod position in your hands"
+  },
+  {
+    "zh": "初闻警报",
+    "en": "First Alarm",
+    "desc_zh": "第一次听见警报响起",
+    "desc_en": "You hear the alarm sound for the very first time"
+  },
+  {
+    "zh": "警灯闪烁",
+    "en": "Flashing Warning",
+    "desc_zh": "注视警示灯的闪烁",
+    "desc_en": "You watch the warning lights flash on and off"
+  },
+  {
+    "zh": "告警响应",
+    "en": "Alarm Response",
+    "desc_zh": "第一时间响应堆芯的告警",
+    "desc_en": "You respond to a core alarm in the very first moment"
+  },
+  {
+    "zh": "红色警戒",
+    "en": "Red Alert",
+    "desc_zh": "屏幕染上红色的警戒",
+    "desc_en": "The screen is dyed in a deep red alert"
+  },
+  {
+    "zh": "警报初鸣",
+    "en": "First Siren",
+    "desc_zh": "警报第一次划破寂静",
+    "desc_en": "The siren cuts through the silence for the first time"
+  },
+  {
+    "zh": "蜂鸣入耳",
+    "en": "Buzzer In Ear",
+    "desc_zh": "蜂鸣声钻入值班的耳中",
+    "desc_en": "The buzzer pierces your duty ear"
+  },
+  {
+    "zh": "故障捕手",
+    "en": "Fault Catcher",
+    "desc_zh": "敏锐捕捉故障的苗头",
+    "desc_en": "You sharply catch the earliest sign of a fault"
+  },
+  {
+    "zh": "告警定位",
+    "en": "Alarm Locate",
+    "desc_zh": "迅速定位告警的来源",
+    "desc_en": "You quickly locate the source of the alarm"
+  },
+  {
+    "zh": "异常哨兵",
+    "en": "Anomaly Sentinel",
+    "desc_zh": "站岗盯防异常的哨兵",
+    "desc_en": "A sentinel standing guard against anomalies"
+  },
+  {
+    "zh": "紧急确认",
+    "en": "Emergency Ack",
+    "desc_zh": "第一时间确认告警的信息",
+    "desc_en": "You acknowledge the alarm information at once"
+  },
+  {
+    "zh": "警报纪实",
+    "en": "Alarm Record",
+    "desc_zh": "记录每一次告警的细节",
+    "desc_en": "You record the details of every single alarm"
+  },
+  {
+    "zh": "冷静处置",
+    "en": "Calm Response",
+    "desc_zh": "在警报声中保持冷静处置",
+    "desc_en": "You stay calm and handle the crisis amid the alarms"
+  },
+  {
+    "zh": "双警齐鸣",
+    "en": "Twin Alarms",
+    "desc_zh": "面对同时响起的两处警报",
+    "desc_en": "You face two alarms that sound at the same time"
+  },
+  {
+    "zh": "告警风暴",
+    "en": "Alarm Storm",
+    "desc_zh": "在警报风暴中坚守岗位",
+    "desc_en": "You hold your post in a raging storm of alarms"
+  },
+  {
+    "zh": "静默观察",
+    "en": "Silent Watch",
+    "desc_zh": "警报解除后的静默观察",
+    "desc_en": "You keep a silent watch after the alarm has cleared"
+  },
+  {
+    "zh": "警灯之眼",
+    "en": "Eye Of Warning",
+    "desc_zh": "目光追随闪烁的警灯",
+    "desc_en": "Your eyes follow the flashing warning light"
+  },
+  {
+    "zh": "溯源追因",
+    "en": "Trace The Cause",
+    "desc_zh": "追溯告警背后的根源",
+    "desc_en": "You trace the root cause hidden behind the alarm"
+  },
+  {
+    "zh": "告警闭环",
+    "en": "Alarm Closure",
+    "desc_zh": "完成告警从响到消的闭环",
+    "desc_en": "You close the full loop from alarm to clearance"
+  },
+  {
+    "zh": "越限警觉",
+    "en": "Limit Vigilance",
+    "desc_zh": "对越限的数值保持警觉",
+    "desc_en": "You stay vigilant over every out-of-limit value"
+  },
+  {
+    "zh": "故障预判",
+    "en": "Fault Foresight",
+    "desc_zh": "提前预判故障的发生",
+    "desc_en": "You foresee the happening of a fault in advance"
+  },
+  {
+    "zh": "警报长夜",
+    "en": "Alarm Night",
+    "desc_zh": "在长夜的警报声中值守",
+    "desc_en": "You keep your watch through a night of alarms"
+  },
+  {
+    "zh": "险情初现",
+    "en": "Danger Emerges",
+    "desc_zh": "察觉险情最初的征兆",
+    "desc_en": "You notice the very first signs of danger"
+  },
+  {
+    "zh": "红灯记忆",
+    "en": "Red Light Memory",
+    "desc_zh": "记住每一次红灯的亮起",
+    "desc_en": "You remember each and every time the red light lit"
+  },
+  {
+    "zh": "告警大师",
+    "en": "Alarm Master",
+    "desc_zh": "各类告警都能应对自如",
+    "desc_en": "You handle every kind of alarm with ease"
+  },
+  {
+    "zh": "巡屏起步",
+    "en": "Patrol Begins",
+    "desc_zh": "开始一轮监控屏的巡视",
+    "desc_en": "You begin a fresh round of monitor patrol"
+  },
+  {
+    "zh": "中控巡礼",
+    "en": "Control Patrol",
+    "desc_zh": "逐一巡视中控室的屏幕",
+    "desc_en": "You patrol the control room screens one by one"
+  },
+  {
+    "zh": "聚合中控",
+    "en": "Unified Control",
+    "desc_zh": "将多路数据聚合于一屏",
+    "desc_en": "You gather multiple data streams onto one screen"
+  },
+  {
+    "zh": "一屏尽览",
+    "en": "All In One Screen",
+    "desc_zh": "一屏看尽全站的运行",
+    "desc_en": "A single screen reveals the whole station's operation"
+  },
+  {
+    "zh": "轮播启动",
+    "en": "Carousel Start",
+    "desc_zh": "启动监控画面的自动轮播",
+    "desc_en": "You start the automatic carousel of monitor views"
+  },
+  {
+    "zh": "画面轮转",
+    "en": "View Rotation",
+    "desc_zh": "注视画面的轮番切换",
+    "desc_en": "You watch the views rotate in their turn"
+  },
+  {
+    "zh": "多屏同观",
+    "en": "Multi-Screen View",
+    "desc_zh": "同时观察多块屏幕的数据",
+    "desc_en": "You observe the data on several screens at once"
+  },
+  {
+    "zh": "巡屏有度",
+    "en": "Measured Patrol",
+    "desc_zh": "有条不紊地完成巡屏",
+    "desc_en": "You complete the patrol in an orderly fashion"
+  },
+  {
+    "zh": "数据汇流",
+    "en": "Data Confluence",
+    "desc_zh": "观看数据汇流成河",
+    "desc_en": "You watch the data streams converge like a river"
+  },
+  {
+    "zh": "全景中控",
+    "en": "Panoramic Control",
+    "desc_zh": "掌握中控室的全景画面",
+    "desc_en": "You grasp the panoramic view of the control room"
+  },
+  {
+    "zh": "轮播值守",
+    "en": "Carousel Watch",
+    "desc_zh": "靠轮播完成一夜的值守",
+    "desc_en": "You keep watch through the night by carousel"
+  },
+  {
+    "zh": "拼接之墙",
+    "en": "Tiled Wall",
+    "desc_zh": "拼接屏拼出完整的图景",
+    "desc_en": "The tiled screens form one complete picture"
+  },
+  {
+    "zh": "巡屏足迹",
+    "en": "Patrol Footprints",
+    "desc_zh": "留下巡屏的每一处足迹",
+    "desc_en": "You leave footprints at every point of the patrol"
+  },
+  {
+    "zh": "聚合之眼",
+    "en": "Unified Eye",
+    "desc_zh": "一眼统览聚合后的数据",
+    "desc_en": "One eye takes in all of the aggregated data"
+  },
+  {
+    "zh": "轮播节奏",
+    "en": "Carousel Rhythm",
+    "desc_zh": "掌握轮播切换的节奏",
+    "desc_en": "You master the rhythm of the carousel switches"
+  },
+  {
+    "zh": "中控枢纽",
+    "en": "Control Hub",
+    "desc_zh": "成为中控室的枢纽",
+    "desc_en": "You become the very hub of the control room"
+  },
+  {
+    "zh": "巡屏不倦",
+    "en": "Tireless Patrol",
+    "desc_zh": "一遍遍巡屏而不知疲倦",
+    "desc_en": "You patrol again and again without tiring"
+  },
+  {
+    "zh": "万屏归一",
+    "en": "Many Screens One",
+    "desc_zh": "万千屏幕归于一眼掌控",
+    "desc_en": "A thousand screens converge into a single gaze"
+  },
+  {
+    "zh": "巡屏大师",
+    "en": "Patrol Master",
+    "desc_zh": "巡屏与聚合皆已精通",
+    "desc_en": "You have mastered both patrol and aggregation"
+  },
+  {
+    "zh": "中控之魂",
+    "en": "Soul Of Control",
+    "desc_zh": "中控室因你而有了灵魂",
+    "desc_en": "The control room gains a soul through you"
+  },
+  {
+    "zh": "初启回放",
+    "en": "First Replay",
+    "desc_zh": "第一次启用曲线的回放",
+    "desc_en": "You launch the curve replay for the very first time"
+  },
+  {
+    "zh": "时光倒带",
+    "en": "Time Rewind",
+    "desc_zh": "将运行曲线倒带回从前",
+    "desc_en": "You rewind the operation curve back to the past"
+  },
+  {
+    "zh": "曲线回放",
+    "en": "Curve Replay",
+    "desc_zh": "回放堆芯参数的曲线",
+    "desc_en": "You replay the curve of the core parameters"
+  },
+  {
+    "zh": "倒带之眼",
+    "en": "Eye Of Rewind",
+    "desc_zh": "目光追随倒转的曲线",
+    "desc_en": "Your eyes follow the rewinding curve"
+  },
+  {
+    "zh": "昨日重现",
+    "en": "Yesterday Reappears",
+    "desc_zh": "在曲线里重看昨日的工况",
+    "desc_en": "You revisit yesterday's conditions within the curve"
+  },
+  {
+    "zh": "轨迹回溯",
+    "en": "Trace Back",
+    "desc_zh": "回溯参数变化的轨迹",
+    "desc_en": "You trace back the path of the parameter changes"
+  },
+  {
+    "zh": "时轴之眸",
+    "en": "Timeline Eye",
+    "desc_zh": "凝视时间轴上的每一点",
+    "desc_en": "You gaze at every single point on the timeline"
+  },
+  {
+    "zh": "快进寻觅",
+    "en": "Fast Forward Seek",
+    "desc_zh": "快进寻找关键的时刻",
+    "desc_en": "You fast-forward to find the crucial moment"
+  },
+  {
+    "zh": "曲线拼图",
+    "en": "Curve Puzzle",
+    "desc_zh": "拼凑曲线背后的真相",
+    "desc_en": "You piece together the truth behind the curve"
+  },
+  {
+    "zh": "倒转乾坤",
+    "en": "Reverse Course",
+    "desc_zh": "将历史曲线倒转重看",
+    "desc_en": "You reverse the course of history's curve"
+  },
+  {
+    "zh": "回放洞察",
+    "en": "Replay Insight",
+    "desc_zh": "从回放中洞察规律",
+    "desc_en": "You discern the hidden patterns from the replay"
+  },
+  {
+    "zh": "旧影重放",
+    "en": "Old Shadow Replay",
+    "desc_zh": "重放早已远去的运行影像",
+    "desc_en": "You replay long-gone operational shadows once more"
+  },
+  {
+    "zh": "时间旅人",
+    "en": "Time Traveler",
+    "desc_zh": "在曲线中穿梭于时间",
+    "desc_en": "You travel through time within the curve"
+  },
+  {
+    "zh": "波形重现",
+    "en": "Waveform Recurrence",
+    "desc_zh": "让旧波形在屏上重现",
+    "desc_en": "You make the old waveforms reappear on the screen"
+  },
+  {
+    "zh": "回溯之证",
+    "en": "Evidence Of Rewind",
+    "desc_zh": "用回放还原事故的经过",
+    "desc_en": "You use the replay to reconstruct the event"
+  },
+  {
+    "zh": "刻度回溯",
+    "en": "Scale Back",
+    "desc_zh": "沿着刻度一点点回溯",
+    "desc_en": "You rewind step by step along the scale"
+  },
+  {
+    "zh": "回放大师",
+    "en": "Replay Master",
+    "desc_zh": "曲线回放与倒带皆通",
+    "desc_en": "You have mastered the replay and rewind of curves"
+  },
+  {
+    "zh": "时序之主",
+    "en": "Master Of Sequence",
+    "desc_zh": "掌控整段时间的数据流",
+    "desc_en": "You command the data flow of an entire era"
+  },
+  {
+    "zh": "初更值守",
+    "en": "First Shift",
+    "desc_zh": "第一次进入值班的状态",
+    "desc_en": "You enter the duty shift for the very first time"
+  },
+  {
+    "zh": "值班计时",
+    "en": "Duty Clock",
+    "desc_zh": "值班的计时悄然开始",
+    "desc_en": "The duty clock quietly begins to tick"
+  },
+  {
+    "zh": "长夜值守",
+    "en": "Long Night Watch",
+    "desc_zh": "守过漫长的值班之夜",
+    "desc_en": "You keep watch through a long duty night"
+  },
+  {
+    "zh": "钟声值时",
+    "en": "Bell Of Duty",
+    "desc_zh": "听着钟声计量值班时间",
+    "desc_en": "You measure your duty time by the tolling bell"
+  },
+  {
+    "zh": "交接时刻",
+    "en": "Shift Change",
+    "desc_zh": "完成一次值班的交接",
+    "desc_en": "You complete a handover between two shifts"
+  },
+  {
+    "zh": "夜班初醒",
+    "en": "Night Shift Awakens",
+    "desc_zh": "夜班值守从清醒开始",
+    "desc_en": "The night shift begins with a moment of wakefulness"
+  },
+  {
+    "zh": "值守如常",
+    "en": "Routine Watch",
+    "desc_zh": "把值守过成平常的日子",
+    "desc_en": "You turn the watch into an ordinary day"
+  },
+  {
+    "zh": "分秒坚守",
+    "en": "Second By Second",
+    "desc_zh": "分分秒秒坚守在岗位上",
+    "desc_en": "You hold your post second by second"
+  },
+  {
+    "zh": "更迭无声",
+    "en": "Silent Rotation",
+    "desc_zh": "班次的更迭悄无声息",
+    "desc_en": "The shift rotations happen without a sound"
+  },
+  {
+    "zh": "值守日记",
+    "en": "Duty Diary",
+    "desc_zh": "写下值守的每日日记",
+    "desc_en": "You write the daily diary of your watch"
+  },
+  {
+    "zh": "破晓仍守",
+    "en": "Watch Till Dawn",
+    "desc_zh": "守到破晓仍然不离岗",
+    "desc_en": "You keep watch until dawn without leaving your post"
+  },
+  {
+    "zh": "值班之钟",
+    "en": "Clock Of Duty",
+    "desc_zh": "值班的钟声敲过了十二",
+    "desc_en": "The duty clock has struck twelve"
+  },
+  {
+    "zh": "静夜长明",
+    "en": "Still Night Glow",
+    "desc_zh": "长夜里灯火与屏幕长明",
+    "desc_en": "Lights and screens stay lit throughout the night"
+  },
+  {
+    "zh": "值守成习",
+    "en": "Watch As Habit",
+    "desc_zh": "值守已成为一种习惯",
+    "desc_en": "Watching has become a habit for you"
+  },
+  {
+    "zh": "夜以继日",
+    "en": "Day And Night",
+    "desc_zh": "夜以继日地守着屏幕",
+    "desc_en": "You keep watch over the screens day and night"
+  },
+  {
+    "zh": "班次更替",
+    "en": "Rotation Change",
+    "desc_zh": "经历一次班次的更替",
+    "desc_en": "You live through one rotation of the shifts"
+  },
+  {
+    "zh": "值守老手",
+    "en": "Seasoned Watcher",
+    "desc_zh": "值守已是轻车熟路",
+    "desc_en": "Watching has become second nature to you"
+  },
+  {
+    "zh": "岁月值守",
+    "en": "Years Of Watch",
+    "desc_zh": "在值守中度过岁岁年年",
+    "desc_en": "You spend year upon year in the watch"
+  },
+  {
+    "zh": "守夜之人",
+    "en": "Night Keeper",
+    "desc_zh": "成为守夜的值班人",
+    "desc_en": "You become the keeper of the night watch"
+  },
+  {
+    "zh": "值班长卷",
+    "en": "Duty Scroll",
+    "desc_zh": "写下值守的漫长长卷",
+    "desc_en": "You write the long scroll of your duty"
+  },
+  {
+    "zh": "初记观察",
+    "en": "First Observation",
+    "desc_zh": "写下第一条观察的记录",
+    "desc_en": "You write down your very first observation record"
+  },
+  {
+    "zh": "巡检起步",
+    "en": "Inspection Begins",
+    "desc_zh": "开始一次例行的巡检",
+    "desc_en": "You begin a routine round of inspection"
+  },
+  {
+    "zh": "观察入微",
+    "en": "Keen Observation",
+    "desc_zh": "观察到最细微的变化",
+    "desc_en": "You observe the slightest changes around you"
+  },
+  {
+    "zh": "巡检记录",
+    "en": "Inspection Log",
+    "desc_zh": "认真填写巡检的记录",
+    "desc_en": "You carefully fill in the inspection log"
+  },
+  {
+    "zh": "一笔一划",
+    "en": "Stroke By Stroke",
+    "desc_zh": "一笔一划记下读数",
+    "desc_en": "You record the readings stroke by stroke"
+  },
+  {
+    "zh": "观察日志",
+    "en": "Observation Log",
+    "desc_zh": "积累厚厚的观察日志",
+    "desc_en": "You accumulate thick volumes of observation logs"
+  },
+  {
+    "zh": "例行巡检",
+    "en": "Routine Inspection",
+    "desc_zh": "完成每日的例行巡检",
+    "desc_en": "You complete the routine inspection of the day"
+  },
+  {
+    "zh": "记录成册",
+    "en": "Records Bound",
+    "desc_zh": "观察记录汇编成册",
+    "desc_en": "Your observation records are bound into volumes"
+  },
+  {
+    "zh": "明察秋毫",
+    "en": "Hawk Eyed",
+    "desc_zh": "明察秋毫地巡检设备",
+    "desc_en": "You inspect the equipment with hawk-like eyes"
+  },
+  {
+    "zh": "巡而不断",
+    "en": "Unbroken Rounds",
+    "desc_zh": "每轮巡检从不间断",
+    "desc_en": "Your inspection rounds never cease at all"
+  },
+  {
+    "zh": "观察之笔",
+    "en": "Pen Of Observation",
+    "desc_zh": "用笔记录每一次观察",
+    "desc_en": "You record every observation with your pen"
+  },
+  {
+    "zh": "巡查无遗漏",
+    "en": "No Detail Missed",
+    "desc_zh": "巡查不留下一处遗漏",
+    "desc_en": "Your patrol leaves not a single detail missed"
+  },
+  {
+    "zh": "按图索骥",
+    "en": "Follow The Map",
+    "desc_zh": "按巡检图逐点查看",
+    "desc_en": "You check each point by the inspection map"
+  },
+  {
+    "zh": "记录长夜",
+    "en": "Night Records",
+    "desc_zh": "记录下整夜的巡检",
+    "desc_en": "You record the inspections of the whole night"
+  },
+  {
+    "zh": "观察有据",
+    "en": "Grounded Observation",
+    "desc_zh": "每条观察都有据可查",
+    "desc_en": "Every observation has evidence to back it up"
+  },
+  {
+    "zh": "巡检不怠",
+    "en": "Diligent Patrol",
+    "desc_zh": "巡检工作从不懈怠",
+    "desc_en": "Your inspections never slacken in diligence"
+  },
+  {
+    "zh": "观察手札",
+    "en": "Observation Notes",
+    "desc_zh": "写满观察记录的手札",
+    "desc_en": "Your notebook is filled with observations"
+  },
+  {
+    "zh": "逐点核查",
+    "en": "Point By Point",
+    "desc_zh": "逐点核查设备的状态",
+    "desc_en": "You check the equipment status point by point"
+  },
+  {
+    "zh": "记录如山",
+    "en": "Records Like A Mountain",
+    "desc_zh": "观察记录堆积如山",
+    "desc_en": "Your observation records pile up like a mountain"
+  },
+  {
+    "zh": "巡检大师",
+    "en": "Inspection Master",
+    "desc_zh": "巡检与记录皆已精通",
+    "desc_en": "You have mastered inspection and record-keeping"
+  },
+  {
+    "zh": "通量之神",
+    "en": "God Of Flux",
+    "desc_zh": "通量在你面前臣服",
+    "desc_en": "The neutron flux bows down before you"
+  },
+  {
+    "zh": "堆芯之心",
+    "en": "Heart Of The Core",
+    "desc_zh": "与堆芯融为一体的心",
+    "desc_en": "A heart that has become one with the core"
+  },
+  {
+    "zh": "监察之眼",
+    "en": "All Seeing Eye",
+    "desc_zh": "洞察一切运行的全视之眼",
+    "desc_en": "The all-seeing eye that watches all operations"
+  },
+  {
+    "zh": "控制室之神",
+    "en": "God Of The Control Room",
+    "desc_zh": "中控室因你成为传说",
+    "desc_en": "The control room becomes a legend through you"
+  },
+  {
+    "zh": "中子主宰",
+    "en": "Master Of Neutrons",
+    "desc_zh": "主宰中子流的走向",
+    "desc_en": "You command the direction of the neutron flow"
+  },
+  {
+    "zh": "值守传说",
+    "en": "Legend Of The Watch",
+    "desc_zh": "值守生涯化作传说",
+    "desc_en": "Your watch career turns into a living legend"
+  },
+  {
+    "zh": "反应堆之魂",
+    "en": "Soul Of The Reactor",
+    "desc_zh": "与反应堆的灵魂相通",
+    "desc_en": "You commune with the very soul of the reactor"
+  },
+  {
+    "zh": "时空回望",
+    "en": "Glance Across Time",
+    "desc_zh": "一眼回望尽览岁月",
+    "desc_en": "One single glance takes in all the years"
+  },
+  {
+    "zh": "全知之眼",
+    "en": "Omniscient Eye",
+    "desc_zh": "所有数据在眼中洞明",
+    "desc_en": "All the data is clearly revealed before your eyes"
+  },
+  {
+    "zh": "临界之主",
+    "en": "Lord Of Criticality",
+    "desc_zh": "立于临界之巅的主宰",
+    "desc_en": "You stand supreme at the very peak of criticality"
+  },
+  {
+    "zh": "永不眠者",
+    "en": "The Never Sleeping",
+    "desc_zh": "永不合眼的值守者",
+    "desc_en": "The watcher who never once closes their eyes"
+  },
+  {
+    "zh": "核夜守望",
+    "en": "Nuclear Night Vigil",
+    "desc_zh": "守望核夜直至天明",
+    "desc_en": "You guard the nuclear night until the dawn"
+  },
+  {
+    "zh": "万机之眼",
+    "en": "Eye Of A Thousand Machines",
+    "desc_zh": "一眼统御万千机组",
+    "desc_en": "One eye commands a thousand machines at once"
+  },
+  {
+    "zh": "数据永恒",
+    "en": "Eternal Data",
+    "desc_zh": "你的名字写入数据永恒",
+    "desc_en": "Your name is written into eternal data"
+  },
+  {
+    "zh": "堆芯低语者",
+    "en": "Core Whisperer",
+    "desc_zh": "唯有你能听懂堆芯",
+    "desc_en": "Only you can truly understand the core"
+  },
+  {
+    "zh": "监察史诗",
+    "en": "Epic Of Vigilance",
+    "desc_zh": "值守写成一部史诗",
+    "desc_en": "Your watch is written into an epic tale"
+  },
+  {
+    "zh": "堆芯编年",
+    "en": "Core Chronicle",
+    "desc_zh": "堆芯的运行化作编年史",
+    "desc_en": "The core's operation becomes a living chronicle"
+  },
+  {
+    "zh": "值守巅峰",
+    "en": "Peak Of Vigil",
+    "desc_zh": "值守技艺臻于巅峰",
+    "desc_en": "Your watchcraft reaches its highest peak"
+  },
+  {
+    "zh": "核回路先知",
+    "en": "Seer Of The Loop",
+    "desc_zh": "预见一回路的每次变化",
+    "desc_en": "You foresee every change within the primary loop"
+  },
+  {
+    "zh": "监察永生",
+    "en": "Eternal Vigil",
+    "desc_zh": "监察之名永存中控室",
+    "desc_en": "The name of vigilance lives on in the control room"
+  },
+  {
+    "zh": "仪表微澜",
+    "en": "Slight Ripple",
+    "desc_zh": "察觉仪表上最细微的波澜",
+    "desc_en": "You notice the faintest ripple upon the gauges"
+  },
+  {
+    "zh": "数值之网",
+    "en": "Web Of Numbers",
+    "desc_zh": "编织起数值交织的网",
+    "desc_en": "You weave a web of intertwined numbers"
+  },
+  {
+    "zh": "静默读数",
+    "en": "Silent Readout",
+    "desc_zh": "在静默中读懂每行数值",
+    "desc_en": "You read every line of values in silence"
+  },
+  {
+    "zh": "一瞥知危",
+    "en": "Danger In A Glance",
+    "desc_zh": "一瞥便知危险的端倪",
+    "desc_en": "A single glance reveals the first hint of danger"
+  },
+  {
+    "zh": "频谱辨识",
+    "en": "Spectrum Discernment",
+    "desc_zh": "辨识频谱中隐藏的异常",
+    "desc_en": "You discern hidden anomalies within the spectrum"
+  },
+  {
+    "zh": "值守终章",
+    "en": "Final Chapter",
+    "desc_zh": "写下值守生涯的终章",
+    "desc_en": "You write the final chapter of your watch career"
+  }
+]
