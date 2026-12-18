@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:thousand_lines_read",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.between_hot_and_cold.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.between_hot_and_cold.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
