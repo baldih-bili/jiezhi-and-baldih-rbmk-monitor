@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:drum_level",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.steam_output.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.steam_output.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
