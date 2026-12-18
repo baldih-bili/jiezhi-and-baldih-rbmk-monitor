@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:no_detail_missed",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.diligent_patrol.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.diligent_patrol.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
