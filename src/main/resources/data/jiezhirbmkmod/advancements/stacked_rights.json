@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:exceptional_raise",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.stacked_rights.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.stacked_rights.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
