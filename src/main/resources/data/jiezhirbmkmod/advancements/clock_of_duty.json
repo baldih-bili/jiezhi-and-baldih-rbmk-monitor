@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:second_by_second",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.clock_of_duty.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.clock_of_duty.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
