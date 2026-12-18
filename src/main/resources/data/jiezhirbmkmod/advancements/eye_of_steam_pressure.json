@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flux_master",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.eye_of_steam_pressure.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.eye_of_steam_pressure.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
