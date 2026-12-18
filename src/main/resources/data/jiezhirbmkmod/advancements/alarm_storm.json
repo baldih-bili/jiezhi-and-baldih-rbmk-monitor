@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:emergency_ack",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.alarm_storm.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.alarm_storm.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
