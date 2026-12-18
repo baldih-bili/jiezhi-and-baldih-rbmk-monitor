@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:lossless_replay",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.data_forged.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.data_forged.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
