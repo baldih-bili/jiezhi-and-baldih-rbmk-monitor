@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:split_key",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.veto_power.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.veto_power.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
