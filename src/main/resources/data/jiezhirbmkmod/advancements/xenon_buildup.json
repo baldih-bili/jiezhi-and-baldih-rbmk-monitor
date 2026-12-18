@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:neutron_elder",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.xenon_buildup.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.xenon_buildup.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
