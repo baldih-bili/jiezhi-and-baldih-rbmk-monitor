@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:timeline_eye",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.replay_insight.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.replay_insight.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
