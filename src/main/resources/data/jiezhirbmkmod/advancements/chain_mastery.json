@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:quiet_critical",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.chain_mastery.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.chain_mastery.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
