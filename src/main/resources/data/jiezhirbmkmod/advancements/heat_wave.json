@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:heat_alarm",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.heat_wave.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.heat_wave.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
