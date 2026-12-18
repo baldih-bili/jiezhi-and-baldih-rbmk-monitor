@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flux_redline",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.critical_mastery.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.critical_mastery.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
