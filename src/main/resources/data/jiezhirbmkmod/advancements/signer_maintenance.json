@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:end_of_permission",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_maintenance.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_maintenance.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
