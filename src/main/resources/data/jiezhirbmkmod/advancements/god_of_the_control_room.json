@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:inspection_master",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.god_of_the_control_room.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.god_of_the_control_room.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
