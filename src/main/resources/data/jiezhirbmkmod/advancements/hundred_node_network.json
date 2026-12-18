@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:control_awakened",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.hundred_node_network.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.hundred_node_network.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
