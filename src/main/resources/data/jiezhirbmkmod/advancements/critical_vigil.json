@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:chain_mastery",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.critical_vigil.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.critical_vigil.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
