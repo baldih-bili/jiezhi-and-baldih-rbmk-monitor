@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:first_gate_opens",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.copper_seal_signing.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.copper_seal_signing.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
