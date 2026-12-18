@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:all_rods_home",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.art_of_shutdown.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.art_of_shutdown.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
