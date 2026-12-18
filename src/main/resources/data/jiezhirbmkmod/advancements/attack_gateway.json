@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:white_hat_request",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.attack_gateway.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.attack_gateway.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
