@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:alert_dispatch",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_custom"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.all_heard_alike.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.all_heard_alike.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
