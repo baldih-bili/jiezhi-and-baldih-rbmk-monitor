@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:mesh_interconnection",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.cross_domain_routing.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.cross_domain_routing.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
