@@ -455,6 +455,12 @@ public class MessageTerminalCommand implements IMessage {
         /** the reactor commands shared by every terminal variant. */
         private static void runShared(World world, TileEntity console, BlockPos center, String[] parts,
                 String cmd, List<CmdLine> out, EntityPlayerMP player) {
+            // v18.9 成就：命令维度统计（cmd 名即 counter key）
+            try {
+                com.jiezhirbmkmod.dfc.AchievementTracker.onEvent("cmd_" + cmd, 1);
+            } catch (Throwable ignore) {
+                // 成就不影响命令
+            }
             if ("help".equals(cmd)) {
                 out.add(new CmdLine(C_OUT, "RBMK Terminal - available commands:"));
                 for (int i = 0; i < HELP.length; ++i) {
@@ -462,6 +468,11 @@ public class MessageTerminalCommand implements IMessage {
                 }
             } else if ("status".equals(cmd)) {
                 Handler.cmdStatus(world, console, out);
+                try {
+                    com.jiezhirbmkmod.dfc.AchievementTracker.onStatusRead(player);
+                } catch (Throwable ignore) {
+                    // 成就不影响命令
+                }
             } else if ("rods".equals(cmd)) {
                 Handler.cmdRods(world, center, parts, out);
             } else if ("scram".equals(cmd) || "az5".equals(cmd)) {
