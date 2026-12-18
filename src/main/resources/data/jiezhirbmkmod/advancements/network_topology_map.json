@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:network_self_test",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.network_topology_map.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.network_topology_map.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
