@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:total_interlink",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.bidirectional_flow.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.bidirectional_flow.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
