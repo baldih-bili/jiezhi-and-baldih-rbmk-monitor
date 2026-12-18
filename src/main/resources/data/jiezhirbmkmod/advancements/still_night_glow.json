@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:silent_rotation",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.still_night_glow.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.still_night_glow.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
