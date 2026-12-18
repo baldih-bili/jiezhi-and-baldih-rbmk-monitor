@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:detection_net",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.eye_in_the_dark.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.eye_in_the_dark.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
