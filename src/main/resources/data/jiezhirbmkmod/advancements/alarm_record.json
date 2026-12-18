@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:fault_catcher",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.alarm_record.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.alarm_record.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
