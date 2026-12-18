@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:power_ascension",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.power_oscillation.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.power_oscillation.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
