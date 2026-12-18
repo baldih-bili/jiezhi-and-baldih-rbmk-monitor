@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:one_card_many_screens",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.config_backup.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.config_backup.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
