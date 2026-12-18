@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:trace_far",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.log_backup.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.log_backup.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
