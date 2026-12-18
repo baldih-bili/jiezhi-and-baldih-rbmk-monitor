@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:group_call",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.cross_dimensional_echo.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.cross_dimensional_echo.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
