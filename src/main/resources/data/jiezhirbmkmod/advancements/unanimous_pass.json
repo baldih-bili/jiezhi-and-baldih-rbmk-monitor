@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:attack_approval",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.unanimous_pass.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.unanimous_pass.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
