@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:master_of_sequence",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.bell_of_duty.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.bell_of_duty.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
