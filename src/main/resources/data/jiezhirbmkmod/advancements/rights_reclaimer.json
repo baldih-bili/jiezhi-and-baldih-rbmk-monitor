@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rights_sealed",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rights_reclaimer.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rights_reclaimer.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
