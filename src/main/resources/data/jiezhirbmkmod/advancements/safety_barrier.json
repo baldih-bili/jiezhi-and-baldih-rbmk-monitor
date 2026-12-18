@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:cooling_redundancy",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.safety_barrier.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.safety_barrier.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
