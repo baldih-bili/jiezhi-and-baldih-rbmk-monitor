@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:endpoint_pairing",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.redundant_channel.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.redundant_channel.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
