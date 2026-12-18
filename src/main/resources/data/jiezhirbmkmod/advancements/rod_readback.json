@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:gang_rod_motion",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_config_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_readback.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_readback.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
