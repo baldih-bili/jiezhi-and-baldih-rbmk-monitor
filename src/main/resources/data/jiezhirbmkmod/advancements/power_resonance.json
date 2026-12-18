@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:eye_of_power",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.power_resonance.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.power_resonance.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
