@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:ten_node_network",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.network_self_test.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.network_self_test.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
