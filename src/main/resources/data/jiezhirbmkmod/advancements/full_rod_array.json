@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:rod_lift_insight",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.full_rod_array.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.full_rod_array.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
