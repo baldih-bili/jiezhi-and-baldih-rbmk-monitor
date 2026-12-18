@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signer_resonance",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_siren_blue"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.revocation_notice.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.revocation_notice.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
