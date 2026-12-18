@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:signer_key_rotation",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.signer_blackout_drill.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.signer_blackout_drill.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
