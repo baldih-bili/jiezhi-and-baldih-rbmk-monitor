@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:eye_of_temperature",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.heat_readable.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.heat_readable.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
