@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:edge_of_criticality",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_insight.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_insight.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
