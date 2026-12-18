@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:paste_applied",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.config_mirror.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.config_mirror.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
