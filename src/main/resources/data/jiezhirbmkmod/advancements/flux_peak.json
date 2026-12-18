@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:subcritical_state",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_graph_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_peak.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_peak.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
