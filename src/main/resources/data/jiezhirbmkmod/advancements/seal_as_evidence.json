@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:admission_permit",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.seal_as_evidence.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.seal_as_evidence.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
