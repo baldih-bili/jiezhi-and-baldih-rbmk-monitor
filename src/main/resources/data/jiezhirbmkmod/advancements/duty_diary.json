@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:night_shift_awakens",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.duty_diary.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.duty_diary.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
