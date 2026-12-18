@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:cross_dimensional_herald",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.primary_backup_link.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.primary_backup_link.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
