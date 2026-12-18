@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:critical_brake",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_refresh_tuner"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.night_of_shutdown.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.night_of_shutdown.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
