@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:attack_vote",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_data_cartridge"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.attack_drill.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.attack_drill.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
