@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:level_eight_decree",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.inherited_rights.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.inherited_rights.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
