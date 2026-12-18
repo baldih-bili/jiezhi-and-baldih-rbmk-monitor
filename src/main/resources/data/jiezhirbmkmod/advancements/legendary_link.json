@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:ultimate_interlink",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_pda"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.legendary_link.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.legendary_link.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
