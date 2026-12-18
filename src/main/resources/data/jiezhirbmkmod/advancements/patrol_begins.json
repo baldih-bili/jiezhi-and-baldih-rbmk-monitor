@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:alarm_night",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.patrol_begins.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.patrol_begins.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
