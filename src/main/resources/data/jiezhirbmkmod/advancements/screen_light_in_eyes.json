@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:screen_awakens",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.screen_light_in_eyes.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.screen_light_in_eyes.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
