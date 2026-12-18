@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flux_vigil",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_monitor_real"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_decoded.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_decoded.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
