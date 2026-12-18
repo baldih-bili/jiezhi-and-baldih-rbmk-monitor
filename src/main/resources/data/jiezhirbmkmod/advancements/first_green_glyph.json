@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:cold_screen_glow",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.first_green_glyph.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.first_green_glyph.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
