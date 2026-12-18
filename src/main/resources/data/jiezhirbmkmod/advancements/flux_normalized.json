@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:flux_surge",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_patrol"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.flux_normalized.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.flux_normalized.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
