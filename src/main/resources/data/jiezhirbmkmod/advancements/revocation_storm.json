@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:revocation_review",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_router"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.revocation_storm.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.revocation_storm.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
