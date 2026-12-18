@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:recipe_circulation",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_probe"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.template_master.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.template_master.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
