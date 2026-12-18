@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:eye_of_rods",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_screen"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.rod_chart.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.rod_chart.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
