@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:snapshot_legend",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_recipe_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.archive_of_all.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.archive_of_all.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
