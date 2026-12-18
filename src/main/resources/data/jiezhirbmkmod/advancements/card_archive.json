@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:batch_paste",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_op_card"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.card_archive.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.card_archive.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
