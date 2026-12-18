@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:withdrawal_reactivity",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_issuer"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.slow_in_slow_out.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.slow_in_slow_out.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
