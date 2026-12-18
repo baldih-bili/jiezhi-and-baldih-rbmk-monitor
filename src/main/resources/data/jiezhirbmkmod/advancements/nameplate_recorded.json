@@ -1,0 +1,21 @@
+{
+  "parent": "jiezhirbmkmod:silent_eye",
+  "display": {
+    "icon": {
+      "item": "jiezhirbmkmod:rbmk_laptop"
+    },
+    "title": {
+      "translate": "advancement.jiezhirbmkmod.nameplate_recorded.title"
+    },
+    "description": {
+      "translate": "advancement.jiezhirbmkmod.nameplate_recorded.description"
+    },
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "trigger": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}
