@@ -1,6 +1,31 @@
 RBMK Monitor - Changelog
 ========================
 
+18.9.1
+- New Year easter egg (January 1 only): when the local system date is 1/1,
+  every display power-on prints one line to the player's chat box:
+  "彩蛋！今天是元旦，作者在这里说新年快乐！". Covered power-on paths: ordinary
+  4x3 screens switched on (sneak + right-click), ordinary screens placed
+  (auto power-on), ordinary floor terminals placed, and real-edition screens /
+  real-edition floor terminals switching to ON by click. Gated by
+  LocalDate.now() (month == 1 && dayOfMonth == 1); on every other day the hook
+  is a silent no-op with zero side effects. New class
+  dfc/NewYearEasterEgg.java, sentinel test NewYearEggTest.java.
+- Fixed real-edition screens never reporting the powered state. The real
+  family only updated realPowerState while the legacy powered flag stayed
+  false forever: the renderer drew an ON real panel as the standby screen
+  ("待机 POWER"), and alert evaluation, siren, redstone output, alarm
+  particles and curve replay were all skipped by the `powered` gates.
+  isPowered() is now the single "screen is lit" answer (ordinary = powered
+  flag, real = realPowerState == ON); the internal gates and the custom-screen
+  GUI power button use it, and togglePower on a real screen delegates to the
+  mains state machine instead of flipping the unused flag.
+- Fixed freshly placed real-edition floor terminals starting as ON. The
+  terminal tile defaulted realPowerState to ON and, unlike the 4x3 screens,
+  had no placement hook forcing OFF. Placement now forces OFF
+  (BlockRbmkTerminal.onBlockPlacedBy) and the field defaults to OFF.
+- Version bumped 18.9.0 -> 18.9.1.
+
 18.9
 - Duty Log achievements: a dedicated advancement tab (custom background) with
   1012 achievements in four themes (watch & monitoring / reactor operations /

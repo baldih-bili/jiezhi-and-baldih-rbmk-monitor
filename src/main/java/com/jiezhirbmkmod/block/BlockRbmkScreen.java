@@ -119,6 +119,10 @@ public class BlockRbmkScreen extends BlockContainer {
                 t.setRealPowerState(RealPower.OFF);
             } else {
                 t.powerOn();
+                // v18.9.1 元旦彩蛋：普通屏放置即自动开机（非 1/1 零副作用）
+                if (placer instanceof EntityPlayer) {
+                    com.jiezhirbmkmod.dfc.NewYearEasterEgg.onDisplayStarted((EntityPlayer)placer);
+                }
             }
         }
         if (placer instanceof EntityPlayer) {

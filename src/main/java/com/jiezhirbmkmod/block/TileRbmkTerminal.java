@@ -31,7 +31,12 @@ public class TileRbmkTerminal extends TileEntity implements ITickable, IRealPowe
     private BlockPos consolePos;
 
     // ---- v17.4 real-terminal mains ----
-    private int realPowerState = RealPower.ON;
+    /**
+     * v18.9.1: 默认 OFF。真实版终端此前默认 ON：放下去时旁边已有电就会直接以
+     * 开机状态出现（多块屏的“全新安装=断电”约定在终端上漏了）。
+     * 普通版终端不看这个字段（isRealTerminal() 为 false 时整段电源逻辑都绕过）。
+     */
+    private int realPowerState = RealPower.OFF;
     private int realEnergy;
     /**
      * v18.0 独立 HE 缓冲（HBM 能量单位，"厂用电"）：与屏同款 ——
@@ -162,6 +167,7 @@ public class TileRbmkTerminal extends TileEntity implements ITickable, IRealPowe
         }
         boolean second = this.realClickStage == 1
                 && delta >= 0L && delta <= RealPower.DOUBLE_CLICK_TICKS;
+        int beforeState = this.realPowerState;
         if (second) {
             this.realPowerState = RealPower.doubleTarget(this.realStateBeforeClick);
             this.realClickStage = 0;
@@ -170,6 +176,10 @@ public class TileRbmkTerminal extends TileEntity implements ITickable, IRealPowe
             this.realPowerState = RealPower.nextSingle(this.realPowerState);
             this.realClickStage = 1;
             this.realLastClickMs = now;
+        }
+        if (this.realPowerState == RealPower.ON && beforeState != RealPower.ON) {
+            // v18.9.1 元旦彩蛋：真实版落地终端从非开机档切到 ON
+            com.jiezhirbmkmod.dfc.NewYearEasterEgg.onDisplayStarted(player);
         }
         this.markDirty();
         RealPowerStatus.send(player, RealPowerStatus.line(this));

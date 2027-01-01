@@ -504,7 +504,7 @@ implements ITickable, IRealPowerTile {
     }
 
     private void keepSirenAlive() {
-        if (!this.powered || !this.policy.siren || this.alertLevel < AlertPolicy.LEVEL_WARN) {
+        if (!this.isPowered() || !this.policy.siren || this.alertLevel < AlertPolicy.LEVEL_WARN) {
             return;
         }
         boolean crit = this.alertLevel >= AlertPolicy.LEVEL_CRIT;
@@ -956,7 +956,7 @@ implements ITickable, IRealPowerTile {
     }
 
     protected void evalAlert() {
-        int lv = this.powered ? this.policy.level(this.data) : AlertPolicy.LEVEL_NONE;
+        int lv = this.isPowered() ? this.policy.level(this.data) : AlertPolicy.LEVEL_NONE;
         String reason = lv == AlertPolicy.LEVEL_NONE ? "" : this.policy.reason(this.data);
         boolean changed = lv != this.alertLevel || !reason.equals(this.alertReason);
         this.alertLevel = lv;
@@ -990,7 +990,7 @@ implements ITickable, IRealPowerTile {
             return;
         }
         this.sirenTick = this.world.getTotalWorldTime();
-        if (!this.powered || !this.policy.siren) {
+        if (!this.isPowered() || !this.policy.siren) {
             return;
         }
         SoundEvent ev = crit ? ModSounds.ALERT_CRIT : ModSounds.ALERT_WARN;
@@ -1041,7 +1041,7 @@ implements ITickable, IRealPowerTile {
     }
 
     private boolean rawRedstone() {
-        if (!this.powered || this.policy.rsMode == AlertPolicy.RS_OFF) {
+        if (!this.isPowered() || this.policy.rsMode == AlertPolicy.RS_OFF) {
             return false;
         }
         boolean cond = this.policy.condition(this.data, this.alertLevel, this.firstWatch());
@@ -1298,6 +1298,7 @@ implements ITickable, IRealPowerTile {
         }
         boolean second = this.realClickStage == 1
                 && delta >= 0L && delta <= RealPower.DOUBLE_CLICK_TICKS;
+        int beforeState = this.realPowerState;
         if (second) {
             this.realPowerState = RealPower.doubleTarget(this.realStateBeforeClick);
             this.realClickStage = 0;
@@ -1306,6 +1307,10 @@ implements ITickable, IRealPowerTile {
             this.realPowerState = RealPower.nextSingle(this.realPowerState);
             this.realClickStage = 1;
             this.realLastClickMs = now;
+        }
+        if (this.realPowerState == RealPower.ON && beforeState != RealPower.ON) {
+            // v18.9.1 元旦彩蛋：真实版屏从非开机档切到 ON（单点待机→开机 / 双击断电→开机）
+            com.jiezhirbmkmod.dfc.NewYearEasterEgg.onDisplayStarted(player);
         }
         this.forceSync = true;
         this.markDirty();
@@ -1379,12 +1384,21 @@ implements ITickable, IRealPowerTile {
         // v18.0 审计：电源开关进 rbmk_audit.log
         com.jiezhirbmkmod.util.RbmkAuditLogger.logAt(
                 player == null ? null : player.getName(), "togglePower", this.world, this.pos);
+        // v18.9.1: 真实版的开关归市电状态机管（OFF→待机→开机），旧 powered
+        // 开关不参与；自定义屏 GUI 的电源按钮走的就是这里，以前会去翻那个
+        // 对真实版毫无作用的字段（提示写着 ON，屏幕状态其实没变）。
+        if (this.isRealScreen()) {
+            this.handleRealClick(player);
+            return;
+        }
         // an explicit switch wins over the placement fallback in update()
         this.powerFlagFromNbt = true;
         boolean bl = this.powered = !this.powered;
         if (this.powered) {
             this.events.clear();
             this.prev.copyFrom(this.data);
+            // v18.9.1 元旦彩蛋：屏幕开机那一刻（非 1/1 零副作用）
+            com.jiezhirbmkmod.dfc.NewYearEasterEgg.onDisplayStarted(player);
         }
         this.forceSync = true;
         this.markDirty();
@@ -1621,7 +1635,7 @@ implements ITickable, IRealPowerTile {
             return;
         }
         this.policy.setFrom(p);
-        this.alertLevel = this.powered ? this.policy.level(this.data) : AlertPolicy.LEVEL_NONE;
+        this.alertLevel = this.isPowered() ? this.policy.level(this.data) : AlertPolicy.LEVEL_NONE;
         this.alertReason = this.alertLevel == AlertPolicy.LEVEL_NONE ? "" : this.policy.reason(this.data);
         if (this.canvasHolder instanceof RbmkScreenCanvas) {
             ((RbmkScreenCanvas) this.canvasHolder).invalidate();
@@ -1855,8 +1869,18 @@ implements ITickable, IRealPowerTile {
         c.setInteger(key + "Z", p.getZ());
     }
 
+    /**
+     * v18.9.1: "屏幕是否处于点亮/工作状态" 的统一答案。
+     *
+     * <p>普通屏 = 旧 {@code powered} 开关；真实版屏 = 市电状态机的 ON 档。
+     * 此前真实版屏只改 {@code realPowerState}，{@code powered} 永远 false：
+     * 渲染器据此把它当成"待机"画（点 ON 后反而显示 待机 POWER），
+     * 告警评估 / 汽笛 / 红石输出 / 告警粒子 / 曲线回放也全被挡在
+     * "if (!powered)" 之外。真实版屏自己的判定早就写在 isShowingPicture() 里，
+     * 这里把两者收口到同一个入口。</p>
+     */
     public boolean isPowered() {
-        return this.powered;
+        return this.isRealScreen() ? this.realPowerState == RealPower.ON : this.powered;
     }
 
     public int getTilt() {

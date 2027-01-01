@@ -110,6 +110,34 @@ public class BlockRbmkTerminal extends BlockContainer {
         return this.getDefaultState().withProperty(FACING, placer.getHorizontalFacing().getOpposite());
     }
 
+    /**
+     * v18.9.1: 放置时的电源初始化。
+     *
+     * <p>真实版终端此前漏了和多块屏一样的"全新安装=断电"处理：tile 默认
+     * {@code realPowerState = ON}，如果放下去时旁边已经有红石与供电，它就
+     * 直接以开机状态出现，跳过了"刚装好的真实版屏要接线、再点一下才亮"的
+     * 约定。这里统一置 OFF（与 {@link BlockRbmkScreen#onBlockPlacedBy} 对真实
+     * 版屏幕的处理一致）；普通版终端放置即启用，顺带触发元旦彩蛋。</p>
+     */
+    @Override
+    public void onBlockPlacedBy(World world, BlockPos pos, IBlockState state, EntityLivingBase placer, ItemStack stack) {
+        super.onBlockPlacedBy(world, pos, state, placer, stack);
+        if (world.isRemote) {
+            return;
+        }
+        TileEntity te = world.getTileEntity(pos);
+        if (!(te instanceof TileRbmkTerminal)) {
+            return;
+        }
+        TileRbmkTerminal term = (TileRbmkTerminal) te;
+        if (term.isRealTerminal()) {
+            term.setRealPowerState(RealPower.OFF);
+        } else if (placer instanceof EntityPlayer) {
+            // v18.9.1 元旦彩蛋：普通落地终端放置即启用（非 1/1 零副作用）
+            com.jiezhirbmkmod.dfc.NewYearEasterEgg.onDisplayStarted((EntityPlayer) placer);
+        }
+    }
+
     @Override
     public boolean onBlockActivated(World world, BlockPos pos, IBlockState state, EntityPlayer player, EnumHand hand, EnumFacing facing, float hitX, float hitY, float hitZ) {
         if (world.isRemote) {
